@@ -1,0 +1,298 @@
+{
+  "id": "02-chapter-2-what-mutation-testing-is",
+  "title": "Chapter 2: What Mutation Testing Is",
+  "description": "How mutants arise, what happens to them, and how the individual results become the mutation score.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 14,
+  "cards": [
+    {
+      "id": "mutation-operator",
+      "stable_id": "card-mxach1ia09li8",
+      "front": "Mutation operator",
+      "back": "The rule by which a tool changes code",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-2",
+        "terms"
+      ]
+    },
+    {
+      "id": "equivalent-mutant",
+      "stable_id": "card-mxach1ia09my5",
+      "front": "Equivalent mutant",
+      "back": "A mutant that behaves no differently from the original for any input",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-2",
+        "terms"
+      ]
+    },
+    {
+      "id": "test-strength",
+      "stable_id": "card-mxach1ia09n8p",
+      "front": "Test strength",
+      "back": "Share of killed mutants among those that tests reach",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-2",
+        "terms"
+      ]
+    },
+    {
+      "id": "mutation-coverage",
+      "stable_id": "card-mxach1ia09ogf",
+      "front": "Mutation Coverage",
+      "back": "The name under which PIT lists the mutation score in the report",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-2",
+        "terms"
+      ]
+    },
+    {
+      "id": "strong-mutation",
+      "stable_id": "card-mxach1ia09pel",
+      "front": "Strong mutation",
+      "back": "A mutant counts as killed only when a test checks a differing result",
+      "media_type": "text",
+      "difficulty": 3,
+      "tags": [
+        "chapter-2",
+        "terms"
+      ]
+    },
+    {
+      "id": "first-order-mutant",
+      "stable_id": "card-mxach1ia09q4f",
+      "front": "First-order mutant",
+      "back": "A mutant with exactly one change",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-2",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "The three rules and the process",
+      "body": "# When a Test Kills a Mutant\n\nA test kills a mutant only if three things come together:\n\n1. It executes the changed location.\n2. With its input values, the change produces a different result.\n3. Its assertion is precise enough to notice the difference.\n\nCoverage measures only the first point. Mutation testing measures all three. In the research literature, these conditions are called reachability, infection, and propagation.\n\n# The Process in Four Steps\n\n1. **Check the baseline.** The tests run against the unchanged code. They have to be green. Otherwise nothing can be measured.\n2. **Generate mutants.** The tool goes through the code and generates a variant for every suitable location. Each mutant contains exactly one change.\n3. **Run the tests against each mutant.** Good tools start only the tests that execute the changed line at all. That saves a lot of run time.\n4. **Record the result.** In the end, it's settled for every mutant whether it was killed or survived.\n\nExactly one change per mutant is not an accident. Only then can you tie each survivor to a specific location and a specific test gap.\n\nA first-order mutant contains exactly one change. That's how PIT and most other tools work.\n\nMutation operators determine which changes occur. What no operator changes isn't checked."
+    },
+    {
+      "id": "ex-cloze-change",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "One change per mutant",
+      "exercise": {
+        "id": "ex-cloze-change",
+        "stable_id": "ex-mxach1ia09rbh",
+        "type": "cloze",
+        "prompt": "Fill in the blank.",
+        "card_ids": [
+          "first-order-mutant"
+        ],
+        "sentence": "The tool generates a variant for every suitable location. Each mutant contains exactly one ___.",
+        "blanks": [
+          {
+            "accept": [
+              "change"
+            ], "stable_id": "blank-mxach1ia09sbk"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "assertion",
+          "threshold",
+          "line"
+        ]
+      }
+    },
+    {
+      "id": "ex-free-first-order",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "One term",
+      "exercise": {
+        "id": "ex-free-first-order",
+        "stable_id": "ex-mxach1ia09t9q",
+        "type": "free_text",
+        "prompt": "What is a mutant with exactly one change called?",
+        "card_ids": [
+          "first-order-mutant"
+        ],
+        "accept": [
+          "first-order mutant",
+          "a first-order mutant",
+          "first order mutant",
+          "the first-order mutant"
+        ],
+        "distractors": [
+          "higher-order mutant",
+          "equivalent mutant"
+        ],
+        "hint": "PIT and most other tools work with this kind."
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "A run and its numbers",
+      "body": "# The Four Steps in an Example\n\nFor the `DiscountCalculator` from Chapter 1, you can follow the process in full. The numbers come from a run with PIT 1.30.2 on the code with the original error.\n\nPIT generates four mutants:\n\n| No. | Line | Change |\n| --- | --- | --- |\n| 1 | Condition | `> 0` becomes `>= 0` |\n| 2 | Condition | The condition is negated |\n| 3 | Discount | `null` is returned instead of the discount |\n| 4 | No discount | Instead of zero euros, `null` is returned |\n\nThe result:\n\n| No. | Result | Why |\n| --- | --- | --- |\n| 1 | Survived | No test checks the value 100 |\n| 2 | Killed | With the condition negated, the small order gets a discount and the large one doesn't |\n| 3 | Killed | The test expects 20 euros and gets `null` |\n| 4 | Killed | The test expects zero euros and gets `null` |\n\nIn total, PIT needed five test runs for this. Calculated naively, it would have been eight, four mutants times two tests. The saving comes from Step 3 and from stopping after the first red test.\n\n# The Mutation Score\n\nThe individual results add up to a metric:\n\nMutation score = (killed mutants ÷ all mutants) × 100%\n\nA worked example: A run generates 200 mutants. 150 are killed, 30 survive, 20 are not covered. The mutation score is 150 of 200, so 75 percent.\n\nPIT calls the mutation score “Mutation Coverage” in its report and additionally shows the test strength, there “Test Strength.” It looks only at the mutants that tests reach at all: 150 of 180, so about 83 percent.\n\nThe same code and the same two tests yield the following, depending on the setting:\n\n| Setting | Mutants | Killed | Score |\n| --- | --- | --- | --- |\n| No setting | 4 | 3 | 75 percent |\n| Group STRONGER | 5 | 4 | 80 percent |\n\nThe tests are the same in both runs. They haven't gotten better in the second row. The only change is one added mutant that was easy to kill, and that raises the average.\n\n1. **Compare only like with like.** Two scores are comparable only if tool, version, operators, exclusions, and scope match.\n2. **Watch the direction, not the level.** A class's score rising from 60 to 80 percent says more than the 80 itself.\n3. **Read the list, not the number.** A project with 90 percent can have its survivors right in the billing code. Another with 70 percent has them in helper classes. The number alone doesn't reveal which is better tested."
+    },
+    {
+      "id": "ex-mc-survivor",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Who survives?",
+      "exercise": {
+        "id": "ex-mc-survivor",
+        "stable_id": "ex-mxach1ia09uq0",
+        "type": "multiple_choice",
+        "prompt": "In the example, mutant 1 survives, where `> 0` becomes `>= 0`. Why?",
+        "card_ids": [
+          "mutation-operator"
+        ],
+        "options": [
+          {
+            "text": "No test checks the value 100.",
+            "correct": true, "stable_id": "opt-mxach1ia09v0y"
+          },
+          {
+            "text": "No test executes the condition.", "stable_id": "opt-mxach1ia09w9f"
+          },
+          {
+            "text": "The test with 200 euros turns red against this mutant.", "stable_id": "opt-mxach1ia09xxb"
+          },
+          {
+            "text": "The line has no coverage.", "stable_id": "opt-mxach1ia09ylc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-operators",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The mutation operators",
+      "exercise": {
+        "id": "ex-tiles-operators",
+        "stable_id": "ex-mxach1ia09z4k",
+        "type": "word_tiles",
+        "prompt": "Build the sentence about mutation operators from the chapter's summary.",
+        "card_ids": [
+          "mutation-operator"
+        ],
+        "tiles": [
+          "Mutation",
+          "operators",
+          "determine",
+          "which",
+          "changes",
+          "occur."
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-score",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The score in the worked example",
+      "exercise": {
+        "id": "ex-mc-score",
+        "stable_id": "ex-mxach1ia0a0fp",
+        "type": "multiple_choice",
+        "prompt": "A run generates 200 mutants. 150 are killed, 30 survive, 20 are not covered. What is the mutation score?",
+        "card_ids": [
+          "test-strength",
+          "mutation-coverage"
+        ],
+        "options": [
+          {
+            "text": "75 percent, so 150 of 200",
+            "correct": true, "stable_id": "opt-mxach1ia0a1lx"
+          },
+          {
+            "text": "About 83 percent, so 150 of 180", "stable_id": "opt-mxach1ia0a29q"
+          },
+          {
+            "text": "80 percent", "stable_id": "opt-mxach1ia0a3cz"
+          },
+          {
+            "text": "67 percent", "stable_id": "opt-mxach1ia0a46r"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "The terms of the chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mxach1ia0a580",
+        "type": "matching",
+        "prompt": "Match each term with its meaning.",
+        "card_ids": [
+          "mutation-operator",
+          "equivalent-mutant",
+          "test-strength",
+          "mutation-coverage",
+          "strong-mutation",
+          "first-order-mutant"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant of the Chapter",
+      "body": "# Mutant of the Chapter\n\nA method calculates shipping costs:\n\n```java\npublic int shippingCost(int weightKg) {\n    int cost = 5;\n    if (weightKg > 10) {\n        cost = cost + 3;\n    }\n    return cost;\n}\n```\n\nThe test for it:\n\n```java\n@Test\nvoid heavyParcelsCostMoney() {\n    assertTrue(shippingCost(20) > 0);\n}\n```\n\nThe mutant turns `cost + 3` into `cost - 3`. The test executes the line and has an assertion. Why does the mutant survive anyway, and which of the three rules from the start of the chapter is violated?"
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Which rule is violated?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxach1ia0a6ik",
+        "type": "multiple_choice",
+        "prompt": "The mutant turns `cost + 3` into `cost - 3` and survives. Which of the three rules is violated?",
+        "card_ids": [
+          "strong-mutation"
+        ],
+        "options": [
+          {
+            "text": "The third: The assertion is too coarse to notice the difference.",
+            "correct": true, "stable_id": "opt-mxach1ia0a7js"
+          },
+          {
+            "text": "The first: The test does not execute the changed location.", "stable_id": "opt-mxach1ia0a8ke"
+          },
+          {
+            "text": "The second: The change produces no different result.", "stable_id": "opt-mxach1ia0a9vy"
+          },
+          {
+            "text": "None: The mutant is equivalent.", "stable_id": "opt-mxach1ia0aa22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-solution",
+      "type": "theory",
+      "title": "The Solution",
+      "body": "# The Solution\n\nThe mutant from Chapter 2 turned `cost + 3` into `cost - 3`. For a package of 20 kilos, the original returns 8 and the mutant returns 2.\n\nThe test checks `shippingCost(20) > 0`. Eight is greater than zero. So is two. The mutant survives.\n\nThe third rule is violated. The test reaches the location and the result differs, but the assertion is too coarse to see the difference. The fix is a single line:\n\n```java\nassertEquals(8, shippingCost(20));\n```\n\nRemember the pattern. A test that only checks whether something plausible comes out hardly kills a mutant.\n\nFrom the book *Mutation Testing in Practice*, Chapter 2 and the start of Chapter 3."
+    }
+  ]
+}

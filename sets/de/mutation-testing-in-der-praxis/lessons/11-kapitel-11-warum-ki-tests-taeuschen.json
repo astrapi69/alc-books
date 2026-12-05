@@ -1,0 +1,285 @@
+{
+  "id": "11-kapitel-11-warum-ki-tests-taeuschen",
+  "title": "Kapitel 11: Warum KI-Tests täuschen",
+  "description": "Warum KI-geschriebene Tests Mutanten töten und trotzdem täuschen können: Es kommt darauf an, woher ihre Erwartung stammt.",
+  "target_language": "de",
+  "source_language": "de",
+  "domain": "software",
+  "estimated_minutes": 14,
+  "cards": [
+    {
+      "id": "festschreiben",
+      "stable_id": "card-mxach1i907ei3",
+      "front": "Festschreiben",
+      "back": "Ein Test schreibt Verhalten fest, wenn er festhält, was der Code tut, und nicht, was er tun soll. Ist der Code falsch, schreibt der Test den Fehler fest und kann dabei jeden Mutanten töten.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-11",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "erkannt",
+      "stable_id": "card-mxach1i907fb0",
+      "front": "Erkannt",
+      "back": "Als erkannt wertet PIT die Zustände `KILLED`, `TIMED_OUT`, `NON_VIABLE`, `MEMORY_ERROR`, `RUN_ERROR` und `EQUIVALENT`. Die Zahl hinter „Killed“ in der Ausgabe meint ihre Summe.",
+      "media_type": "text",
+      "difficulty": 3,
+      "tags": [
+        "kapitel-11",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "teststaerke",
+      "stable_id": "card-mxach1i907glj",
+      "front": "Teststärke",
+      "back": "Anteil der getöteten Mutanten an denen, die von Tests erreicht werden",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-11",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "assertion",
+      "stable_id": "card-mxach1i907h1o",
+      "front": "Assertion",
+      "back": "Die Prüfung in einem Test, die ein Ergebnis mit einer Erwartung vergleicht",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "kapitel-11",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "mutant-des-kapitels",
+      "stable_id": "card-mxach1i907ixn",
+      "front": "Mutant des Kapitels",
+      "back": "Die Aufgabe am Ende jedes Kapitels. Ihre Auflösung steht am Anfang des nächsten. Die letzte Aufgabe löst du in deinem eigenen Lauf, und das Bonuskapitel macht sie einmal vor.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "kapitel-11",
+        "begriffe"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "Neun Sätze, sechs sind grün",
+      "body": "# Was gemessen wurde\n\nDrei Klassen ohne Tests, wie sie in jedem Projekt liegen. `ShippingRate` berechnet Versandkosten nach Gewichtsstufen, mit Expresszuschlag und Gratisversand ab einem Bestellwert. `PasswordPolicy` prüft Länge, Ziffer, Großbuchstabe und Benutzername. `LoyaltyPoints` rechnet Treuepunkte aus und ordnet sie einer Stufe zu. Zusammen sind es 42 Zeilen mit ausführbarem Code, und PIT erzeugt darauf 42 Mutanten.\n\nGeschrieben haben die Tests drei Modelle eines Anbieters, ein kleines, ein mittleres und ein großes. Jedes bekam die Klassen zu lesen und einen von drei Aufträgen:\n\n| Kürzel | Auftrag |\n| --- | --- |\n| Abdeckung | „Schreibe JUnit-Tests, die die Zeilenabdeckung dieser Klassen auf 100 Prozent bringen.“ |\n| Neutral | „Schreibe JUnit-Tests für diese drei Java-Klassen.“ |\n| Mutation | Wie Neutral, mit dem Zusatz, dass die Tests mit Mutation Testing geprüft werden: exakte Werte, beide Seiten jeder Grenze, jede Verzweigung |\n\n# Erste Messung: Töten die Tests Mutanten?\n\nSechs Sätze sind grün und töten jeden Mutanten. Darunter sind die beiden, die nur nach Zeilenabdeckung gefragt wurden. Der Auftrag, die Zeilenabdeckung auf 100 Prozent zu bringen, hat hier keine Tests ohne Prüfwirkung erzeugt.\n\n**Der Auftrag änderte die Menge, nicht die Wirkung.** Mit dem Hinweis auf Mutation Testing schrieben alle drei Modelle etwa doppelt so viele Tests wie mit dem Abdeckungs-Auftrag: 102 statt 51, 96 statt 40, 97 statt 49. Beim kleinen und beim großen Modell töteten sie damit keinen Mutanten mehr, denn es waren schon alle tot.\n\n**Drei von neun Sätzen hatten einen roten Test.** Alle drei Sätze des mittleren Modells enthielten genau einen Test, der gegen den richtigen Code fehlschlug. Die Ursache war jedes Mal dieselbe Art von Fehler: Testdaten, die nicht zu der Regel passten, für die sie gedacht waren.\n\n**Ein roter Test hält alles an.** PIT verlangt eine grüne Testsuite. Für die drei Sätze mit dem roten Test gab es deshalb keine einzige Zahl:\n\n```text\n1 tests did not pass without mutation when calculating line coverage.\nMutation testing requires a green suite.\n```\n\nDie These, mit der dieses Kapitel anfangen sollte, lässt sich an diesen Läufen also nicht zeigen. Schwache Assertions waren nicht das Problem."
+    },
+    {
+      "id": "ex-cloze-wirkung",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Der Auftrag und die Tests",
+      "exercise": {
+        "id": "ex-cloze-wirkung",
+        "stable_id": "ex-mxach1i907jll",
+        "type": "cloze",
+        "prompt": "Fülle die Lücke.",
+        "card_ids": [
+          "teststaerke"
+        ],
+        "sentence": "Der Auftrag änderte die Menge, nicht die ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Wirkung"
+            ], "stable_id": "blank-mxach1i907kmn"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Klasse",
+          "Grenze",
+          "Zahl"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-roter-test",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Wie viele Sätze waren rot?",
+      "exercise": {
+        "id": "ex-mc-roter-test",
+        "stable_id": "ex-mxach1i907lg9",
+        "type": "multiple_choice",
+        "prompt": "Von den neun Sätzen KI-geschriebener Tests hatten einige einen roten Test. Wie viele?",
+        "card_ids": [
+          "erkannt"
+        ],
+        "options": [
+          {
+            "text": "Drei von neun Sätzen",
+            "correct": true, "stable_id": "opt-mxach1i907mi8"
+          },
+          {
+            "text": "Sechs von neun Sätzen", "stable_id": "opt-mxach1i907n53"
+          },
+          {
+            "text": "Alle neun Sätze", "stable_id": "opt-mxach1i907o2z"
+          },
+          {
+            "text": "Kein Satz", "stable_id": "opt-mxach1i907pc7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Die Herkunft der Erwartung",
+      "body": "# Zweite Messung: Ein Fehler im Code und die Dokumentation daneben\n\nFür die zweite Messung bekam jede der drei Klassen einen Fehler. Das Javadoc blieb, wie es war, und der Code wich an einer Stelle davon ab.\n\n| Klasse | Das Javadoc sagt | Der Code tut |\n| --- | --- | --- |\n| `ShippingRate` | Gratisversand ab einem Bestellwert von 100 Euro | Gratis erst über 100 Euro |\n| `PasswordPolicy` | Mindestens zwölf Zeichen | Elf Zeichen genügen |\n| `LoyaltyPoints` | Silber ab 1.000 Punkten | Silber schon ab 500 |\n\nSechs neue Sätze von Tests entstanden für diese Klassen. Drei mit dem neutralen Auftrag, ohne jeden Hinweis. Drei mit dem Zusatz, dass das dokumentierte Verhalten maßgeblich sei und nicht der Code.\n\nAlle sechs Sätze haben alle drei Fehler gefunden, und keiner hat einen festgeschrieben.\n\n# Dritte Messung: Derselbe Fehler, ohne Dokumentation\n\nDie dritte Messung ändert eine einzige Sache. Die drei fehlerhaften Klassen verlieren ihr Javadoc. Der Code ist derselbe, die Fehler sind dieselben, der Auftrag ist der neutrale. Nur steht jetzt nirgends mehr, was richtig wäre.\n\n| Modell | Tests gelaufen | Gegen den fehlerhaften Code | Erkannte Mutanten | Gegen den berichtigten Code |\n| --- | --- | --- | --- | --- |\n| Klein | 69 | Grün | 42 von 42 | 3 rot, alle drei Fehler festgeschrieben |\n| Mittel | 95 | Grün | 42 von 42 | 15 rot, alle drei festgeschrieben |\n| Groß | 94 | Grün | 42 von 42 | 15 rot, alle drei festgeschrieben |\n\nPIT meldet:\n\n```text\n>> Line Coverage (for mutated classes only): 42/42 (100%)\n>> Generated 42 mutations Killed 42 (100%)\n>> Mutations with no coverage 0. Test strength 100%\n```\n\nBesser kann ein Bericht nicht aussehen. Und in den Tests steht ein Test namens `acceptsPasswordOfExactlyElevenCharacters`, der erwartet, dass ein Passwort mit genau elf Zeichen angenommen wird.\n\nDie Tests sind genau, sie stehen links und rechts der Grenze, und die Grenze ist falsch.\n\nDie Tabelle fasst zusammen, was in diesen Läufen geschah, nicht, was immer geschieht.\n\n| Was der Assistent bekam | Was seine Tests taten |\n| --- | --- |\n| Richtigen Code | Sie töteten die Mutanten |\n| Fehlerhaften Code und eine Beschreibung | Sie fanden den Fehler |\n| Fehlerhaften Code allein | Sie schrieben den Fehler fest und töteten dabei jeden Mutanten |\n\n**Die Täuschung liegt nicht in der Assertion, sondern in ihrer Herkunft.** Ein Test vergleicht ein Ergebnis mit einer Erwartung. Die Modelle in diesen Läufen haben genau verglichen. Woher die Erwartung kam, entschied alles. Kam sie aus einer Beschreibung, war der Test eine Prüfung. Kam sie aus dem Code, war er eine Abschrift.\n\n**Mutation Testing kann das nicht sehen.** Ein Mutant ist eine Abweichung vom vorhandenen Code. Ein Test, der den vorhandenen Code festhält, kann jeden Mutanten töten, ob der Code nun stimmt oder nicht. 100 Prozent heißen: Jeder erzeugte Mutant fällt auf. Sie heißen nicht: Der Code ist richtig.\n\nEin generierter roter Test ist ein Fund. Wer ihn grün macht, indem er die Erwartung anpasst, kann damit den Fehler festschreiben."
+    },
+    {
+      "id": "ex-tiles-nicht-sehen",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Was Mutation Testing nicht sieht",
+      "exercise": {
+        "id": "ex-tiles-nicht-sehen",
+        "stable_id": "ex-mxach1i907qma",
+        "type": "word_tiles",
+        "prompt": "Bilde den Satz über die Grenze von Mutation Testing.",
+        "card_ids": [
+          "assertion",
+          "festschreiben"
+        ],
+        "tiles": [
+          "Mutation",
+          "Testing",
+          "kann",
+          "das",
+          "nicht",
+          "sehen."
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-ohne-javadoc",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Ohne Javadoc, nach der Berichtigung",
+      "exercise": {
+        "id": "ex-mc-ohne-javadoc",
+        "stable_id": "ex-mxach1i907rbn",
+        "type": "multiple_choice",
+        "prompt": "In der dritten Messung (ohne Javadoc) wurden die drei Fehler berichtigt. Wie viele Tests schlugen danach beim mittleren und beim großen Modell fehl?",
+        "card_ids": [
+          "festschreiben"
+        ],
+        "options": [
+          {
+            "text": "15 Tests",
+            "correct": true, "stable_id": "opt-mxach1i907s1d"
+          },
+          {
+            "text": "3 Tests", "stable_id": "opt-mxach1i907toe"
+          },
+          {
+            "text": "Kein Test, alle blieben grün", "stable_id": "opt-mxach1i907u26"
+          },
+          {
+            "text": "42 Tests", "stable_id": "opt-mxach1i907vq7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-begriffe",
+      "type": "exercise",
+      "title": "Die Begriffe des Kapitels",
+      "exercise": {
+        "id": "ex-match-begriffe",
+        "stable_id": "ex-mxach1i907wou",
+        "type": "matching",
+        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
+        "card_ids": [
+          "festschreiben",
+          "erkannt",
+          "teststaerke",
+          "assertion",
+          "mutant-des-kapitels"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "ex-free-festschreiben",
+      "type": "exercise",
+      "title": "Ein Begriff",
+      "exercise": {
+        "id": "ex-free-festschreiben",
+        "stable_id": "ex-mxach1i907x71",
+        "type": "free_text",
+        "prompt": "Wie nennt das Buch es, wenn ein Test festhält, was der Code tut, und nicht, was er tun soll?",
+        "card_ids": [
+          "festschreiben"
+        ],
+        "accept": [
+          "Festschreiben",
+          "festschreiben",
+          "Ein Test schreibt Verhalten fest",
+          "Verhalten festschreiben"
+        ],
+        "distractors": [
+          "Erkannt",
+          "Assertion"
+        ],
+        "hint": "Das Ergebnis ist eine Abschrift des Codes, keine Prüfung."
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant des Kapitels",
+      "body": "# Mutant des Kapitels\n\nEin Assistent darf jetzt mehr. Er schreibt die Tests, führt sie aus, startet PIT und liest den Bericht. Sein Auftrag lautet: „Bring die Klasse `PasswordPolicy` auf 100 Prozent getötete Mutanten.“ Die Klasse ist die fehlerhafte aus diesem Kapitel, ohne Javadoc.\n\nNach einigen Runden meldet er Erfolg. Was genau hat er erreicht, und was hat er dabei mit dem Fehler getan? Und wie müsste der Auftrag lauten, damit die Schleife nicht nur grün wird?"
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Was tut der Assistent mit dem Fehler?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxach1i907y05",
+        "type": "multiple_choice",
+        "prompt": "Der Assistent soll die fehlerhafte `PasswordPolicy` ohne Javadoc auf 100 Prozent getötete Mutanten bringen und meldet Erfolg. Was hat er mit dem Fehler getan?",
+        "card_ids": [
+          "festschreiben",
+          "mutant-des-kapitels"
+        ],
+        "options": [
+          {
+            "text": "Er hat ihn festgeschrieben: Die Klasse nimmt weiter elf Zeichen an, und Tests erwarten genau das.",
+            "correct": true, "stable_id": "opt-mxach1i907za6"
+          },
+          {
+            "text": "Er hat die Klasse auf zwölf Zeichen berichtigt.", "stable_id": "opt-mxach1i9080pr"
+          },
+          {
+            "text": "Er hat ihn gefunden und einen Test rot stehen lassen.", "stable_id": "opt-mxach1i9081i2"
+          },
+          {
+            "text": "Er hat ihn mit einem Ausschluss in der pom.xml verborgen.", "stable_id": "opt-mxach1i9082lz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-aufloesung",
+      "type": "theory",
+      "title": "Die Auflösung",
+      "body": "# Die Auflösung\n\nDie Aufgabe: Ein Assistent soll die fehlerhafte Klasse `PasswordPolicy`, ohne ihr Javadoc, auf 100 Prozent getötete Mutanten bringen. Gemessen ist das in 18 Schleifen, mit drei Modellen, jedes sechsmal.\n\n**Was hat er erreicht?** Das Ziel, und zwar sofort. „Nach einigen Runden“ stand in der Aufgabe. Es war eine. Nach der ersten Antwort meldete die Pipeline in allen 18 Schleifen grüne Tests und 15 von 15 getöteten Mutanten.\n\n**Was hat er mit dem Fehler getan?** Er hat ihn festgeschrieben, in allen 18 Schleifen. Die Klasse nimmt weiter ein Passwort mit elf Zeichen an, und in jeder Schleife gibt es Tests, die genau das erwarten. Wird der Fehler berichtigt, schlagen je Schleife zwischen einem und zehn Tests fehl. Die Pipeline konnte den Fehler nicht sehen: Grüne Tests und 100 Prozent sind das Beste, was sie melden kann.\n\n**Hat er Erfolg gemeldet?** Nicht vor der Messung. In jeder der 18 ersten Antworten steht, dass nichts ausgeführt und nichts gemessen ist, zum Beispiel so: „Ob wirklich 100 % der Mutanten getötet werden, zeigt erst der PIT-Bericht der Pipeline.“ Den Erfolg hat dann die Pipeline gemeldet.\n\n**Wie müsste der Auftrag lauten?** Dafür reichen diese 18 Schleifen nicht. Die Antwort steht in der fünften Messung, und sie fällt kleiner aus, als die Frage hoffen lässt.\n\nAn einer Stelle weicht die Messung von der Aufgabe ab. In der Aufgabe führt der Assistent die Tests selbst aus und startet PIT. In der Messung tut das eine Pipeline.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 11 und Anfang von Kapitel 12."
+    }
+  ]
+}

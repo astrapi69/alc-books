@@ -1,0 +1,65 @@
+# Set manifest: Mutation Testing in Practice (book set).
+#
+# Companion set of the English edition; the German edition has its own set
+# under sets/de/mutation-testing-in-der-praxis, built lesson by lesson the
+# same way. One lesson per chapter: 12 chapters and the bonus chapter. Each
+# lesson takes up the book's "In Brief" and the chapter's terms (from
+# "Terms in This Chapter" where the chapter has that table, else from the
+# glossary), and in chapters 1 to 12 the "Mutant of the Chapter"; its
+# solution comes at the end of the lesson, in the book at the start of the
+# next chapter.
+#
+# Order: the lexicographic sort of the lesson ids, hence the NN prefixes
+# zero-padded to two digits.
+schema_version: "1.5"
+name: Mutation Testing in Practice
+description: >-
+  Companion lesson set for the book "Mutation Testing in Practice.
+  Measuring Test Quality with Java and PIT": why coverage misleads, how PIT
+  generates and judges mutants, how to turn surviving mutants into tests,
+  and how to bring mutation testing into the pipeline, legacy code, the
+  team and AI-assisted work. One lesson per chapter, with the chapter's
+  mutant as an exercise.
+sets:
+  - id: mutation-testing-in-practice
+    title: Mutation Testing in Practice
+    title_native: Mutation Testing in Practice
+    target_language: en
+    source_language: en
+    domain: software
+    # A subject, deliberately without a language level (engine#127).
+    level: none
+    path: sets/en/mutation-testing-in-practice
+    version: "1.0.0"
+    lesson_count: 13
+    # Generated from the book and not yet reviewed by an expert:
+    # review_status states the ORIGIN, not the quality.
+    review_status: generated
+    book:
+      title: "Mutation Testing in Practice: Measuring Test Quality with Java and PIT"
+      author: Asterios Raptis
+      url: https://www.amazon.com/dp/B0HTK9NLSL
+      asin: B0HTK9NLSL
+    tags:
+      - book
+      - mutation-testing
+      - java
+      - pit
+      - test-quality
+metadata:
+  author: Asterios Raptis
+  license: CC-BY-SA-4.0
+  lessons:
+    - 01-chapter-1-the-coverage-lie.json
+    - 02-chapter-2-what-mutation-testing-is.json
+    - 03-chapter-3-costs-and-limits.json
+    - 04-chapter-4-setting-up-pit.json
+    - 05-chapter-5-reading-reports.json
+    - 06-chapter-6-tests-that-kill-mutants.json
+    - 07-chapter-7-performance.json
+    - 08-chapter-8-ci-integration.json
+    - 09-chapter-9-legacy-code.json
+    - 10-chapter-10-rolling-it-out-to-the-team.json
+    - 11-chapter-11-why-ai-tests-mislead.json
+    - 12-chapter-12-the-feedback-loop.json
+    - 13-bonus-chapter-the-cross-check.json

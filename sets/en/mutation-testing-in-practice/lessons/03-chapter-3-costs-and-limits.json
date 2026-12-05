@@ -1,0 +1,272 @@
+{
+  "id": "03-chapter-3-costs-and-limits",
+  "title": "Chapter 3: Costs and Limits",
+  "description": "What mutation testing costs in computing time and attention, which errors it doesn't find, and how to deal with equivalent mutants.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 13,
+  "cards": [
+    {
+      "id": "equivalent-mutant",
+      "stable_id": "card-mxach1ib0abqp",
+      "front": "Equivalent mutant",
+      "back": "A mutant that behaves no differently from the original for any input. No test can kill it.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-3",
+        "terms"
+      ]
+    },
+    {
+      "id": "timeout",
+      "stable_id": "card-mxach1ib0ac8r",
+      "front": "Timeout",
+      "back": "State `TIMED_OUT`: The mutant ran into an endless loop, and PIT canceled after a time limit.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-3",
+        "terms"
+      ]
+    },
+    {
+      "id": "incremental-analysis",
+      "stable_id": "card-mxach1ib0ador",
+      "front": "Incremental analysis",
+      "back": "PIT reuses results from earlier runs. It is switched on through `withHistory`, and since PIT 1.23.0 it needs a plugin of its own.",
+      "media_type": "text",
+      "difficulty": 3,
+      "tags": [
+        "chapter-3",
+        "terms"
+      ]
+    },
+    {
+      "id": "mutant-of-the-chapter",
+      "stable_id": "card-mxach1ib0aec4",
+      "front": "Mutant of the Chapter",
+      "back": "The task at the end of each chapter. Its solution is at the start of the next. You solve the last task in your own run, and the bonus chapter demonstrates it once.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-3",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "What mutation testing costs",
+      "body": "# The Calculation\n\nMutation testing is expensive because it runs your tests not just once, but once per mutant.\n\nEffort ≈ number of mutants × run time of the tests per mutant\n\nAn example with assumed numbers: Your project generates 2,000 mutants, and the test suite runs for 30 seconds. If the whole suite runs against every mutant, that is 60,000 seconds. Almost 17 hours for a single pass.\n\nCoverage, by contrast, costs one test run plus a little measuring overhead. Nobody calculates naively anymore. But the formula remains the yardstick: every optimization lowers either the number of mutants or the run time per mutant.\n\n# Three Levers in Your Hands\n\n**The scope.** Nobody forces you to mutate the whole project. With `targetClasses` you restrict the run to one package or a single class. For daily work, this is the most important lever: you change one class, so you mutate that one class.\n\n**The operators.** More operators generate more mutants. In the companion project there were four with no setting and five with the group STRONGER, so a quarter more work for the same code.\n\n**The tests.** The biggest lever lies outside the tool. Fast, narrowly scoped unit tests make mutation testing cheap. Slow tests that start up a database or an application context make it expensive, again and again, with every mutant.\n\n# What Timeouts Cost\n\nA killed mutant costs little: the first red test ends the check. A mutant that runs into an infinite loop costs the most.\n\nIn its first step, PIT measures how long each test usually takes. Against a mutant it may run a little longer before the tool aborts. This margin consists of a factor and a fixed surcharge. Every timeout therefore costs at least the surcharge in waiting time, even if the test would otherwise be done in milliseconds.\n\nThe default values: a factor of 1.25 and a surcharge of 4,000 milliseconds. A test that usually takes 20 milliseconds may therefore run for a good four seconds against a mutant."
+    },
+    {
+      "id": "ex-cloze-per-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The calculation",
+      "exercise": {
+        "id": "ex-cloze-per-mutant",
+        "stable_id": "ex-mxach1ib0afas",
+        "type": "cloze",
+        "prompt": "Fill in the blank.",
+        "card_ids": [],
+        "sentence": "Mutation testing is expensive because it runs your tests not just once, but once per ___.",
+        "blanks": [
+          {
+            "accept": [
+              "mutant"
+            ], "stable_id": "blank-mxach1ib0ago4"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "test",
+          "class",
+          "line"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-calculation",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The worked example",
+      "exercise": {
+        "id": "ex-mc-calculation",
+        "stable_id": "ex-mxach1ib0ahtr",
+        "type": "multiple_choice",
+        "prompt": "Your project generates 2,000 mutants, the test suite runs for 30 seconds, and the whole suite runs against every mutant. How long does one pass take?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "60,000 seconds, almost 17 hours",
+            "correct": true, "stable_id": "opt-mxach1ib0ai1o"
+          },
+          {
+            "text": "30 seconds, because the suite runs only once", "stable_id": "opt-mxach1ib0ajlo"
+          },
+          {
+            "text": "2,000 seconds", "stable_id": "opt-mxach1ib0akzt"
+          },
+          {
+            "text": "30 hours", "stable_id": "opt-mxach1ib0al0d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Equivalent mutants and blind spots",
+      "body": "# Equivalent Mutants\n\nComputing time costs money. Equivalent mutants cost something more valuable: your attention.\n\n```java\npublic int max(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n```\n\nThe boundary operator turns `a > b` into `a >= b`. The only case in which anything changes is `a == b`. Then the original returns `b` and the mutant returns `a`. Both values are equal.\n\nYou can write tests until you're blue in the face. This mutant survives because there is no behavior to tell apart.\n\nHere is how to deal with it:\n\n1. **Doubt first.** Most survivors are real gaps. Consider a mutant equivalent only once you can explain why no input value makes a difference.\n2. **Question the code.** An equivalent mutant often points to superfluous or roundabout code. If the location can be written more simply, the mutant disappears.\n3. **Accept and record.** If it stays equivalent, note it or exclude the location. Otherwise the next person will check it again in three months.\n4. **Set no 100-percent target.** Anyone who forces a full score forces the team to fight mutants that can't die.\n\n# What Mutation Testing Doesn't Find\n\nMutation testing checks whether your tests protect the code that exists. Nothing more. Three kinds of errors stay invisible:\n\n- **Missing code.** A forgotten requirement creates no mutant. Nobody can change what isn't there.\n- **Misunderstood requirements.** If code and test share the same mistake, all mutants die, and the program is wrong anyway.\n- **Everything beyond unit tests.** The method does not measure performance, concurrency, or the interplay of systems.\n\nA high mutation score therefore does not mean error-free. It means: what you built is well guarded."
+    },
+    {
+      "id": "ex-free-equivalent",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "One term",
+      "exercise": {
+        "id": "ex-free-equivalent",
+        "stable_id": "ex-mxach1ib0amf7",
+        "type": "free_text",
+        "prompt": "What is a mutant called that behaves no differently from the original for any input?",
+        "card_ids": [
+          "equivalent-mutant"
+        ],
+        "accept": [
+          "equivalent mutant",
+          "an equivalent mutant",
+          "equivalent mutants",
+          "the equivalent mutant",
+          "equivalent"
+        ],
+        "distractors": [
+          "surviving mutant",
+          "killed mutant"
+        ],
+        "hint": "There is nothing about it that a test could tell apart."
+      }
+    },
+    {
+      "id": "ex-tiles-guarded",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "What a high score means",
+      "exercise": {
+        "id": "ex-tiles-guarded",
+        "stable_id": "ex-mxach1ib0anh2",
+        "type": "word_tiles",
+        "prompt": "Build the sentence that puts a high mutation score in perspective.",
+        "card_ids": [],
+        "tiles": [
+          "A",
+          "high",
+          "mutation",
+          "score",
+          "therefore",
+          "does",
+          "not",
+          "mean",
+          "error-free."
+        ],
+        "accept_orderings": [
+          [0, 1, 2, 3, 4, 5, 6, 7, 8],
+          [0, 1, 2, 3, 5, 4, 6, 7, 8]
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-blind-spot",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The blind spot",
+      "exercise": {
+        "id": "ex-mc-blind-spot",
+        "stable_id": "ex-mxach1ib0aoiq",
+        "type": "multiple_choice",
+        "prompt": "Which error stays invisible to mutation testing?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "A forgotten requirement, that is, missing code",
+            "correct": true, "stable_id": "opt-mxach1ib0apt8"
+          },
+          {
+            "text": "A boundary that no test checks", "stable_id": "opt-mxach1ib0aqbu"
+          },
+          {
+            "text": "An assertion that is too coarse", "stable_id": "opt-mxach1ib0ardl"
+          },
+          {
+            "text": "A `void` call that can be deleted without any test noticing", "stable_id": "opt-mxach1ib0aszv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "The terms of the chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mxach1ib0at2x",
+        "type": "matching",
+        "prompt": "Match each term with its meaning.",
+        "card_ids": [
+          "equivalent-mutant",
+          "timeout",
+          "incremental-analysis",
+          "mutant-of-the-chapter"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant of the Chapter",
+      "body": "# Mutant of the Chapter\n\nA method checks whether someone is of legal age:\n\n```java\npublic boolean isAdult(int age) {\n    return age >= 18;\n}\n```\n\nThe tests for it:\n\n```java\n@Test\nvoid thirtyIsAdult() {\n    assertTrue(isAdult(30));\n}\n\n@Test\nvoid tenIsNotAdult() {\n    assertFalse(isAdult(10));\n}\n```\n\nThe mutant turns `age >= 18` into `age > 18` and survives. A colleague says: “That's an equivalent mutant; we can ignore it.” Is he right? Apply the first rule from this chapter."
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Is the colleague right?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxach1ib0aug8",
+        "type": "multiple_choice",
+        "prompt": "The mutant `age > 18` survives, and a colleague considers it equivalent. Is he right?",
+        "card_ids": [
+          "equivalent-mutant",
+          "mutant-of-the-chapter"
+        ],
+        "options": [
+          {
+            "text": "No: For `age == 18`, the original and the mutant differ, so it is a test gap.",
+            "correct": true, "stable_id": "opt-mxach1ib0avlc"
+          },
+          {
+            "text": "Yes: Both tests stay green, so the mutant is equivalent.", "stable_id": "opt-mxach1ib0awvj"
+          },
+          {
+            "text": "Yes: Every survivor at a boundary is equivalent.", "stable_id": "opt-mxach1ib0axun"
+          },
+          {
+            "text": "No: The test with 30 shows the difference.", "stable_id": "opt-mxach1ib0ayna"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-solution",
+      "type": "theory",
+      "title": "The Solution",
+      "body": "# The Solution\n\nThe colleague is wrong. The mutant from Chapter 3 is not equivalent.\n\nThe test is simple: name an input value for which the original and the mutant differ. Here there is one. For `age == 18`, `age >= 18` returns true and `age > 18` returns false.\n\nIf such a value exists, it is a test gap. If none exists, the mutant is equivalent. The two tests check 30 and 10 and leave out exactly the boundary. These two tests close the gap:\n\n```java\n@Test\nvoid eighteenIsAdult() {\n    assertTrue(isAdult(18));\n}\n\n@Test\nvoid seventeenIsNotAdult() {\n    assertFalse(isAdult(17));\n}\n```\n\nWith that, the theory is done. From now on, a tool looks for the mutants for you.\n\nFrom the book *Mutation Testing in Practice*, Chapter 3 and the start of Chapter 4."
+    }
+  ]
+}

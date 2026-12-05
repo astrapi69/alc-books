@@ -1,0 +1,224 @@
+{
+  "id": "01-chapter-1-the-coverage-lie",
+  "title": "Chapter 1: The Coverage Lie",
+  "description": "Why 100 percent coverage says nothing about whether tests check the result, and which question mutation testing asks instead.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 12,
+  "cards": [
+    {
+      "id": "coverage",
+      "stable_id": "card-mxac06tx001ut",
+      "front": "Coverage",
+      "back": "Share of the code that tests execute",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": ["chapter-1", "terms"]
+    },
+    {
+      "id": "assertion",
+      "stable_id": "card-mxac06tx002au",
+      "front": "Assertion",
+      "back": "The check in a test that compares a result with an expectation",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": ["chapter-1", "terms"]
+    },
+    {
+      "id": "mutant",
+      "stable_id": "card-mxac06tx003k8",
+      "front": "Mutant",
+      "back": "A copy of the program with exactly one small change",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": ["chapter-1", "terms"]
+    },
+    {
+      "id": "killed",
+      "stable_id": "card-mxac06tx004yi",
+      "front": "Killed",
+      "back": "At least one test turns red against the mutant",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": ["chapter-1", "terms"]
+    },
+    {
+      "id": "survived",
+      "stable_id": "card-mxac06tx005qj",
+      "front": "Survived",
+      "back": "All tests stay green against the mutant",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": ["chapter-1", "terms"]
+    },
+    {
+      "id": "mutation-score",
+      "stable_id": "card-mxac06tx006z7",
+      "front": "Mutation score",
+      "back": "Share of killed mutants among all generated ones",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": ["chapter-1", "terms"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "Green Isn't a Guarantee",
+      "body": "# What Coverage Measures\n\nCoverage measures which code was **executed** during the test run. It doesn't measure whether a test checks the result.\n\nThe chapter's example is a `DiscountCalculator`. The discount of 10 percent was promised “from 100 euros.” The code has a `>` where a `>=` should be, and customers with exactly 100 euros get no discount. Two clean tests with real assertions check 50 and 200 euros. For exactly this class and these two tests, PIT printed:\n\n```text\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> Generated 4 mutations Killed 3 (75%)\n```\n\nEvery line is covered, and still one of four mutants survives: the one with the shifted boundary, which turns the `>` into `>=`. At 50 and 200 euros, both comparisons behave the same. The difference lies at exactly 100 euros, and no test checks there."
+    },
+    {
+      "id": "ex-cloze-measures",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "What coverage measures",
+      "exercise": {
+        "id": "ex-cloze-measures",
+        "stable_id": "ex-mxac06tx0070q",
+        "type": "cloze",
+        "prompt": "Fill in the gap.",
+        "card_ids": ["coverage"],
+        "sentence": "Coverage measures which code was ___ during the test run. It doesn't measure whether a test checks the result.",
+        "blanks": [{ "accept": ["executed"], "stable_id": "blank-mxac06tx008qc" }],
+        "cloze_mode": "select",
+        "distractors": ["checked", "changed", "written"]
+      }
+    },
+    {
+      "id": "ex-mc-pit-output",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Reading PIT's output",
+      "exercise": {
+        "id": "ex-mc-pit-output",
+        "stable_id": "ex-mxac06tx009yj",
+        "type": "multiple_choice",
+        "prompt": "For the `DiscountCalculator`, PIT reports 6 of 6 lines covered and 3 of 4 mutants killed. What follows?",
+        "card_ids": ["survived", "mutation-score"],
+        "options": [
+          { "text": "One mutant survived: no test tells it apart from the original.", "correct": true, "stable_id": "opt-mxac06tx00a12" },
+          { "text": "One line was not executed by any test.", "stable_id": "opt-mxac06tx00bcb" },
+          { "text": "One of the two tests failed.", "stable_id": "opt-mxac06tx00cy7" },
+          { "text": "PIT couldn't generate one of the four mutants.", "stable_id": "opt-mxac06tx00dae" }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Measuring More Finely Doesn't Help",
+      "body": "# Four Levels, the Same Question\n\n| Level | Question |\n| --- | --- |\n| Line coverage | Was every line executed? |\n| Branch coverage | Was every branch run through in both directions? |\n| Condition coverage | Was every sub-condition true once and false once? |\n| Path coverage | Was every combination of branches run through? |\n\nThe example passes all four levels, and the error stays invisible regardless. Stricter coverage measures break the program down more finely but ask the same question: Which parts ran? None asks whether the result was checked.\n\nCoverage stays useful, as a lower bound and as a prerequisite for mutation testing: code that no test executes, no test can protect.\n\nMutation testing turns the question around: **Would a test turn red if this code were wrong?**"
+    },
+    {
+      "id": "ex-cloze-question",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Stricter measures",
+      "exercise": {
+        "id": "ex-cloze-question",
+        "stable_id": "ex-mxac06tx00ez0",
+        "type": "cloze",
+        "prompt": "Fill in the gap.",
+        "card_ids": ["coverage"],
+        "sentence": "Stricter coverage measures break the program down more finely but ask the same ___.",
+        "blanks": [{ "accept": ["question"], "stable_id": "blank-mxac06tx00fx5" }],
+        "cloze_mode": "select",
+        "distractors": ["answer", "condition", "number"]
+      }
+    },
+    {
+      "id": "ex-tiles-turn",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The question turned around",
+      "exercise": {
+        "id": "ex-tiles-turn",
+        "stable_id": "ex-mxac06tx00gys",
+        "type": "word_tiles",
+        "prompt": "Build the question mutation testing asks of your tests.",
+        "card_ids": ["mutant", "killed"],
+        "tiles": ["Would", "a", "test", "turn", "red", "if", "this", "code", "were", "wrong?"]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "Terms in this chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mxac06tx00hc8",
+        "type": "matching",
+        "prompt": "Match each term with its meaning.",
+        "card_ids": ["coverage", "assertion", "mutant", "killed", "survived", "mutation-score"],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "ex-free-mutant",
+      "type": "exercise",
+      "title": "One term",
+      "exercise": {
+        "id": "ex-free-mutant",
+        "stable_id": "ex-mxac06tx00ifc",
+        "type": "free_text",
+        "prompt": "What is a copy of the program with exactly one small change called?",
+        "card_ids": ["mutant"],
+        "accept": ["mutant", "a mutant", "the mutant"],
+        "distractors": ["assertion", "mutation score"],
+        "hint": "PIT generates hundreds of them, each with a single change."
+      }
+    },
+    {
+      "id": "ex-mc-boundary",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The test for the boundary",
+      "exercise": {
+        "id": "ex-mc-boundary",
+        "stable_id": "ex-mxac06tx00jg0",
+        "type": "multiple_choice",
+        "prompt": "Which test would have found the error `>` instead of `>=` in the `DiscountCalculator`?",
+        "card_ids": ["killed"],
+        "options": [
+          { "text": "A test with exactly 100 euros that expects a 10-euro discount", "correct": true, "stable_id": "opt-mxac06tx00kk4" },
+          { "text": "Another test with 50 euros that expects no discount", "stable_id": "opt-mxac06tx00lnz" },
+          { "text": "Another test with 200 euros that expects a 20-euro discount", "stable_id": "opt-mxac06tx00mpe" },
+          { "text": "A test with 100 euros without an assertion", "stable_id": "opt-mxac06tx00ng2" }
+        ]
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant of the Chapter",
+      "body": "# Mutant of the Chapter\n\nIn the `DiscountCalculator`, the condition is replaced by `true`:\n\n```java\nif (true) {\n    return orderValue.multiply(RATE);\n}\n```\n\nThe chapter's two tests:\n\n- `grantsDiscountForLargeOrders`: 200 euros, expects a 20-euro discount.\n- `grantsNoDiscountForSmallOrders`: 50 euros, expects no discount."
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Who kills the mutant?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxac06tx00out",
+        "type": "multiple_choice",
+        "prompt": "Which test kills the mutant `if (true)`?",
+        "card_ids": ["killed", "survived"],
+        "options": [
+          { "text": "`grantsNoDiscountForSmallOrders`", "correct": true, "stable_id": "opt-mxac06tx00p3g" },
+          { "text": "`grantsDiscountForLargeOrders`", "stable_id": "opt-mxac06tx00qst" },
+          { "text": "Both tests", "stable_id": "opt-mxac06tx00red" },
+          { "text": "Neither test", "stable_id": "opt-mxac06tx00sjp" }
+        ]
+      }
+    },
+    {
+      "id": "theory-solution",
+      "type": "theory",
+      "title": "The Solution",
+      "body": "# The Solution\n\nWith `if (true)`, everyone gets a discount, even the 50-euro order. The test `grantsNoDiscountForSmallOrders` expects zero there and gets 5 euros: red, the mutant is killed. The test with 200 euros notices nothing; for it, the mutant behaves exactly like the original.\n\nIn PIT, this operator is called Remove Conditionals. It isn't one of the default operators and has to be activated explicitly.\n\nFrom the book *Mutation Testing in Practice*, Chapter 1 and the start of Chapter 2."
+    }
+  ]
+}

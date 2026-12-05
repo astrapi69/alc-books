@@ -1,0 +1,65 @@
+# Set-Manifest: Mutation Testing in der Praxis (Buch-Set).
+#
+# Begleitset zur deutschen Ausgabe; die englische Ausgabe hat ihr eigenes
+# Set unter sets/en/mutation-testing-in-practice, Lektion für Lektion
+# gleich aufgebaut. Eine Lektion je Kapitel: 12 Kapitel und das
+# Bonuskapitel. Jede Lektion nimmt "Kurz gefasst" und die Begriffe des
+# Kapitels auf (aus "Die Begriffe dieses Kapitels", wo das Kapitel die
+# Tabelle hat, sonst aus dem Glossar), in Kapitel 1 bis 12 dazu den
+# "Mutant des Kapitels"; seine Auflösung steht am Ende der Lektion, im
+# Buch am Anfang des nächsten Kapitels.
+#
+# Reihenfolge: die lexikografische Sortierung der Lektions-Ids, darum die
+# auf zwei Stellen genullten NN-Prefixe.
+schema_version: "1.5"
+name: Mutation Testing in der Praxis
+description: >-
+  Begleitendes Lernset zum Buch "Mutation Testing in der Praxis.
+  Testqualität messen mit Java und PIT": warum Coverage täuscht, wie PIT
+  Mutanten erzeugt und bewertet, wie du überlebende Mutanten in Tests
+  verwandelst und Mutation Testing in Pipeline, Legacy-Code, Team und
+  KI-Workflow bringst. Eine Lektion je Kapitel, mit dem Mutanten des
+  Kapitels als Aufgabe.
+sets:
+  - id: mutation-testing-in-der-praxis
+    title: Mutation Testing in der Praxis
+    title_native: Mutation Testing in der Praxis
+    target_language: de
+    source_language: de
+    domain: software
+    # Sachthema: bewusst ohne Sprachniveau (engine#127, level-Vertrag).
+    level: none
+    path: sets/de/mutation-testing-in-der-praxis
+    version: "1.0.0"
+    lesson_count: 13
+    # Aus dem Buch erzeugt und noch nicht fachlich geprüft: review_status
+    # richtet sich nach der HERKUNFT, nicht nach der Qualität.
+    review_status: generated
+    book:
+      title: "Mutation Testing in der Praxis: Testqualität messen mit Java und PIT"
+      author: Asterios Raptis
+      url: https://www.amazon.de/dp/B0HTKDHQLM
+      asin: B0HTKDHQLM
+    tags:
+      - buch
+      - mutation-testing
+      - java
+      - pit
+      - testqualitaet
+metadata:
+  author: Asterios Raptis
+  license: CC-BY-SA-4.0
+  lessons:
+    - 01-kapitel-1-die-coverage-luege.json
+    - 02-kapitel-2-was-mutation-testing-ist.json
+    - 03-kapitel-3-kosten-und-grenzen.json
+    - 04-kapitel-4-pit-einrichten.json
+    - 05-kapitel-5-berichte-lesen.json
+    - 06-kapitel-6-tests-die-mutanten-toeten.json
+    - 07-kapitel-7-performance.json
+    - 08-kapitel-8-ci-integration.json
+    - 09-kapitel-9-legacy-code.json
+    - 10-kapitel-10-einfuehrung-im-team.json
+    - 11-kapitel-11-warum-ki-tests-taeuschen.json
+    - 12-kapitel-12-die-feedbackschleife.json
+    - 13-bonuskapitel-die-gegenprobe.json

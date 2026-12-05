@@ -1,0 +1,292 @@
+{
+  "id": "07-chapter-7-performance",
+  "title": "Chapter 7: Performance",
+  "description": "Where the run time of a mutation run goes, how much threads, scope, and incremental analysis bring, and why a threshold set too low doesn't protect against decay.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 15,
+  "cards": [
+    {
+      "id": "incremental-analysis",
+      "stable_id": "card-mxach1id0da8w",
+      "front": "Incremental analysis",
+      "back": "PIT reuses results from earlier runs. It is switched on through `withHistory`, and since PIT 1.23.0 it needs a plugin of its own.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-7",
+        "terms"
+      ]
+    },
+    {
+      "id": "target-classes",
+      "stable_id": "card-mxach1id0db45",
+      "front": "Target classes",
+      "back": "The classes that are mutated (`targetClasses`). Without a setting, PIT takes all packages it finds.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-7",
+        "terms"
+      ]
+    },
+    {
+      "id": "minion",
+      "stable_id": "card-mxach1id0dc5i",
+      "front": "Minion",
+      "back": "A separate Java process that PIT starts for the tests.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-7",
+        "terms"
+      ]
+    },
+    {
+      "id": "timeout",
+      "stable_id": "card-mxach1id0dddg",
+      "front": "Timeout",
+      "back": "State `TIMED_OUT`: The mutant ran into an endless loop, and PIT canceled after a time limit.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-7",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "Where the Time Goes",
+      "body": "# Where the Time Goes and What Each Knob Brings\n\nThe measurements use `silly-collection`, an open-source library of helper methods for lists, maps, and arrays: 28 source files with classes, 39 test classes, 1,347 mutants with `DEFAULTS` and `STRONGER`, the project's setting. Comparisons are made only on the same machine, because the same configuration took 82 to 85, 83 to 88, and 96 to 101 seconds on three runners.\n\nThis leaves the tables with a quirk. Each series of measurements ran on a different machine, so each table has its own reference value in the first row. The same setting therefore appears once with 82, once with 88, and once with 98 seconds. What you can compare is the ratio within a table, not the number of seconds between two tables.\n\nPIT divides every run into phases. For the run with four threads, the breakdown looks like this:\n\n```text\n> pre-scan for mutations : < 1 second\n> scan classpath : < 1 second\n> coverage and dependency analysis : 3 seconds\n> build mutation tests : < 1 second\n> run mutation analysis : 1 minutes and 16 seconds\n> Total  : 1 minutes and 20 seconds\n```\n\nChapter 3 explained the phases and predicted that the last one dominates. Here it is measured: 76 of 80 seconds go into the mutation analysis. Running the tests once and recording the coverage costs three seconds.\n\n```text\n>> Ran 3554 tests (2.64 tests per mutation)\n```\n\nOn average, 2.64 tests ran against each mutant. PIT starts only the tests that execute the mutated line, and it stops at the first red one.\n\n## Threads: Less Gain Than Expected\n\nFour processors, four threads, four times as fast: that is the expectation. What is measured is something else.\n\n| Threads | Seconds | Compared with one thread |\n| --- | --- | --- |\n| 1 | 99 (99 to 103) | Reference value |\n| 2 | 81 (79 to 81) | 18 percent faster |\n| 4 | 82 (82 to 85) | 17 percent faster |\n| 8 | 88 (87 to 88) | 11 percent faster |\n\nThe second thread brings almost a fifth. The third and fourth bring nothing more. Eight threads on four processors are slower than two.\n\nPIT bundles the mutants of each class into one unit, and each unit runs in its own helper process, a minion as in Chapter 4. The parameter `mutationUnitSize` splits large classes. Measured with four threads, on yet another machine:\n\n| Largest unit | Units | Seconds | Compared with the default |\n|------------------------------|----------------|------------------------------|------------------------|\n| Default, one unit per class | 35 | 97 (95 to 100) | Reference value |\n| At most 50 mutants | 48 | 113 (112 to 114) | 1.16 times |\n| At most 10 mutants | 151 | 222 (215 to 222) | 2.29 times |\n\nMore units make the run slower, not faster. The configuration of threads is one line. In Gradle:\n\n```groovy\npitest {\n    threads = 2\n}\n```\n\n## Scope: The Biggest Lever\n\nLimiting the run to one package is the most effective measure. The package `list` contains 10 of the 28 source files.\n\n| Scope | Mutants | Seconds | Compared with the whole project |\n|----------------------------|------------------|--------------------------|----------------------------|\n| Whole project | 1,347 | 98 (96 to 101) | Reference value |\n| Only the package `list` | 582 | 46 (45 to 47) | 0.47 times |\n\nFewer than half the mutants, fewer than half the time. The time follows the number of mutants almost linearly. In Gradle:\n\n```groovy\npitest {\n    targetClasses = [\"io.github.astrapi69.collection.list.*\"]\n}\n```"
+    },
+    {
+      "id": "ex-cloze-analysis",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The expensive phase",
+      "exercise": {
+        "id": "ex-cloze-analysis",
+        "stable_id": "ex-mxach1id0dee3",
+        "type": "cloze",
+        "prompt": "Fill in the blank.",
+        "card_ids": [],
+        "sentence": "In a project with 1,347 mutants, 95 percent of the run time goes into the ___.",
+        "blanks": [
+          {
+            "accept": [
+              "mutation analysis"
+            ], "stable_id": "blank-mxach1id0dfn7"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "coverage measurement",
+          "classpath scan",
+          "building the mutants"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-threads",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Gain from threads",
+      "exercise": {
+        "id": "ex-mc-threads",
+        "stable_id": "ex-mxach1id0dgx8",
+        "type": "multiple_choice",
+        "prompt": "On the runner that reports four processors: how much faster was the run with 8 threads compared with one thread?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "11 percent faster",
+            "correct": true, "stable_id": "opt-mxach1id0dhvi"
+          },
+          {
+            "text": "Four times as fast", "stable_id": "opt-mxach1id0di14"
+          },
+          {
+            "text": "Twice as fast", "stable_id": "opt-mxach1id0dj4w"
+          },
+          {
+            "text": "Slower than with one thread", "stable_id": "opt-mxach1id0dkvb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-machine",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The same machine",
+      "exercise": {
+        "id": "ex-tiles-machine",
+        "stable_id": "ex-mxach1id0dlkh",
+        "type": "word_tiles",
+        "prompt": "Build the rule for comparing run times.",
+        "card_ids": [],
+        "tiles": [
+          "Compare",
+          "only",
+          "on",
+          "the",
+          "same",
+          "machine."
+        ]
+      }
+    },
+    {
+      "id": "ex-free-minion",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "One term",
+      "exercise": {
+        "id": "ex-free-minion",
+        "stable_id": "ex-mxach1id0dmu0",
+        "type": "free_text",
+        "prompt": "What is the separate Java process called that PIT starts for the tests?",
+        "card_ids": [
+          "minion"
+        ],
+        "accept": [
+          "Minion",
+          "a minion",
+          "the minion",
+          "Minions"
+        ],
+        "distractors": [
+          "Thread",
+          "Runner"
+        ],
+        "hint": "Each work unit runs in a helper process of its own."
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Incremental Analysis",
+      "body": "# Incremental Analysis: Only with a Plugin\n\nThe most tempting shortcut is to reuse results of earlier runs. PIT calls that incremental analysis and switches it on via `withHistory`.\n\nAnyone who tries this with PIT 1.30 without further preparation sees the run abort:\n\n```text\nHistory has been enabled but no history plugin has been installed/activated.\n```\n\nSince version 1.23.0, the analysis has lived in a separate plugin. It is free, comes from the developer of PIT, and has the coordinates `org.pitest:pitest-history-plugin`. The only published version is 0.0.1 from February 2026. In Gradle, it takes two entries:\n\n```groovy\npitest {\n    withHistory = true\n}\n\ndependencies {\n    pitest \"org.pitest:pitest-history-plugin:0.0.1\"\n}\n```\n\nOn the larger project, with Gradle, three consecutive runs on the same machine were measured:\n\n| Run | Mutants analyzed | Test runs | Seconds | Compared with the first run |\n| --- | --- | --- | --- | --- |\n| First run, writes the history | 1,347 | 3,588 | 105 | Reference value |\n| Nothing changed | 0 | 0 | 9 | 0.09 times |\n| One class changed | 75 | 93 | 14 | 0.13 times |\n\nAfter a change to one class, PIT analyzes 75 mutants anew and takes 1,274 from the history. That is about a tenth of the time. The history has to survive the run: on your own machine, it stays where it is; in a pipeline, every run starts on a fresh machine, and the file has to be cached explicitly.\n\nThis gives the rules for the order in which you turn the knobs that affect run time: scope first, then the tests, measure threads instead of assuming, and choose operators by benefit, not by time. And one rule for everyone who collects such numbers themselves: compare only what ran on the same machine, and give the middle value with the range. A single number from a pipeline is an anecdote."
+    },
+    {
+      "id": "ex-cloze-plugin",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "What the history needs",
+      "exercise": {
+        "id": "ex-cloze-plugin",
+        "stable_id": "ex-mxach1id0dn9h",
+        "type": "cloze",
+        "prompt": "Fill in the blank.",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "sentence": "Incremental analysis has needed a ___ of its own since PIT 1.23.0.",
+        "blanks": [
+          {
+            "accept": [
+              "plugin"
+            ], "stable_id": "blank-mxach1id0domy"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "profile",
+          "script",
+          "Gradle module"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-history",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "After the change",
+      "exercise": {
+        "id": "ex-mc-history",
+        "stable_id": "ex-mxach1id0dpgn",
+        "type": "multiple_choice",
+        "prompt": "After a change to one class: how many mutants does PIT analyze anew with the history in the Gradle run?",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "options": [
+          {
+            "text": "75",
+            "correct": true, "stable_id": "opt-mxach1id0dqe7"
+          },
+          {
+            "text": "0", "stable_id": "opt-mxach1id0dru2"
+          },
+          {
+            "text": "1,274", "stable_id": "opt-mxach1id0dsss"
+          },
+          {
+            "text": "1,347", "stable_id": "opt-mxach1id0dtw2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "Terms in this chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mxach1id0duyj",
+        "type": "matching",
+        "prompt": "Match each term with its meaning.",
+        "card_ids": [
+          "incremental-analysis",
+          "target-classes",
+          "minion",
+          "timeout"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant of the Chapter",
+      "body": "# Mutant of the Chapter\n\nA team builds the mutation run into its pipeline and sets a threshold: if the share of killed mutants falls below 80 percent, the build fails. The project stands at 98 percent.\n\nDuring a refactoring, a developer accidentally deletes a test class. The share falls to 91 percent. The pipeline stays green.\n\nWhat is wrong with the threshold, and what would a rule look like that notices this case?"
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "What is wrong with the threshold?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxach1id0dvk5",
+        "type": "multiple_choice",
+        "prompt": "What is wrong with a threshold of 80 percent in a project with 98 percent killed mutants?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "It sits far below the current level, so 18 percentage points of damage go unnoticed",
+            "correct": true, "stable_id": "opt-mxach1id0dwla"
+          },
+          {
+            "text": "It measures line coverage instead of killed mutants", "stable_id": "opt-mxach1id0dxe2"
+          },
+          {
+            "text": "A threshold can never notice the loss of a test class", "stable_id": "opt-mxach1id0dyux"
+          },
+          {
+            "text": "The pipeline doesn't run the mutation run at all", "stable_id": "opt-mxach1id0dzl1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-solution",
+      "type": "theory",
+      "title": "The Solution",
+      "body": "# The Solution\n\nThe threshold was at 80 percent, the project at 98. Between the two numbers there is room for 18 percentage points of damage, and the loss of a test class fits in comfortably. A threshold far below the current level protects only against catastrophe, not against decay.\n\nYou can reproduce the case in the companion project. All 15 mutants are killed. Then the test class `PriceCalculatorTest` disappears. PIT reports:\n\n```text\n>> Line Coverage (for mutated classes only): 20/22 (91%)\n>> Generated 15 mutations Killed 13 (87%)\n>> Mutations with no coverage 2. Test strength 100%\n```\n\nThe numbers of the reproduction differ from those in the task: 13 of 15 mutants are killed (87 percent), and the 91 percent in the output is line coverage.\n\nWith `mutationThreshold` 80, the build stays green. Two rules would have noticed the case. One sets the threshold just below the current level. The other compares not with a fixed number but with the previous state. Both appear in Chapter 8.\n\nFrom the book *Mutation Testing in Practice*, Chapter 7 and the start of Chapter 8."
+    }
+  ]
+}

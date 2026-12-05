@@ -1,0 +1,349 @@
+{
+  "id": "10-kapitel-10-einfuehrung-im-team",
+  "title": "Kapitel 10: Einführung im Team",
+  "description": "Warum der Mutation Score als Ziel nachgibt, welche Kennzahlen besser halten und was du auf fünf typische Fragen antwortest.",
+  "target_language": "de",
+  "source_language": "de",
+  "domain": "software",
+  "estimated_minutes": 14,
+  "cards": [
+    {
+      "id": "goodharts-gesetz",
+      "stable_id": "card-mxach1i806fbd",
+      "front": "Goodharts Gesetz",
+      "back": "Sobald eine Messgröße zum Ziel wird, taugt sie nicht mehr als Messgröße.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-10",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "mutation-score",
+      "stable_id": "card-mxach1i806gqg",
+      "front": "Mutation Score",
+      "back": "Anteil der getöteten Mutanten an allen erzeugten. Vergleichbar sind zwei Scores nur bei gleichem Werkzeug, gleicher Version, gleichen Operatoren, gleichen Ausschlüssen und gleichem Umfang.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-10",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "ausschluss",
+      "stable_id": "card-mxach1i806hxl",
+      "front": "Ausschluss",
+      "back": "Eine Einstellung, die Klassen, Methoden oder Aufrufe von der Mutation ausnimmt (`excludedClasses`, `excludedMethods`, `avoidCallsTo`). Ein Ausschluss beschreibt eine Art von Code, nicht eine unbequeme Stelle, und braucht einen Grund.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-10",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "vergleichsdatei",
+      "stable_id": "card-mxach1i806i7y",
+      "front": "Vergleichsdatei",
+      "back": "Die Datei, mit der die Sperrklinke vergleicht, mit einer Zeile je erkannten Mutanten. In Kapitel 8 heißt sie `mutation-baseline.txt`, in Kapitel 9 `legacy-baseline.txt`.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-10",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "teststaerke",
+      "stable_id": "card-mxach1i806jek",
+      "front": "Teststärke",
+      "back": "Anteil der getöteten Mutanten an denen, die von Tests erreicht werden.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-10",
+        "begriffe"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "Warum die Prozentzahl nachgibt",
+      "body": "# Warum die Prozentzahl nachgibt\n\nDer Mutation Score ist ein Bruch. Im Zähler stehen die erkannten Mutanten, im Nenner alle erzeugten. Jeder der vier Wege aus der Auflösung am Ende von Kapitel 9 arbeitet am Nenner oder an beiden zugleich, und keiner braucht dafür einen Test.\n\nKapitel 2 hat die Bedingungen genannt, unter denen sich zwei Scores vergleichen lassen: gleiches Werkzeug, gleiche Version, gleiche Operatoren. Kapitel 9 hat eine hinzugefügt, gleiche Ausschlüsse, und die Messung hier eine weitere: gleichen Umfang. Zwischen zwei Teams sind selten alle erfüllt, und niemand muss dafür etwas verbergen. Ein Team mit viel generiertem Code schließt mehr aus als eines mit reiner Fachlogik.\n\nDaraus folgt eine einfache Regel: Ein Score ohne seine Konfiguration ist keine Angabe. Kapitel 8 hat an vier echten Projekten gezeigt, wie das aussieht. Eines davon lässt zusätzlich zur Gruppe `DEFAULTS` die Gruppe `STRONGER` laufen, die anderen drei nicht, und die Tabelle dort sagt ausdrücklich, dass ihre Zeilen untereinander nicht vergleichbar sind.\n\n## Die Anzahl hält besser\n\nSieh dir die Spalte „Erkannt“ der Tabelle aus der Auflösung am Ende von Kapitel 9 noch einmal an: 4, 4, 4, 2, 3. Keine der vier Einstellungen hat sie erhöht. Zwei haben sie gesenkt, weil weniger gefragt wurde.\n\nDas ist kein Zufall dieser Läufe, aber auch kein Gesetz. Ein Ausschluss und ein kleinerer Umfang können die Anzahl nicht erhöhen, höchstens senken, denn sie nehmen Mutanten weg. Andere Operatoren können sie in beide Richtungen bewegen: In Kapitel 2 töteten dieselben Tests mit `STRONGER` vier Mutanten statt drei. Die Anzahl ist deshalb nur bei fester Konfiguration eine Kennzahl. Steht die Konfiguration fest, bewegt sie sich nach oben nur, wenn ein Test etwas Neues bemerkt. Zum Vergleich die Verbesserung aus Kapitel 9, bei der die Tests von `LateFee` den genauen Wert und beide Seiten der Grenze prüfen:\n\n| Lauf | Mutanten | Erkannt | Score |\n|----------------------------------------------------|-----------------|----------------|---------------|\n| Wie es ist | 12 | 4 | 33 % |\n| Tests einer Klasse nachgezogen | 12 | 7 | 58 % |\n| Dasselbe, und die ungetestete Klasse ausgeschlossen | 7 | 7 | 100 % |\n\nDie letzte Zeile zeigt beides nebeneinander. Die echte Arbeit bringt drei erkannte Mutanten. Der Ausschluss bringt 42 Prozentpunkte und keinen einzigen Mutanten. Wer nur den Score sieht, kann die beiden nicht unterscheiden. Wer die Anzahl sieht, schon.\n\nDiese Anzahl gibt es bereits, und sie hat einen Ort: Es sind die Zeilen der Datei, mit der die Sperrklinke aus Kapitel 8 und 9 vergleicht, dort `mutation-baseline.txt` und `legacy-baseline.txt`, hier kurz Vergleichsdatei genannt. Die Datei wächst nur, wenn ein Pull Request sie neu schreibt, und jede neue Zeile nennt den Mutanten, der jetzt stirbt. Das ist die Kennzahl, die der Bereichsleiter bekommen kann: wie viele Zeilen dazugekommen sind. In der Aufgabe waren es 1.200 in einem halben Jahr. Ein Wechsel der Operatoren oder ein neuer Ausschluss fällt dabei auf, denn er ändert Zeilen der Datei oder die Konfiguration, und beides steht im Diff.\n\n## Auch die Anzahl hat einen billigen Weg\n\nEs wäre bequem, an dieser Stelle aufzuhören. Die Messung erlaubt es nicht.\n\nDie ungetestete Klasse `InvoiceNumber` bekommt einen Test, wie ihn jeder in zwei Minuten schreibt, der nur die Abdeckung heben will:\n\n```java\n@Test\nvoid runsWithoutError() {\n    InvoiceNumber invoiceNumber = new InvoiceNumber();\n    invoiceNumber.format(2026, 1);\n    invoiceNumber.isCurrent(2026, 2026);\n}\n```\n\nDer Test ruft beide Methoden auf und prüft nichts. Der Lauf danach:\n\n```text\n>> Line Coverage (for mutated classes only): 10/11 (91%)\n>> Generated 12 mutations Killed 6 (50%)\n>> Mutations with no coverage 0. Test strength 50%\n```\n\nDie Zeilenabdeckung steigt von 55 auf 91 Prozent, der Score von 33 auf 50, die Zahl der erkannten Mutanten von 4 auf 6. Zwei Mutanten sterben, obwohl der Test keine einzige Assertion enthält. Beide sitzen in der Prüfung `number < 1`. Der Mutant kehrt die Bedingung um oder verschiebt ihre Grenze, die Methode wirft für die gültige Nummer 1 eine Ausnahme, und eine Ausnahme, die der Test nicht abfängt, macht ihn rot.\n\nDas sind echte Treffer. Der Test würde diesen Fehler bemerken. Aber drei der fünf Mutanten überleben, darunter der, der statt der Rechnungsnummer einen leeren Text liefert. Die Klasse sieht getestet aus und ist es zu zwei Fünfteln.\n\nEine Zahl hat das bemerkt: Die Teststärke ist von 57 auf 50 Prozent gefallen. Mehr Code wird erreicht, und ein kleinerer Teil davon wird geprüft. Als Ziel taugt die Teststärke so wenig wie der Score. Als zweite Zahl neben der Anzahl zeigt sie, ob neue Tests prüfen oder nur ausführen.\n\nDie Lehre daraus ist unbequem und einfach. Es gibt keine Kennzahl, die das Lesen ersetzt. Die Anzahl ist schwerer nach oben zu bewegen als der Score, weil sie bei fester Einstellung einen Test verlangt. Ob der Test etwas taugt, sieht nur, wer ihn ansieht. Dafür gibt es den Review, und die Vergleichsdatei legt ihm jede neue Zeile vor."
+    },
+    {
+      "id": "ex-cloze-konfiguration",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Ohne Konfiguration",
+      "exercise": {
+        "id": "ex-cloze-konfiguration",
+        "stable_id": "ex-mxach1i806kog",
+        "type": "cloze",
+        "prompt": "Fülle die Lücke.",
+        "card_ids": [
+          "mutation-score"
+        ],
+        "sentence": "Ein Score ohne seine Konfiguration ist keine ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Angabe"
+            ], "stable_id": "blank-mxach1i806l19"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Regel",
+          "Messung",
+          "Grenze"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-anzahl",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Was die Anzahl nicht erhöht",
+      "exercise": {
+        "id": "ex-mc-anzahl",
+        "stable_id": "ex-mxach1i806m1j",
+        "type": "multiple_choice",
+        "prompt": "Welche der folgenden Möglichkeiten kann die Zahl der erkannten Mutanten nicht erhöhen?",
+        "card_ids": [
+          "ausschluss",
+          "vergleichsdatei"
+        ],
+        "options": [
+          {
+            "text": "Ein Ausschluss oder ein kleinerer Umfang",
+            "correct": true, "stable_id": "opt-mxach1i806n25"
+          },
+          {
+            "text": "Andere Operatoren", "stable_id": "opt-mxach1i806olb"
+          },
+          {
+            "text": "Ein Test, der bei fester Konfiguration etwas Neues bemerkt", "stable_id": "opt-mxach1i806prg"
+          },
+          {
+            "text": "Ein Test ohne Assertion, der den Code aufruft", "stable_id": "opt-mxach1i806qis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-ohne-assertion",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Der Test ohne Assertion",
+      "exercise": {
+        "id": "ex-mc-ohne-assertion",
+        "stable_id": "ex-mxach1i806rlk",
+        "type": "multiple_choice",
+        "prompt": "Der Test `runsWithoutError` ruft beide Methoden von `InvoiceNumber` auf und prüft nichts. Welche Zahl fällt danach?",
+        "card_ids": [
+          "teststaerke"
+        ],
+        "options": [
+          {
+            "text": "Die Teststärke fällt von 57 auf 50 Prozent.",
+            "correct": true, "stable_id": "opt-mxach1i806sra"
+          },
+          {
+            "text": "Die Zeilenabdeckung fällt von 55 auf 50 Prozent.", "stable_id": "opt-mxach1i806tgw"
+          },
+          {
+            "text": "Der Mutation Score fällt von 33 auf 29 Prozent.", "stable_id": "opt-mxach1i806ukz"
+          },
+          {
+            "text": "Die Zahl der erkannten Mutanten fällt von 6 auf 4.", "stable_id": "opt-mxach1i806vrf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Was du stattdessen anbietest",
+      "body": "# Was du stattdessen anbietest\n\nAus den Messungen ergeben sich vier Kennzahlen. Die Einordnung ist eine Empfehlung.\n\n| Kennzahl | Was sie zeigt | Billiger Weg, sie zu bewegen |\n| --- | --- | --- |\n| Zeilen der Vergleichsdatei, Zuwachs je Quartal | Wie viele Mutanten die Tests neu erkennen | Tests ohne Assertion: zwei erkannte Mutanten mehr, also zwei Zeilen |\n| Nicht erkannte Mutanten in geändertem Code, überlebend oder ohne Abdeckung | Ob Neues von Anfang an geprüft ist | Ein Test ohne Assertion oder ein Ausschluss; beides steht im Diff des Pull Requests |\n| Teststärke, als Verlauf | Ob Tests prüfen oder nur ausführen | Ungetesteten Code ungetestet lassen |\n| Ausschlüsse und Umfang des Laufs (Zielklassen, Operatoren), jede Änderung mit Grund | Wie viel aus der Frage herausgenommen wurde | In diesen Läufen keiner: Alle vier Wege vom Anfang des Kapitels ändern Ausschlüsse, Zielklassen oder Operatoren |\n\nKeine dieser Zahlen gehört in eine Rangliste, und keine in eine Zielvereinbarung. Sie gehören in die Besprechung des Teams, das sie erzeugt. Dem Bereichsleiter lässt sich das ohne Belehrung sagen: Die Übersicht bekommt er, aber als Verlauf je Team und nicht als Vergleich zwischen Teams. Ein Team, dessen Datei wächst, erkennt mehr Mutanten als vorher; ob seine Tests dabei besser werden, zeigt der Review. Ob es besser ist als ein anderes, sagt keine dieser Zahlen.\n\nDer Mutation Score selbst bleibt, wo Kapitel 8 ihn hingestellt hat: als Schwelle knapp unter dem Stand, die den groben Schaden meldet. Als Wächter ist er brauchbar. Als Ziel wird er zu dem, was Kapitel 1 über die Coverage gesagt hat.\n\n## Fünf Fragen im Gespräch\n\nIrgendwann sitzt du in einem Besprechungsraum und sollst in zwanzig Minuten erklären, warum das Team ein weiteres Werkzeug braucht. Dein Gegenüber hat das Budget, kennt die Coverage-Zahl aus dem letzten Bericht und stellt fünf Fragen. Zu jeder gibt es eine Antwort, hinter der eine Messung aus diesem Buch steht, und einen Satz, den du besser nicht sagst.\n\n### Erste Frage: „Wir haben 85 Prozent Abdeckung. Wozu noch etwas?“\n\nSo sagst du es: „Die Abdeckung sagt, welchen Code unsere Tests ausführen. Sie sagt nicht, ob die Tests einen Fehler darin bemerken würden. Ich habe es an einer unserer Klassen ausprobiert.“ Dann zeigst du die Klasse, die Abdeckung und die Überlebenden.\n\nWas du nicht sagst: „Coverage ist wertlos.“ Sie bleibt die Voraussetzung, und dein Gegenüber hat sie vermutlich selbst eingeführt.\n\n### Zweite Frage: „Was kostet das?“\n\nSo sagst du es: „Die Maschine kostet Minuten je Lauf. Die eigentliche Ausgabe ist, dass wir Tests nachschärfen, wo das Werkzeug Lücken zeigt. Das ist Arbeit, die wir ohnehin schulden. Jetzt sehen wir, wo.“\n\nWas du nicht sagst: „Das läuft nebenbei mit.“ Der Lauf ja, die Auswertung nicht.\n\n### Dritte Frage: „Und was bringt es?“\n\nSo sagst du es: „Wir wissen danach, welchen Tests wir trauen können. Das wissen wir heute nicht.“\n\nWas du nicht sagst: „Wir haben dann weniger Fehler in Produktion.“ Vielleicht stimmt es. Belegen kannst du es erst in einem Jahr, und auch dann nur schwer.\n\n### Vierte Frage: „Kann ich damit die Teams vergleichen?“\n\nSo sagst du es: „Ich kann Ihnen jedes Team mit sich selbst vergleichen. Dafür habe ich eine Zahl, die bei fester Einstellung nur steigt, wenn Tests mehr erkennen.“\n\nWas du nicht sagst: „Die Teams würden die Zahl manipulieren.“ Das hört niemand gern, und es stimmt auch nicht. Sie würden sie optimieren, wie man es von ihnen verlangt hat.\n\n### Fünfte Frage: „Woran sehe ich dann, dass es vorangeht?“\n\nSo sagst du es: „Sie bekommen je Team, wie viele Mutanten die Tests neu erkennen. Und einmal im Quartal sehen wir uns gemeinsam an, was hinter den Zahlen steht.“\n\nWas du nicht sagst: „Diese Zahl lässt sich nicht austricksen.“ Jede lässt sich. Bei fester Einstellung kostet diese dabei wenigstens einen Test, und jeder neue Test liegt im Review vor.\n\n## Kurz gefasst\n\n- Mit denselben Tests lag der Score je nach Einstellung zwischen 27 und 100 Prozent. Ein Score ohne seine Konfiguration ist keine Angabe.\n- Vergleichbar sind zwei Scores nur bei gleichem Werkzeug, gleicher Version, gleichen Operatoren, gleichen Ausschlüssen und gleichem Umfang.\n- Die Zahl der erkannten Mutanten stieg in diesen Läufen durch keine Einstellung. Ausschlüsse und kleinerer Umfang können sie nicht erhöhen, andere Operatoren können sie ändern. Bei fester Konfiguration steigt sie nur, wenn Tests mehr erkennen.\n- Auch sie hat einen billigen Weg: Ein Test ohne Assertion brachte zwei erkannte Mutanten und ließ drei überleben. Die Teststärke fiel dabei.\n- Keine Kennzahl ersetzt den Blick in den Test. Kennzahlen gehören als Verlauf zum Team und nicht als Rangliste zwischen Teams.\n- Das stärkste Argument im Gespräch ist nach meiner Einschätzung eine Klasse aus dem eigenen Projekt mit voller Abdeckung und überlebenden Mutanten.\n- Die Kosten sind Minuten in der Pipeline und Arbeitszeit für die Auswertung. Nenne beide.\n- Versprich nichts, was du nicht messen kannst, und nenne die Grenzen selbst."
+    },
+    {
+      "id": "ex-free-teststaerke",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Prüfen oder nur ausführen",
+      "exercise": {
+        "id": "ex-free-teststaerke",
+        "stable_id": "ex-mxach1i806wrx",
+        "type": "free_text",
+        "prompt": "Welche Kennzahl zeigt als Verlauf, ob Tests prüfen oder nur ausführen?",
+        "card_ids": [
+          "teststaerke"
+        ],
+        "accept": [
+          "Teststärke",
+          "die Teststärke",
+          "Teststärke als Verlauf"
+        ],
+        "distractors": [
+          "Mutation Score",
+          "Zeilenabdeckung"
+        ],
+        "hint": "Gesucht ist die dritte Zeile der Tabelle mit den vier Kennzahlen."
+      }
+    },
+    {
+      "id": "ex-tiles-lesen",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Die unbequeme Lehre",
+      "exercise": {
+        "id": "ex-tiles-lesen",
+        "stable_id": "ex-mxach1i806xdr",
+        "type": "word_tiles",
+        "prompt": "Bilde den Satz, der die Lehre des Kapitels über Kennzahlen zusammenfasst.",
+        "card_ids": [
+          "goodharts-gesetz",
+          "mutation-score"
+        ],
+        "tiles": [
+          "Es",
+          "gibt",
+          "keine",
+          "Kennzahl,",
+          "die",
+          "das",
+          "Lesen",
+          "ersetzt."
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-vergleich",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Teams vergleichen?",
+      "exercise": {
+        "id": "ex-mc-vergleich",
+        "stable_id": "ex-mxach1i806yr4",
+        "type": "multiple_choice",
+        "prompt": "Der Bereichsleiter fragt: „Kann ich damit die Teams vergleichen?“ Was antwortest du?",
+        "card_ids": [
+          "mutation-score",
+          "goodharts-gesetz"
+        ],
+        "options": [
+          {
+            "text": "Nein: Mit denselben Tests lag der Score je nach Einstellung zwischen 27 und 100 Prozent.",
+            "correct": true, "stable_id": "opt-mxach1i806zcr"
+          },
+          {
+            "text": "Ja, sobald alle Teams dasselbe Werkzeug verwenden.", "stable_id": "opt-mxach1i8070bm"
+          },
+          {
+            "text": "Ja, als Rangliste, denn der Score lässt sich nicht austricksen.", "stable_id": "opt-mxach1i8071yv"
+          },
+          {
+            "text": "Ja, wenn die Zahl in die Zielvereinbarungen einfließt.", "stable_id": "opt-mxach1i8072zz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-argument",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Das stärkste Argument",
+      "exercise": {
+        "id": "ex-mc-argument",
+        "stable_id": "ex-mxach1i8073ko",
+        "type": "multiple_choice",
+        "prompt": "Dein Gegenüber fragt: „Wir haben 85 Prozent Abdeckung. Wozu noch etwas?“ Was ist nach der Einschätzung des Buchs dein stärkstes Argument?",
+        "card_ids": [
+          "mutation-score"
+        ],
+        "options": [
+          {
+            "text": "Eine Klasse aus dem eigenen Projekt mit voller Abdeckung und überlebenden Mutanten",
+            "correct": true, "stable_id": "opt-mxach1i8074yr"
+          },
+          {
+            "text": "Die Aussage, dass Coverage wertlos ist", "stable_id": "opt-mxach1i8075k3"
+          },
+          {
+            "text": "Das Versprechen, dass danach weniger Fehler in Produktion sind", "stable_id": "opt-mxach1i8076wn"
+          },
+          {
+            "text": "Die Zusage, dass das Ganze nebenbei mitläuft", "stable_id": "opt-mxach1i8077vp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-begriffe",
+      "type": "exercise",
+      "title": "Die Begriffe des Kapitels",
+      "exercise": {
+        "id": "ex-match-begriffe",
+        "stable_id": "ex-mxach1i8078vg",
+        "type": "matching",
+        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
+        "card_ids": [
+          "goodharts-gesetz",
+          "mutation-score",
+          "ausschluss",
+          "vergleichsdatei",
+          "teststaerke"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant des Kapitels",
+      "body": "# Mutant des Kapitels\n\nEin Kollege hat eine Abkürzung gefunden. Er bittet einen KI-Assistenten, für die 40 ungetesteten Klassen des Projekts Tests zu schreiben. Am Abend sind es 600 neue Tests, alle grün. Die Zeilenabdeckung ist von 62 auf 94 Prozent gestiegen.\n\nBevor du den Pull Request liest: Welche zwei Zahlen aus diesem Kapitel willst du sehen, und was erwartest du? Nimm den Test ohne Assertion als Hinweis. Die Auflösung steht am Anfang von Kapitel 11."
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Welche zwei Zahlen?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxach1i80793h",
+        "type": "multiple_choice",
+        "prompt": "Ein KI-Assistent hat 600 neue, grüne Tests für 40 ungetestete Klassen geschrieben, die Zeilenabdeckung ist von 62 auf 94 Prozent gestiegen. Welche zwei Zahlen willst du vor dem Pull Request sehen?",
+        "card_ids": [
+          "teststaerke",
+          "vergleichsdatei"
+        ],
+        "options": [
+          {
+            "text": "Die Zahl der erkannten Mutanten und die Teststärke",
+            "correct": true, "stable_id": "opt-mxach1i807ajz"
+          },
+          {
+            "text": "Die Zeilenabdeckung und den Mutation Score", "stable_id": "opt-mxach1i807bbt"
+          },
+          {
+            "text": "Die Zahl der neuen Tests und die Zeilenabdeckung", "stable_id": "opt-mxach1i807cxr"
+          },
+          {
+            "text": "Nur den Mutation Score, ohne seine Konfiguration", "stable_id": "opt-mxach1i807d3a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-aufloesung",
+      "type": "theory",
+      "title": "Die Auflösung",
+      "body": "# Die Auflösung\n\nDie zwei Zahlen sind die Zahl der erkannten Mutanten und die Teststärke. Die erste zeigt, ob die 600 Tests etwas bemerken würden. Die zweite zeigt, ob sie den Code prüfen oder nur ausführen. Das ist die Antwort, die Kapitel 10 nahelegt.\n\nDie Erwartung dahinter hält der Messung nicht stand. Nach dem Test ohne Assertion aus Kapitel 10 läge es nahe, dass die Teststärke einbricht. In den Läufen dieses Kapitels tat sie das nicht. Von neun Sätzen KI-geschriebener Tests kamen sechs auf 100 Prozent, und zwei weitere, sobald ihr einziger roter Test abgeschaltet war. Beide Zahlen würden dir beim Pull Request des Kollegen vermutlich sagen: in Ordnung.\n\nDie Frage, die du zusätzlich stellen musst, hat keine Zahl. Sie lautet: Woher wussten die Tests, was richtig ist? Für 40 ungetestete Klassen eines alten Projekts ist die wahrscheinlichste Antwort nach meiner Einschätzung: aus dem Code. Was das bedeutet, zeigt die dritte Messung.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 10 und Anfang von Kapitel 11."
+    }
+  ]
+}

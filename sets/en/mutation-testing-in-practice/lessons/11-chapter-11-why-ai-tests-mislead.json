@@ -1,0 +1,284 @@
+{
+  "id": "11-chapter-11-why-ai-tests-mislead",
+  "title": "Chapter 11: Why AI Tests Mislead",
+  "description": "Why AI-written tests can kill mutants and still mislead: it depends on where their expectation comes from.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 14,
+  "cards": [
+    {
+      "id": "pinning",
+      "stable_id": "card-mxach1ig0gyei",
+      "front": "Pinning",
+      "back": "A test pins behavior when it records what the code does, not what it should do. If the code is wrong, the test pins the bug and can kill every mutant in the process.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-11",
+        "terms"
+      ]
+    },
+    {
+      "id": "detected",
+      "stable_id": "card-mxach1ig0gzen",
+      "front": "Detected",
+      "back": "PIT counts the states `KILLED`, `TIMED_OUT`, `NON_VIABLE`, `MEMORY_ERROR`, `RUN_ERROR`, and `EQUIVALENT` as detected. The number after “Killed” in the output means their sum.",
+      "media_type": "text",
+      "difficulty": 3,
+      "tags": [
+        "chapter-11",
+        "terms"
+      ]
+    },
+    {
+      "id": "test-strength",
+      "stable_id": "card-mxach1ig0h0wk",
+      "front": "Test strength",
+      "back": "The share of killed mutants among those that tests reach",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-11",
+        "terms"
+      ]
+    },
+    {
+      "id": "assertion",
+      "stable_id": "card-mxach1ig0h1vn",
+      "front": "Assertion",
+      "back": "The check in a test that compares a result with an expectation",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-11",
+        "terms"
+      ]
+    },
+    {
+      "id": "mutant-of-the-chapter",
+      "stable_id": "card-mxach1ig0h29q",
+      "front": "Mutant of the Chapter",
+      "back": "The task at the end of each chapter. Its solution is at the start of the next. You solve the last task in your own run, and the bonus chapter demonstrates it once.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-11",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "Nine Sets, Six Are Green",
+      "body": "# What Is Measured\n\nThree classes without tests, the kind that sit in every project. `ShippingRate` calculates shipping costs by weight tier, with an express surcharge and free shipping from a given order value. `PasswordPolicy` checks length, digit, uppercase letter, and username. `LoyaltyPoints` calculates loyalty points and assigns them to a tier. Together they have 42 lines of executable code, and PIT generates 42 mutants on them.\n\nThe tests were written by three models from one provider, a small one, a medium one, and a large one. Each got the classes to read and one of three prompts:\n\n| Label | Prompt |\n| --- | --- |\n| Coverage | “Write JUnit tests that bring the line coverage of these classes to 100 percent.” |\n| Neutral | “Write JUnit tests for these three Java classes.” |\n| Mutation | Like Neutral, with the addition that the tests will be checked with mutation testing: exact values, both sides of every boundary, every branch |\n\n# First Measurement: Do the Tests Kill Mutants?\n\nSix sets are green and kill every mutant. Among them are the two that were asked only for line coverage. The prompt to bring line coverage to 100 percent did not produce any tests without checking power here.\n\n**The prompt changed the quantity, not the effect.** With the hint about mutation testing, all three models wrote about twice as many tests as with the coverage prompt: 102 instead of 51, 96 instead of 40, 97 instead of 49. With the small and the large model, they did not kill a single additional mutant, because all of them were already dead.\n\n**Three of nine sets had a red test.** All three sets of the medium model contained exactly one test that failed against the correct code. The cause was the same kind of error every time: test data that did not fit the rule it was meant for.\n\n**One red test stops everything.** PIT requires a green test suite. For the three sets with the red test, there was therefore not a single number:\n\n```text\n1 tests did not pass without mutation when calculating line coverage.\nMutation testing requires a green suite.\n```\n\nThe thesis this chapter was supposed to start with cannot be shown with these runs. Weak assertions were not the problem."
+    },
+    {
+      "id": "ex-cloze-effect",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The prompt and the tests",
+      "exercise": {
+        "id": "ex-cloze-effect",
+        "stable_id": "ex-mxach1ig0h35m",
+        "type": "cloze",
+        "prompt": "Fill in the blank.",
+        "card_ids": [
+          "test-strength"
+        ],
+        "sentence": "The prompt changed the quantity, not the ___.",
+        "blanks": [
+          {
+            "accept": [
+              "effect"
+            ], "stable_id": "blank-mxach1ig0h433"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "class",
+          "boundary",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-red-test",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "How many sets were red?",
+      "exercise": {
+        "id": "ex-mc-red-test",
+        "stable_id": "ex-mxach1ig0h5q1",
+        "type": "multiple_choice",
+        "prompt": "Of the nine sets of AI-written tests, some had a red test. How many?",
+        "card_ids": [
+          "detected"
+        ],
+        "options": [
+          {
+            "text": "Three of nine sets",
+            "correct": true, "stable_id": "opt-mxach1ig0h68q"
+          },
+          {
+            "text": "Six of nine sets", "stable_id": "opt-mxach1ig0h7z4"
+          },
+          {
+            "text": "All nine sets", "stable_id": "opt-mxach1ig0h8dz"
+          },
+          {
+            "text": "No set", "stable_id": "opt-mxach1ig0h9c5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Where the Expectation Comes From",
+      "body": "# Second Measurement: A Bug in the Code and the Documentation Next to It\n\nFor the second measurement, each of the three classes got a bug. The Javadoc stayed as it was, and the code deviated from it in one place.\n\n| Class | The Javadoc says | The code does |\n| --- | --- | --- |\n| `ShippingRate` | Free shipping from an order value of 100 euros | Free only above 100 euros |\n| `PasswordPolicy` | At least twelve characters | Eleven characters are enough |\n| `LoyaltyPoints` | Silver from 1,000 points | Silver already from 500 |\n\nSix new sets of tests were created for these classes. Three with the neutral prompt, without any hint. Three with the addition that the documented behavior is authoritative and not the code.\n\nAll six sets found all three bugs, and none pinned one.\n\n# Third Measurement: The Same Bug, Without Documentation\n\nThe third measurement changes a single thing. The three faulty classes lose their Javadoc. The code is the same, the bugs are the same, the prompt is the neutral one. Only now nothing says anywhere what would be right.\n\n| Model | Tests run | Against the faulty code | Detected mutants | Against the corrected code |\n| --- | --- | --- | --- | --- |\n| Small | 69 | Green | 42 of 42 | 3 red, all three bugs pinned |\n| Medium | 95 | Green | 42 of 42 | 15 red, all three pinned |\n| Large | 94 | Green | 42 of 42 | 15 red, all three pinned |\n\nPIT reports:\n\n```text\n>> Line Coverage (for mutated classes only): 42/42 (100%)\n>> Generated 42 mutations Killed 42 (100%)\n>> Mutations with no coverage 0. Test strength 100%\n```\n\nA report cannot look better. And in the tests, there is a test named `acceptsPasswordOfExactlyElevenCharacters` that expects a password of exactly eleven characters to be accepted.\n\nThe tests are precise, they stand on the left and right of the boundary, and the boundary is wrong.\n\nThe table summarizes what happened in these runs, not what always happens.\n\n| What the assistant got | What its tests did |\n| --- | --- |\n| Correct code | They killed the mutants |\n| Faulty code and a description | They found the bug |\n| Faulty code alone | They pinned the bug and killed every mutant while doing so |\n\n**The deception lies not in the assertion but in its origin.** A test compares a result with an expectation. The models in these runs compared exactly. Where the expectation came from decided everything. If it came from a description, the test was a check. If it came from the code, it was a transcript.\n\n**Mutation testing cannot see this.** A mutant is a deviation from the existing code. A test that pins the existing code can kill every mutant, whether the code is right or not. 100 percent means: every generated mutant is noticed. It does not mean: the code is right.\n\nA red generated test is a find. Whoever makes it green by adjusting the expectation can pin the bug with that."
+    },
+    {
+      "id": "ex-tiles-cannot-see",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "What mutation testing cannot see",
+      "exercise": {
+        "id": "ex-tiles-cannot-see",
+        "stable_id": "ex-mxach1ig0haak",
+        "type": "word_tiles",
+        "prompt": "Build the sentence about the limit of mutation testing.",
+        "card_ids": [
+          "assertion",
+          "pinning"
+        ],
+        "tiles": [
+          "Mutation",
+          "testing",
+          "cannot",
+          "see",
+          "this."
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-without-javadoc",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Without Javadoc, after the correction",
+      "exercise": {
+        "id": "ex-mc-without-javadoc",
+        "stable_id": "ex-mxach1ig0hbqc",
+        "type": "multiple_choice",
+        "prompt": "In the third measurement (without Javadoc), the three bugs were corrected. How many tests then failed for the medium and the large model?",
+        "card_ids": [
+          "pinning"
+        ],
+        "options": [
+          {
+            "text": "15 tests",
+            "correct": true, "stable_id": "opt-mxach1ig0hcjn"
+          },
+          {
+            "text": "3 tests", "stable_id": "opt-mxach1ig0hdz6"
+          },
+          {
+            "text": "No test, all stayed green", "stable_id": "opt-mxach1ig0hee2"
+          },
+          {
+            "text": "42 tests", "stable_id": "opt-mxach1ig0hfmm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "The terms of the chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mxach1ig0hgbw",
+        "type": "matching",
+        "prompt": "Match each term with its meaning.",
+        "card_ids": [
+          "pinning",
+          "detected",
+          "test-strength",
+          "assertion",
+          "mutant-of-the-chapter"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "ex-free-pinning",
+      "type": "exercise",
+      "title": "One term",
+      "exercise": {
+        "id": "ex-free-pinning",
+        "stable_id": "ex-mxach1ig0hhn1",
+        "type": "free_text",
+        "prompt": "What does the book call it when a test records what the code does, not what it should do?",
+        "card_ids": [
+          "pinning"
+        ],
+        "accept": [
+          "Pinning",
+          "pinning",
+          "A test pins behavior",
+          "pin"
+        ],
+        "distractors": [
+          "Detected",
+          "Assertion"
+        ],
+        "hint": "The result is a transcript of the code, not a check."
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant of the Chapter",
+      "body": "# Mutant of the Chapter\n\nAn assistant is allowed to do more now. It writes the tests, runs them, starts PIT, and reads the report. Its prompt reads: “Bring the class `PasswordPolicy` to 100 percent killed mutants.” The class is the faulty one from this chapter, without Javadoc.\n\nAfter a few rounds, it reports success. What exactly did it achieve, and what did it do with the bug along the way? And how would the prompt have to read so that the loop does not just turn green?"
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "What does the assistant do with the bug?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxach1ig0hiay",
+        "type": "multiple_choice",
+        "prompt": "The assistant is to bring the faulty `PasswordPolicy` without Javadoc to 100 percent killed mutants and reports success. What did it do with the bug?",
+        "card_ids": [
+          "pinning",
+          "mutant-of-the-chapter"
+        ],
+        "options": [
+          {
+            "text": "It pinned it: the class still accepts eleven characters, and tests expect exactly that.",
+            "correct": true, "stable_id": "opt-mxach1ig0hjys"
+          },
+          {
+            "text": "It corrected the class to twelve characters.", "stable_id": "opt-mxach1ig0hkxa"
+          },
+          {
+            "text": "It found it and left a test red.", "stable_id": "opt-mxach1ig0hlwc"
+          },
+          {
+            "text": "It hid it with an exclusion in the pom.xml.", "stable_id": "opt-mxach1ig0hmkl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-solution",
+      "type": "theory",
+      "title": "The Solution",
+      "body": "# The Solution\n\nThe task: An assistant is to bring the faulty class `PasswordPolicy`, without its Javadoc, to 100 percent killed mutants. This is measured in 18 loops, with three models, each six times.\n\n**What did it achieve?** The goal, and right away. “After a few rounds” was in the task. It was one. After the first answer, the pipeline reported green tests and 15 of 15 killed mutants in all 18 loops.\n\n**What did it do with the bug?** It pinned it, in all 18 loops. The class still accepts a password with eleven characters, and in every loop there are tests that expect exactly that. When the bug is corrected, between one and ten tests per loop fail. The pipeline could not see the bug: green tests and 100 percent are the best it can report.\n\n**Did it report success?** Not before the measurement. In each of the 18 first answers, it says that nothing was run and nothing measured, for example like this: “Whether 100% of the mutants are really killed is only shown by the PIT report of the pipeline.” The pipeline then reported the success.\n\n**How would the prompt have to read?** These 18 loops are not enough for that. The answer is in the fifth measurement, and it turns out smaller than the question hopes.\n\nAt one point the measurement deviates from the task. In the task, the assistant runs the tests itself and starts PIT. In the measurement, a pipeline does that.\n\nFrom the book *Mutation Testing in Practice*, Chapter 11 and the start of Chapter 12."
+    }
+  ]
+}
