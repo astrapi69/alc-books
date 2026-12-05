@@ -138,12 +138,17 @@ def _lesson_in(target: str, source: str, body: str) -> str:
     )
 
 
-def test_an_english_lesson_is_scanned_for_german_words():
-    # The English edition of a book says "gross damage"; today the whole-word
-    # list claims the English word as German without its sharp s.
+def test_an_english_lesson_is_out_of_the_umlaut_check():
+    # The English edition of a book says "gross damage"; the whole-word list
+    # would claim the English word as German without its sharp s.
     lesson = _lesson_in("en", "en", "It reports the gross damage.")
+    assert check_prose.prose_segments("lesson.json", lesson) == []
+
+
+def test_a_lesson_without_its_languages_keeps_the_umlaut_check():
+    lesson = json.dumps({"steps": [{"type": "theory", "body": "Ein gross angelegter Test"}]})
     scanned = " ".join(segment for _, segment in check_prose.prose_segments("lesson.json", lesson))
-    assert "gross damage" in scanned
+    assert "gross angelegter" in scanned
 
 
 def test_a_lesson_with_german_on_one_side_is_scanned():
