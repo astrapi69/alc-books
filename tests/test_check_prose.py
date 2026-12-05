@@ -131,6 +131,27 @@ def test_lesson_code_fields_are_out_of_scope():
     assert "zurueck" not in scanned
 
 
+def _lesson_in(target: str, source: str, body: str) -> str:
+    return json.dumps(
+        {"target_language": target, "source_language": source, "steps": [{"type": "theory", "body": body}]},
+        ensure_ascii=False,
+    )
+
+
+def test_an_english_lesson_is_scanned_for_german_words():
+    # The English edition of a book says "gross damage"; today the whole-word
+    # list claims the English word as German without its sharp s.
+    lesson = _lesson_in("en", "en", "It reports the gross damage.")
+    scanned = " ".join(segment for _, segment in check_prose.prose_segments("lesson.json", lesson))
+    assert "gross damage" in scanned
+
+
+def test_a_lesson_with_german_on_one_side_is_scanned():
+    lesson = _lesson_in("en", "de", "Ein gross angelegter Test")
+    scanned = " ".join(segment for _, segment in check_prose.prose_segments("lesson.json", lesson))
+    assert "gross angelegter" in scanned
+
+
 def test_fenced_code_in_a_theory_body_is_out_of_scope():
     body = "Prosa ueber Effekte\n\n```jsx\nconst laeuft = true;\n```\n\nmehr Prosa"
     lesson = json.dumps({"steps": [{"type": "theory", "body": body}]}, ensure_ascii=False)
