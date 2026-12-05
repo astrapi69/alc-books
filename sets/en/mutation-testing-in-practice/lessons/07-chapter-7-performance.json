@@ -252,7 +252,7 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant of the Chapter",
-      "body": "# Mutant of the Chapter\n\nA team builds the mutation run into its pipeline and sets a threshold: if the share of killed mutants falls below 80 percent, the build fails. The project stands at 98 percent.\n\nDuring a refactoring, a developer accidentally deletes a test class. The share falls to 91 percent. The pipeline stays green.\n\nWhat is wrong with the threshold, and what would a rule look like that notices this case?"
+      "body": "# Mutant of the Chapter\n\nA team builds the mutation run into its pipeline and sets a threshold: if the share of killed mutants falls below 80 percent, the build fails. The project stands at 100 percent.\n\nDuring a refactoring, a developer accidentally deletes a test class. The share falls to 87 percent. The pipeline stays green.\n\nWhat is wrong with the threshold, and what would a rule look like that notices this case?"
     },
     {
       "id": "ex-mc-mutant",
@@ -267,7 +267,7 @@
         "card_ids": [],
         "options": [
           {
-            "text": "It sits far below the current level, so 18 percentage points of damage go unnoticed",
+            "text": "It sits far below the current level, so 20 percentage points of damage go unnoticed",
             "correct": true, "stable_id": "opt-mxach1id0dwla"
           },
           {
@@ -286,7 +286,7 @@
       "id": "theory-solution",
       "type": "theory",
       "title": "The Solution",
-      "body": "# The Solution\n\nThe threshold was at 80 percent, the project at 98. Between the two numbers there is room for 18 percentage points of damage, and the loss of a test class fits in comfortably. A threshold far below the current level protects only against catastrophe, not against decay.\n\nYou can reproduce the case in the companion project. All 15 mutants are killed. Then the test class `PriceCalculatorTest` disappears. PIT reports:\n\n```text\n>> Line Coverage (for mutated classes only): 20/22 (91%)\n>> Generated 15 mutations Killed 13 (87%)\n>> Mutations with no coverage 2. Test strength 100%\n```\n\nThe numbers of the reproduction differ from those in the task: 13 of 15 mutants are killed (87 percent), and the 91 percent in the output is line coverage.\n\nWith `mutationThreshold` 80, the build stays green. Two rules would have noticed the case. One sets the threshold just below the current level. The other compares not with a fixed number but with the previous state. Both appear in Chapter 8.\n\nFrom the book *Mutation Testing in Practice*, Chapter 7 and the start of Chapter 8."
+      "body": "# The Solution\n\nThe threshold was at 80 percent, the project at 100. Between the two numbers there is room for 20 percentage points of damage, and the loss of a test class fits in comfortably. A threshold far below the current level protects only against catastrophe, not against decay.\n\nYou can reproduce the case in the companion project. All 15 mutants are killed. Then the test class `PriceCalculatorTest` disappears. PIT reports:\n\n```text\n>> Line Coverage (for mutated classes only): 20/22 (91%)\n>> Generated 15 mutations Killed 13 (87%)\n>> Mutations with no coverage 2. Test strength 100%\n```\n\nWith `mutationThreshold` 80, the build stays green. Two rules would have noticed the case. One sets the threshold just below the current level. The other compares not with a fixed number but with the previous state. Both appear in Chapter 8.\n\nFrom the book *Mutation Testing in Practice*, Chapter 7 and the start of Chapter 8."
     }
   ]
 }

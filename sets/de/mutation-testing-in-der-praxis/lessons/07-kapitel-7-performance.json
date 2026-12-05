@@ -251,7 +251,7 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant des Kapitels",
-      "body": "# Mutant des Kapitels\n\nEin Team baut den Mutationslauf in seine Pipeline ein und setzt eine Schwelle: Fällt der Anteil getöteter Mutanten unter 80 Prozent, scheitert der Build. Das Projekt steht bei 98 Prozent.\n\nEin Entwickler löscht bei einem Umbau versehentlich eine Testklasse. Der Anteil fällt auf 91 Prozent. Die Pipeline bleibt grün.\n\nWas ist an der Schwelle falsch, und wie müsste eine Regel aussehen, die diesen Fall bemerkt?"
+      "body": "# Mutant des Kapitels\n\nEin Team baut den Mutationslauf in seine Pipeline ein und setzt eine Schwelle: Fällt der Anteil getöteter Mutanten unter 80 Prozent, scheitert der Build. Das Projekt steht bei 100 Prozent.\n\nEin Entwickler löscht bei einem Umbau versehentlich eine Testklasse. Der Anteil fällt auf 87 Prozent. Die Pipeline bleibt grün.\n\nWas ist an der Schwelle falsch, und wie müsste eine Regel aussehen, die diesen Fall bemerkt?"
     },
     {
       "id": "ex-mc-mutant",
@@ -266,7 +266,7 @@
         "card_ids": [],
         "options": [
           {
-            "text": "Sie liegt weit unter dem Ist-Stand, sodass 18 Prozentpunkte Schaden unbemerkt bleiben",
+            "text": "Sie liegt weit unter dem Ist-Stand, sodass 20 Prozentpunkte Schaden unbemerkt bleiben",
             "correct": true, "stable_id": "opt-mxach1i504cv0"
           },
           {
@@ -285,7 +285,7 @@
       "id": "theory-aufloesung",
       "type": "theory",
       "title": "Die Auflösung",
-      "body": "# Die Auflösung\n\nDie Schwelle lag bei 80 Prozent, das Projekt bei 98. Zwischen beiden Zahlen ist Platz für 18 Prozentpunkte Schaden, und der Verlust einer Testklasse passt bequem hinein. Eine Schwelle, die weit unter dem Ist-Stand liegt, schützt nur vor der Katastrophe und nicht vor dem Verfall.\n\nIm Begleitprojekt lässt sich der Fall nachstellen. Alle 15 Mutanten sind getötet. Dann verschwindet die Testklasse `PriceCalculatorTest`. PIT meldet:\n\n```text\n>> Line Coverage (for mutated classes only): 20/22 (91%)\n>> Generated 15 mutations Killed 13 (87%)\n>> Mutations with no coverage 2. Test strength 100%\n```\n\nDie Zahlen des Nachbaus weichen von denen der Aufgabe ab: Getötet sind 13 von 15 Mutanten (87 Prozent), die 91 Prozent in der Ausgabe sind die Zeilenabdeckung.\n\nMit `mutationThreshold` 80 bleibt der Build grün. Zwei Regeln hätten den Fall bemerkt. Die eine setzt die Schwelle knapp unter den Ist-Stand. Die andere vergleicht nicht mit einer festen Zahl, sondern mit dem Stand davor. Beide kommen in Kapitel 8 vor.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 7 und Anfang von Kapitel 8."
+      "body": "# Die Auflösung\n\nDie Schwelle lag bei 80 Prozent, das Projekt bei 100. Zwischen beiden Zahlen ist Platz für 20 Prozentpunkte Schaden, und der Verlust einer Testklasse passt bequem hinein. Eine Schwelle, die weit unter dem Ist-Stand liegt, schützt nur vor der Katastrophe und nicht vor dem Verfall.\n\nIm Begleitprojekt lässt sich der Fall nachstellen. Alle 15 Mutanten sind getötet. Dann verschwindet die Testklasse `PriceCalculatorTest`. PIT meldet:\n\n```text\n>> Line Coverage (for mutated classes only): 20/22 (91%)\n>> Generated 15 mutations Killed 13 (87%)\n>> Mutations with no coverage 2. Test strength 100%\n```\n\nMit `mutationThreshold` 80 bleibt der Build grün. Zwei Regeln hätten den Fall bemerkt. Die eine setzt die Schwelle knapp unter den Ist-Stand. Die andere vergleicht nicht mit einer festen Zahl, sondern mit dem Stand davor. Beide kommen in Kapitel 8 vor.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 7 und Anfang von Kapitel 8."
     }
   ]
 }
