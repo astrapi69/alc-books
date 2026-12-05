@@ -1,6 +1,6 @@
 {
   "repo": "astrapi69/alc-books",
-  "generated": "2026-12-05T12:38:02Z",
+  "generated": "2026-12-05T12:38:35Z",
   "schema_version": "1.0",
   "sets": [
     {
@@ -100,7 +100,7 @@
         "url": "https://www.amazon.de/dp/B0HTKDHQLM",
         "asin": "B0HTKDHQLM"
       },
-      "updated_at": "2026-12-05T11:53:13Z"
+      "updated_at": "2026-12-05T12:38:24Z"
     },
     {
       "id": "mutation-testing-in-practice",
@@ -129,7 +129,7 @@
         "url": "https://www.amazon.com/dp/B0HTK9NLSL",
         "asin": "B0HTK9NLSL"
       },
-      "updated_at": "2026-12-05T12:37:52Z"
+      "updated_at": "2026-12-05T12:38:24Z"
     },
     {
       "id": "example-set",
