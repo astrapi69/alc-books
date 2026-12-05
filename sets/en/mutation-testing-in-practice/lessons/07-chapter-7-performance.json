@@ -1,7 +1,7 @@
 {
   "id": "07-chapter-7-performance",
   "title": "Chapter 7: Performance",
-  "description": "Where the run time of a mutation run goes, how much threads, scope, and incremental analysis bring, and why a threshold set too low protects nothing.",
+  "description": "Where the run time of a mutation run goes, how much threads, scope, and incremental analysis bring, and why a threshold set too low doesn't protect against decay.",
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
@@ -61,7 +61,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Where the Time Goes",
-      "body": "# Where the Time Goes and What Each Knob Brings\n\nThe measurements use `silly-collection`, an open-source library of helper methods for lists, maps, and arrays: 28 source files with classes, 39 test classes, 1,347 mutants with `DEFAULTS` and `STRONGER`, the project's setting. Comparisons are made only on the same machine, because the same configuration took 82 to 85, 83 to 88, and 96 to 101 seconds on three runners.\n\nPIT divides every run into phases. For the run with four threads, the breakdown looks like this:\n\n```text\n> pre-scan for mutations : < 1 second\n> scan classpath : < 1 second\n> coverage and dependency analysis : 3 seconds\n> build mutation tests : < 1 second\n> run mutation analysis : 1 minutes and 16 seconds\n> Total  : 1 minutes and 20 seconds\n```\n\nChapter 3 explained the phases and predicted that the last one dominates. Here it is measured: 76 of 80 seconds go into the mutation analysis. Running the tests once and recording the coverage costs three seconds.\n\n```text\n>> Ran 3554 tests (2.64 tests per mutation)\n```\n\nOn average, 2.64 tests ran against each mutant. PIT starts only the tests that execute the mutated line, and it stops at the first red one.\n\n## Threads: Less Gain Than Expected\n\nFour processors, four threads, four times as fast: that is the expectation. What is measured is something else.\n\n| Threads | Seconds | Compared with one thread |\n| --- | --- | --- |\n| 1 | 99 (99 to 103) | Reference value |\n| 2 | 81 (79 to 81) | 18 percent faster |\n| 4 | 82 (82 to 85) | 17 percent faster |\n| 8 | 88 (87 to 88) | 11 percent faster |\n\nThe second thread brings almost a fifth. The third and fourth bring nothing more. Eight threads on four processors are slower than two.\n\nPIT bundles the mutants of each class into one unit, and each unit runs in its own helper process, a minion as in Chapter 4. The parameter `mutationUnitSize` splits large classes:\n\n| Largest unit | Units | Seconds | Compared with the default |\n|------------------------------|----------------|------------------------------|------------------------|\n| Default, one unit per class | 35 | 97 (95 to 100) | Reference value |\n| At most 50 mutants | 48 | 113 (112 to 114) | 1.16 times |\n| At most 10 mutants | 151 | 222 (215 to 222) | 2.29 times |\n\nMore units make the run slower, not faster. The configuration of threads is one line. In Gradle:\n\n```groovy\npitest {\n    threads = 2\n}\n```\n\n## Scope: The Biggest Lever\n\nLimiting the run to one package is the most effective measure. The package `list` contains 10 of the 28 source files.\n\n| Scope | Mutants | Seconds | Compared with the whole project |\n|----------------------------|------------------|--------------------------|----------------------------|\n| Whole project | 1,347 | 98 (96 to 101) | Reference value |\n| Only the package `list` | 582 | 46 (45 to 47) | 0.47 times |\n\nFewer than half the mutants, fewer than half the time. The time follows the number of mutants almost linearly. In Gradle:\n\n```groovy\npitest {\n    targetClasses = [\"io.github.astrapi69.collection.list.*\"]\n}\n```"
+      "body": "# Where the Time Goes and What Each Knob Brings\n\nThe measurements use `silly-collection`, an open-source library of helper methods for lists, maps, and arrays: 28 source files with classes, 39 test classes, 1,347 mutants with `DEFAULTS` and `STRONGER`, the project's setting. Comparisons are made only on the same machine, because the same configuration took 82 to 85, 83 to 88, and 96 to 101 seconds on three runners.\n\nThis leaves the tables with a quirk. Each series of measurements ran on a different machine, so each table has its own reference value in the first row. The same setting therefore appears once with 82, once with 88, and once with 98 seconds. What you can compare is the ratio within a table, not the number of seconds between two tables.\n\nPIT divides every run into phases. For the run with four threads, the breakdown looks like this:\n\n```text\n> pre-scan for mutations : < 1 second\n> scan classpath : < 1 second\n> coverage and dependency analysis : 3 seconds\n> build mutation tests : < 1 second\n> run mutation analysis : 1 minutes and 16 seconds\n> Total  : 1 minutes and 20 seconds\n```\n\nChapter 3 explained the phases and predicted that the last one dominates. Here it is measured: 76 of 80 seconds go into the mutation analysis. Running the tests once and recording the coverage costs three seconds.\n\n```text\n>> Ran 3554 tests (2.64 tests per mutation)\n```\n\nOn average, 2.64 tests ran against each mutant. PIT starts only the tests that execute the mutated line, and it stops at the first red one.\n\n## Threads: Less Gain Than Expected\n\nFour processors, four threads, four times as fast: that is the expectation. What is measured is something else.\n\n| Threads | Seconds | Compared with one thread |\n| --- | --- | --- |\n| 1 | 99 (99 to 103) | Reference value |\n| 2 | 81 (79 to 81) | 18 percent faster |\n| 4 | 82 (82 to 85) | 17 percent faster |\n| 8 | 88 (87 to 88) | 11 percent faster |\n\nThe second thread brings almost a fifth. The third and fourth bring nothing more. Eight threads on four processors are slower than two.\n\nPIT bundles the mutants of each class into one unit, and each unit runs in its own helper process, a minion as in Chapter 4. The parameter `mutationUnitSize` splits large classes. Measured with four threads, on yet another machine:\n\n| Largest unit | Units | Seconds | Compared with the default |\n|------------------------------|----------------|------------------------------|------------------------|\n| Default, one unit per class | 35 | 97 (95 to 100) | Reference value |\n| At most 50 mutants | 48 | 113 (112 to 114) | 1.16 times |\n| At most 10 mutants | 151 | 222 (215 to 222) | 2.29 times |\n\nMore units make the run slower, not faster. The configuration of threads is one line. In Gradle:\n\n```groovy\npitest {\n    threads = 2\n}\n```\n\n## Scope: The Biggest Lever\n\nLimiting the run to one package is the most effective measure. The package `list` contains 10 of the 28 source files.\n\n| Scope | Mutants | Seconds | Compared with the whole project |\n|----------------------------|------------------|--------------------------|----------------------------|\n| Whole project | 1,347 | 98 (96 to 101) | Reference value |\n| Only the package `list` | 582 | 46 (45 to 47) | 0.47 times |\n\nFewer than half the mutants, fewer than half the time. The time follows the number of mutants almost linearly. In Gradle:\n\n```groovy\npitest {\n    targetClasses = [\"io.github.astrapi69.collection.list.*\"]\n}\n```"
     },
     {
       "id": "ex-cloze-analysis",
@@ -73,9 +73,7 @@
         "stable_id": "ex-mxach1id0dee3",
         "type": "cloze",
         "prompt": "Fill in the blank.",
-        "card_ids": [
-          "minion"
-        ],
+        "card_ids": [],
         "sentence": "In a project with 1,347 mutants, 95 percent of the run time goes into the ___.",
         "blanks": [
           {
@@ -88,7 +86,7 @@
         "distractors": [
           "coverage measurement",
           "classpath scan",
-          "test execution"
+          "building the mutants"
         ]
       }
     },
@@ -102,9 +100,7 @@
         "stable_id": "ex-mxach1id0dgx8",
         "type": "multiple_choice",
         "prompt": "On the runner that reports four processors: how much faster was the run with 8 threads compared with one thread?",
-        "card_ids": [
-          "minion"
-        ],
+        "card_ids": [],
         "options": [
           {
             "text": "11 percent faster",
@@ -132,9 +128,7 @@
         "stable_id": "ex-mxach1id0dlkh",
         "type": "word_tiles",
         "prompt": "Build the rule for comparing run times.",
-        "card_ids": [
-          "target-classes"
-        ],
+        "card_ids": [],
         "tiles": [
           "Compare",
           "only",
@@ -270,9 +264,7 @@
         "stable_id": "ex-mxach1id0dvk5",
         "type": "multiple_choice",
         "prompt": "What is wrong with a threshold of 80 percent in a project with 98 percent killed mutants?",
-        "card_ids": [
-          "timeout"
-        ],
+        "card_ids": [],
         "options": [
           {
             "text": "It sits far below the current level, so 18 percentage points of damage go unnoticed",
@@ -294,7 +286,7 @@
       "id": "theory-solution",
       "type": "theory",
       "title": "The Solution",
-      "body": "# The Solution\n\nThe threshold was at 80 percent, the project at 98. Between the two numbers there is room for 18 percentage points of damage, and the loss of a test class fits in comfortably. A threshold far below the current level protects only against catastrophe, not against decay.\n\nYou can reproduce the case in the companion project. All 15 mutants are killed. Then the test class `PriceCalculatorTest` disappears. PIT reports:\n\n```text\n>> Line Coverage (for mutated classes only): 20/22 (91%)\n>> Generated 15 mutations Killed 13 (87%)\n>> Mutations with no coverage 2. Test strength 100%\n```\n\nWith `mutationThreshold` 80, the build stays green. Two rules would have noticed the case. One sets the threshold just below the current level. The other compares not with a fixed number but with the previous state. Both appear in Chapter 8.\n\nFrom the book *Mutation Testing in Practice*, Chapter 7 and the start of Chapter 8."
+      "body": "# The Solution\n\nThe threshold was at 80 percent, the project at 98. Between the two numbers there is room for 18 percentage points of damage, and the loss of a test class fits in comfortably. A threshold far below the current level protects only against catastrophe, not against decay.\n\nYou can reproduce the case in the companion project. All 15 mutants are killed. Then the test class `PriceCalculatorTest` disappears. PIT reports:\n\n```text\n>> Line Coverage (for mutated classes only): 20/22 (91%)\n>> Generated 15 mutations Killed 13 (87%)\n>> Mutations with no coverage 2. Test strength 100%\n```\n\nThe numbers of the reproduction differ from those in the task: 13 of 15 mutants are killed (87 percent), and the 91 percent in the output is line coverage.\n\nWith `mutationThreshold` 80, the build stays green. Two rules would have noticed the case. One sets the threshold just below the current level. The other compares not with a fixed number but with the previous state. Both appear in Chapter 8.\n\nFrom the book *Mutation Testing in Practice*, Chapter 7 and the start of Chapter 8."
     }
   ]
 }

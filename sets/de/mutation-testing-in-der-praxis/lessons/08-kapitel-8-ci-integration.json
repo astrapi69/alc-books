@@ -111,7 +111,7 @@
         "cloze_mode": "select",
         "distractors": [
           "Tests",
-          "Abdeckung",
+          "Mutanten",
           "Historie"
         ]
       }
@@ -235,6 +235,10 @@
           "eine",
           "Richtung",
           "bewegt."
+        ],
+        "accept_orderings": [
+          [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          [0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10, 11]
         ]
       }
     },
@@ -286,10 +290,10 @@
             "correct": true, "stable_id": "opt-mxach1i6053wb"
           },
           {
-            "text": "Eine Testklasse wird gelöscht.", "stable_id": "opt-mxach1i6054d8"
+            "text": "Eine Testklasse wird gelöscht, und ihre Mutanten waren im ersten Lauf getötet worden oder hatten überlebt.", "stable_id": "opt-mxach1i6054d8"
           },
           {
-            "text": "Ein einzelner Test wird aus einer Testklasse gelöscht.", "stable_id": "opt-mxach1i6055nr"
+            "text": "Ein einzelner Test wird aus einer Testklasse gelöscht, und seine Mutanten waren im ersten Lauf getötet worden oder hatten überlebt.", "stable_id": "opt-mxach1i6055nr"
           },
           {
             "text": "Eine neue Testklasse tötet einen Überlebenden.", "stable_id": "opt-mxach1i6056bz"
@@ -358,7 +362,7 @@
       "id": "theory-aufloesung",
       "type": "theory",
       "title": "Die Auflösung",
-      "body": "# Die Auflösung\n\nDie Regel ist die Sperrklinke. Sie fragt nicht, wie gut das Projekt ist. Sie fragt, ob etwas verloren gegangen ist. Für ein Projekt bei 41 Prozent ist das die einzige Frage, die sich heute schon mit Ja oder Nein beantworten lässt.\n\nEine Prozentschwelle passt aus zwei Gründen nicht. Der erste steht schon in der Aufgabe: Bei 41 ist jeder Build grün, bei 80 jeder rot. Der zweite ist grundsätzlicher. Eine Prozentzahl hält den Stand als Zahl fest und nicht als Liste. Stirbt ein Mutant neu und überlebt dafür ein anderer, bleibt die Zahl gleich. Weiter unten ist genau dieser Tausch gemessen.\n\nDie vierzig Minuten standen ebenfalls in der Aufgabe, auch wenn nach ihnen nicht gefragt war. Ein Lauf dieser Länge gehört nicht in jeden Pull Request. Kapitel 7 und 8 haben die Mittel dagegen gezeigt, und am Ende dieses Kapitels stehen sie im Zusammenhang.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 8 und Anfang von Kapitel 9."
+      "body": "# Die Auflösung\n\nDie Regel ist die Sperrklinke. Sie fragt nicht, wie gut das Projekt ist. Sie fragt, ob etwas verloren gegangen ist. Für ein Projekt bei 41 Prozent ist das die einzige Frage, die sich heute schon mit Ja oder Nein beantworten lässt.\n\nEine Prozentschwelle passt aus zwei Gründen nicht. Der erste steht schon in der Aufgabe: Bei 41 ist jeder Build grün, bei 80 jeder rot. Der zweite ist grundsätzlicher. Eine Prozentzahl hält den Stand als Zahl fest und nicht als Liste. Stirbt ein Mutant neu und überlebt dafür ein anderer, bleibt die Zahl gleich. In Kapitel 9 ist genau dieser Tausch gemessen.\n\nDie vierzig Minuten standen ebenfalls in der Aufgabe, auch wenn nach ihnen nicht gefragt war. Ein Lauf dieser Länge gehört nicht in jeden Pull Request. Kapitel 7 und 8 haben die Mittel dagegen gezeigt, und am Ende von Kapitel 9 stehen sie im Zusammenhang.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 8 und Anfang von Kapitel 9."
     }
   ]
 }

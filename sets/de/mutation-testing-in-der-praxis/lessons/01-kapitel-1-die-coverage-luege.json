@@ -67,7 +67,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Grün ist keine Garantie",
-      "body": "# Was Coverage misst\n\nCoverage misst, welcher Code beim Testlauf **ausgeführt** wurde. Ob ein Test das Ergebnis prüft, misst sie nicht.\n\nDas Beispiel des Kapitels ist ein `DiscountCalculator`: Ab einem Bestellwert über 100 Euro gibt es 10 Prozent Rabatt. Zwei saubere Tests mit echten Assertions prüfen 50 und 200 Euro. Für genau diese Klasse und diese zwei Tests meldet PIT:\n\n```text\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> Generated 4 mutations Killed 3 (75%)\n```\n\nAlle Zeilen sind abgedeckt, und trotzdem überlebt einer von vier Mutanten: der mit dem verschobenen Grenzwert, `>` statt `>=`. Bei 50 und 200 Euro verhalten sich beide Vergleiche gleich. Der Unterschied liegt genau bei 100 Euro, und dort prüft kein Test."
+      "body": "# Was Coverage misst\n\nCoverage misst, welcher Code beim Testlauf **ausgeführt** wurde. Ob ein Test das Ergebnis prüft, misst sie nicht.\n\nDas Beispiel des Kapitels ist ein `DiscountCalculator`. Versprochen sind 10 Prozent Rabatt „ab 100 Euro“. Im Code steht ein `>`, wo ein `>=` stehen müsste, und Kunden mit genau 100 Euro bekommen keinen Rabatt. Zwei saubere Tests mit echten Assertions prüfen 50 und 200 Euro. Für genau diese Klasse und diese zwei Tests meldet PIT:\n\n```text\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> Generated 4 mutations Killed 3 (75%)\n```\n\nAlle Zeilen sind abgedeckt, und trotzdem überlebt einer von vier Mutanten: der mit dem verschobenen Grenzwert, der aus dem `>` ein `>=` macht. Bei 50 und 200 Euro verhalten sich beide Vergleiche gleich. Der Unterschied liegt genau bei 100 Euro, und dort prüft kein Test."
     },
     {
       "id": "ex-cloze-misst",
@@ -167,7 +167,7 @@
         "card_ids": ["mutant"],
         "accept": ["Mutant", "ein Mutant", "der Mutant"],
         "distractors": ["Assertion", "Mutation Score"],
-        "hint": "PIT erzeugt Hunderte davon, jede mit einer einzigen Änderung."
+        "hint": "PIT erzeugt Hunderte davon, jeden mit einer einzigen Änderung."
       }
     },
     {

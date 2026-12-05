@@ -61,7 +61,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "What mutation testing costs",
-      "body": "# The Calculation\n\nMutation testing is expensive because it runs your tests not just once, but once per mutant.\n\nEffort ≈ number of mutants × run time of the tests per mutant\n\nAn example with assumed numbers: Your project generates 2,000 mutants, and the test suite runs for 30 seconds. If the whole suite runs against every mutant, that is 60,000 seconds. Almost 17 hours for a single pass.\n\nCoverage, by contrast, costs one test run plus a little measuring overhead. Nobody calculates naively anymore. But the formula remains the yardstick: every optimization lowers either the number of mutants or the run time per mutant.\n\n# Three Levers in Your Hands\n\n**The scope.** Nobody forces you to mutate the whole project. With `targetClasses` you restrict the run to one package or a single class. For daily work, this is the most important lever: you change one class, so you mutate that one class.\n\n**The operators.** More operators generate more mutants. In the companion project there were four with no setting and five with the group STRONGER, so a quarter more work for the same code.\n\n**The tests.** The biggest lever lies outside the tool. Fast, narrowly scoped unit tests make mutation testing cheap. Slow tests that start up a database or an application context make it expensive, again and again, with every mutant.\n\n# What Timeouts Cost\n\nA killed mutant costs little: the first red test ends the check. A mutant that runs into an infinite loop costs the most.\n\nThe default values: a factor of 1.25 and a surcharge of 4,000 milliseconds. A test that usually takes 20 milliseconds may therefore run for a good four seconds against a mutant."
+      "body": "# The Calculation\n\nMutation testing is expensive because it runs your tests not just once, but once per mutant.\n\nEffort ≈ number of mutants × run time of the tests per mutant\n\nAn example with assumed numbers: Your project generates 2,000 mutants, and the test suite runs for 30 seconds. If the whole suite runs against every mutant, that is 60,000 seconds. Almost 17 hours for a single pass.\n\nCoverage, by contrast, costs one test run plus a little measuring overhead. Nobody calculates naively anymore. But the formula remains the yardstick: every optimization lowers either the number of mutants or the run time per mutant.\n\n# Three Levers in Your Hands\n\n**The scope.** Nobody forces you to mutate the whole project. With `targetClasses` you restrict the run to one package or a single class. For daily work, this is the most important lever: you change one class, so you mutate that one class.\n\n**The operators.** More operators generate more mutants. In the companion project there were four with no setting and five with the group STRONGER, so a quarter more work for the same code.\n\n**The tests.** The biggest lever lies outside the tool. Fast, narrowly scoped unit tests make mutation testing cheap. Slow tests that start up a database or an application context make it expensive, again and again, with every mutant.\n\n# What Timeouts Cost\n\nA killed mutant costs little: the first red test ends the check. A mutant that runs into an infinite loop costs the most.\n\nIn its first step, PIT measures how long each test usually takes. Against a mutant it may run a little longer before the tool aborts. This margin consists of a factor and a fixed surcharge. Every timeout therefore costs at least the surcharge in waiting time, even if the test would otherwise be done in milliseconds.\n\nThe default values: a factor of 1.25 and a surcharge of 4,000 milliseconds. A test that usually takes 20 milliseconds may therefore run for a good four seconds against a mutant."
     },
     {
       "id": "ex-cloze-per-mutant",
@@ -73,9 +73,7 @@
         "stable_id": "ex-mxach1ib0afas",
         "type": "cloze",
         "prompt": "Fill in the blank.",
-        "card_ids": [
-          "mutant-of-the-chapter"
-        ],
+        "card_ids": [],
         "sentence": "Mutation testing is expensive because it runs your tests not just once, but once per ___.",
         "blanks": [
           {
@@ -102,9 +100,7 @@
         "stable_id": "ex-mxach1ib0ahtr",
         "type": "multiple_choice",
         "prompt": "Your project generates 2,000 mutants, the test suite runs for 30 seconds, and the whole suite runs against every mutant. How long does one pass take?",
-        "card_ids": [
-          "timeout"
-        ],
+        "card_ids": [],
         "options": [
           {
             "text": "60,000 seconds, almost 17 hours",
@@ -165,9 +161,7 @@
         "stable_id": "ex-mxach1ib0anh2",
         "type": "word_tiles",
         "prompt": "Build the sentence that puts a high mutation score in perspective.",
-        "card_ids": [
-          "equivalent-mutant"
-        ],
+        "card_ids": [],
         "tiles": [
           "A",
           "high",
@@ -178,6 +172,10 @@
           "not",
           "mean",
           "error-free."
+        ],
+        "accept_orderings": [
+          [0, 1, 2, 3, 4, 5, 6, 7, 8],
+          [0, 1, 2, 3, 5, 4, 6, 7, 8]
         ]
       }
     },
@@ -191,9 +189,7 @@
         "stable_id": "ex-mxach1ib0aoiq",
         "type": "multiple_choice",
         "prompt": "Which error stays invisible to mutation testing?",
-        "card_ids": [
-          "equivalent-mutant"
-        ],
+        "card_ids": [],
         "options": [
           {
             "text": "A forgotten requirement, that is, missing code",
@@ -206,7 +202,7 @@
             "text": "An assertion that is too coarse", "stable_id": "opt-mxach1ib0ardl"
           },
           {
-            "text": "A call that can be deleted without any test noticing", "stable_id": "opt-mxach1ib0aszv"
+            "text": "A `void` call that can be deleted without any test noticing", "stable_id": "opt-mxach1ib0aszv"
           }
         ]
       }

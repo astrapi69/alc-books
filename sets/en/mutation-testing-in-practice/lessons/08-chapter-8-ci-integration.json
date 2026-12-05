@@ -111,7 +111,7 @@
         "cloze_mode": "select",
         "distractors": [
           "tests",
-          "coverage",
+          "mutants",
           "history"
         ]
       }
@@ -236,6 +236,10 @@
           "only",
           "one",
           "direction."
+        ],
+        "accept_orderings": [
+          [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+          [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9, 11, 12]
         ]
       }
     },
@@ -287,10 +291,10 @@
             "correct": true, "stable_id": "opt-mxach1ie0ens4"
           },
           {
-            "text": "A test class is deleted.", "stable_id": "opt-mxach1ie0eowv"
+            "text": "A test class is deleted, and its mutants had been killed or had survived in the first run.", "stable_id": "opt-mxach1ie0eowv"
           },
           {
-            "text": "A single test is deleted from a test class.", "stable_id": "opt-mxach1ie0eprj"
+            "text": "A single test is deleted from a test class, and its mutants had been killed or had survived in the first run.", "stable_id": "opt-mxach1ie0eprj"
           },
           {
             "text": "A new test class kills a survivor.", "stable_id": "opt-mxach1ie0eqsz"
@@ -359,7 +363,7 @@
       "id": "theory-solution",
       "type": "theory",
       "title": "The Solution",
-      "body": "# The Solution\n\nThe rule is the ratchet. It doesn't ask how good the project is. It asks whether anything has been lost. For a project at 41 percent, that is the only question that can already be answered with yes or no today.\n\nA percentage threshold doesn't fit, for two reasons. The first is already in the task: at 41 every build is green, at 80 every build is red. The second is more fundamental. A percentage holds the state as a number and not as a list. If one mutant newly dies and another newly survives, the number stays the same. This exact swap is measured further down.\n\nThe forty minutes were also in the task, even though nobody asked about them. A run of that length doesn't belong in every pull request. Chapters 7 and 8 showed the means against it, and at the end of this chapter they appear in context.\n\nFrom the book *Mutation Testing in Practice*, Chapter 8 and the start of Chapter 9."
+      "body": "# The Solution\n\nThe rule is the ratchet. It doesn't ask how good the project is. It asks whether anything has been lost. For a project at 41 percent, that is the only question that can already be answered with yes or no today.\n\nA percentage threshold doesn't fit, for two reasons. The first is already in the task: at 41 every build is green, at 80 every build is red. The second is more fundamental. A percentage holds the state as a number and not as a list. If one mutant newly dies and another newly survives, the number stays the same. This exact swap is measured in Chapter 9.\n\nThe forty minutes were also in the task, even though nobody asked about them. A run of that length doesn't belong in every pull request. Chapters 7 and 8 showed the means against it, and at the end of Chapter 9 they appear in context.\n\nFrom the book *Mutation Testing in Practice*, Chapter 8 and the start of Chapter 9."
     }
   ]
 }

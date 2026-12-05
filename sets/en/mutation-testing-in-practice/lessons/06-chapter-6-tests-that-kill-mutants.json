@@ -270,9 +270,7 @@
         "stable_id": "ex-mxach1id0d2x1",
         "type": "cloze",
         "prompt": "Fill in the blank.",
-        "card_ids": [
-          "parameterized-test"
-        ],
+        "card_ids": [],
         "sentence": "Don't mock your own ___.",
         "blanks": [
           {
@@ -326,7 +324,6 @@
         "type": "multiple_choice",
         "prompt": "The mutant turns `*` into `/`, and the test with `total(5, 1)` stays green. What is the reason, and what helps?",
         "card_ids": [
-          "boundary-mutant",
           "assertion"
         ],
         "options": [

@@ -86,7 +86,7 @@
         "type": "cloze",
         "prompt": "Fill in the blank.",
         "card_ids": [
-          "not-covered"
+          "test-strength"
         ],
         "sentence": "Dark pink is the color you are looking for. It marks code that your tests ___ without checking it.",
         "blanks": [
@@ -159,7 +159,7 @@
             "correct": true, "stable_id": "opt-mxach1ic0c1at"
           },
           {
-            "text": "Missing test case", "stable_id": "opt-mxach1ic0c22x"
+            "text": "Equivalent mutant", "stable_id": "opt-mxacpibd002cg"
           },
           {
             "text": "Weak assertion", "stable_id": "opt-mxach1ic0c3lv"

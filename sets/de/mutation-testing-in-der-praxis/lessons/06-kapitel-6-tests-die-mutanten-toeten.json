@@ -270,9 +270,7 @@
         "stable_id": "ex-mxach1i403i46",
         "type": "cloze",
         "prompt": "Fülle die Lücke.",
-        "card_ids": [
-          "parametrisierter-test"
-        ],
+        "card_ids": [],
         "sentence": "Mocke nicht deine eigene ___.",
         "blanks": [
           {
@@ -326,7 +324,6 @@
         "type": "multiple_choice",
         "prompt": "Der Mutant macht aus `*` ein `/`, und der Test mit `total(5, 1)` bleibt grün. Was ist der Grund, und was hilft?",
         "card_ids": [
-          "grenzwert-mutant",
           "assertion"
         ],
         "options": [

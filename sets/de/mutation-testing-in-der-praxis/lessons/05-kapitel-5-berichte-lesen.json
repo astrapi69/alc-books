@@ -86,7 +86,7 @@
         "type": "cloze",
         "prompt": "Fülle die Lücke.",
         "card_ids": [
-          "nicht-abgedeckt"
+          "teststaerke"
         ],
         "sentence": "Dunkelrosa ist die Farbe, nach der du suchst. Sie markiert Code, den deine Tests ___, ohne ihn zu prüfen.",
         "blanks": [
@@ -159,7 +159,7 @@
             "correct": true, "stable_id": "opt-mxach1i302hro"
           },
           {
-            "text": "Fehlender Testfall", "stable_id": "opt-mxach1i302iwi"
+            "text": "Äquivalenter Mutant", "stable_id": "opt-mxacpib600134"
           },
           {
             "text": "Schwache Assertion", "stable_id": "opt-mxach1i302jz2"

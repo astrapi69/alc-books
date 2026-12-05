@@ -61,7 +61,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Was Mutation Testing kostet",
-      "body": "# Die Rechnung\n\nMutation Testing ist teuer, weil es deine Tests nicht nur einmal ausführt, sondern einmal pro Mutant.\n\nAufwand ≈ Zahl der Mutanten × Laufzeit der Tests je Mutant\n\nEin Rechenbeispiel mit angenommenen Zahlen: Dein Projekt erzeugt 2.000 Mutanten, die Testsuite läuft 30 Sekunden. Läuft die ganze Suite gegen jeden Mutanten, sind das 60.000 Sekunden. Knapp 17 Stunden für einen einzigen Durchgang.\n\nCoverage kostet dagegen einen Testlauf mit etwas Messaufwand. Niemand rechnet heute noch naiv. Aber die Formel bleibt der Maßstab: Jede Optimierung senkt entweder die Zahl der Mutanten oder die Laufzeit pro Mutant.\n\n# Drei Hebel in deiner Hand\n\n**Der Umfang.** Niemand zwingt dich, das ganze Projekt zu mutieren. Über `targetClasses` beschränkst du den Lauf auf ein Paket oder eine einzelne Klasse. Für die tägliche Arbeit ist das der wichtigste Hebel: Du änderst eine Klasse, also mutierst du diese eine Klasse.\n\n**Die Operatoren.** Mehr Operatoren erzeugen mehr Mutanten. Im Begleitprojekt waren es vier ohne Angabe und fünf mit der Gruppe STRONGER, also ein Viertel mehr Arbeit für denselben Code.\n\n**Die Tests.** Der größte Hebel liegt außerhalb des Werkzeugs. Schnelle, eng geschnittene Unit-Tests machen Mutation Testing billig. Langsame Tests, die eine Datenbank oder einen Anwendungskontext hochfahren, machen es teuer, und zwar mit jedem Mutanten aufs Neue.\n\n# Was Timeouts kosten\n\nEin getöteter Mutant kostet wenig: Der erste rote Test beendet die Prüfung. Ein Mutant, der in eine Endlosschleife läuft, kostet am meisten.\n\nDie Standardwerte: ein Faktor von 1,25 und ein Aufschlag von 4.000 Millisekunden. Ein Test, der gewöhnlich 20 Millisekunden braucht, darf gegen einen Mutanten also gut vier Sekunden laufen."
+      "body": "# Die Rechnung\n\nMutation Testing ist teuer, weil es deine Tests nicht nur einmal ausführt, sondern einmal pro Mutant.\n\nAufwand ≈ Zahl der Mutanten × Laufzeit der Tests je Mutant\n\nEin Rechenbeispiel mit angenommenen Zahlen: Dein Projekt erzeugt 2.000 Mutanten, die Testsuite läuft 30 Sekunden. Läuft die ganze Suite gegen jeden Mutanten, sind das 60.000 Sekunden. Knapp 17 Stunden für einen einzigen Durchgang.\n\nCoverage kostet dagegen einen Testlauf mit etwas Messaufwand. Niemand rechnet heute noch naiv. Aber die Formel bleibt der Maßstab: Jede Optimierung senkt entweder die Zahl der Mutanten oder die Laufzeit pro Mutant.\n\n# Drei Hebel in deiner Hand\n\n**Der Umfang.** Niemand zwingt dich, das ganze Projekt zu mutieren. Über `targetClasses` beschränkst du den Lauf auf ein Paket oder eine einzelne Klasse. Für die tägliche Arbeit ist das der wichtigste Hebel: Du änderst eine Klasse, also mutierst du diese eine Klasse.\n\n**Die Operatoren.** Mehr Operatoren erzeugen mehr Mutanten. Im Begleitprojekt waren es vier ohne Angabe und fünf mit der Gruppe STRONGER, also ein Viertel mehr Arbeit für denselben Code.\n\n**Die Tests.** Der größte Hebel liegt außerhalb des Werkzeugs. Schnelle, eng geschnittene Unit-Tests machen Mutation Testing billig. Langsame Tests, die eine Datenbank oder einen Anwendungskontext hochfahren, machen es teuer, und zwar mit jedem Mutanten aufs Neue.\n\n# Was Timeouts kosten\n\nEin getöteter Mutant kostet wenig: Der erste rote Test beendet die Prüfung. Ein Mutant, der in eine Endlosschleife läuft, kostet am meisten.\n\nPIT misst im ersten Schritt, wie lange jeder Test gewöhnlich braucht. Gegen einen Mutanten darf er etwas länger laufen, bevor das Werkzeug abbricht. Dieser Spielraum besteht aus einem Faktor und einem festen Aufschlag. Jeder Timeout kostet deshalb mindestens den Aufschlag an Wartezeit, auch wenn der Test sonst in Millisekunden fertig wäre.\n\nDie Standardwerte: ein Faktor von 1,25 und ein Aufschlag von 4.000 Millisekunden. Ein Test, der gewöhnlich 20 Millisekunden braucht, darf gegen einen Mutanten also gut vier Sekunden laufen."
     },
     {
       "id": "ex-cloze-pro-mutant",
@@ -73,9 +73,7 @@
         "stable_id": "ex-mxach1i100vbs",
         "type": "cloze",
         "prompt": "Fülle die Lücke.",
-        "card_ids": [
-          "mutant-des-kapitels"
-        ],
+        "card_ids": [],
         "sentence": "Mutation Testing ist teuer, weil es deine Tests nicht nur einmal ausführt, sondern einmal pro ___.",
         "blanks": [
           {
@@ -102,9 +100,7 @@
         "stable_id": "ex-mxach1i100xac",
         "type": "multiple_choice",
         "prompt": "Dein Projekt erzeugt 2.000 Mutanten, die Testsuite läuft 30 Sekunden, und die ganze Suite läuft gegen jeden Mutanten. Wie lange dauert ein Durchgang?",
-        "card_ids": [
-          "timeout"
-        ],
+        "card_ids": [],
         "options": [
           {
             "text": "60.000 Sekunden, knapp 17 Stunden",
@@ -165,9 +161,7 @@
         "stable_id": "ex-mxach1i1013pt",
         "type": "word_tiles",
         "prompt": "Bilde den Satz, der einen hohen Mutation Score einordnet.",
-        "card_ids": [
-          "aequivalenter-mutant"
-        ],
+        "card_ids": [],
         "tiles": [
           "Ein",
           "hoher",
@@ -190,9 +184,7 @@
         "stable_id": "ex-mxach1i1014vk",
         "type": "multiple_choice",
         "prompt": "Welcher Fehler bleibt für Mutation Testing unsichtbar?",
-        "card_ids": [
-          "aequivalenter-mutant"
-        ],
+        "card_ids": [],
         "options": [
           {
             "text": "Eine vergessene Anforderung, also fehlender Code",
@@ -205,7 +197,7 @@
             "text": "Eine Assertion, die zu grob ist", "stable_id": "opt-mxach1i1017bb"
           },
           {
-            "text": "Ein Aufruf, den man löschen kann, ohne dass ein Test es merkt", "stable_id": "opt-mxach1i1018jg"
+            "text": "Ein `void`-Aufruf, den man löschen kann, ohne dass ein Test es merkt", "stable_id": "opt-mxach1i1018jg"
           }
         ]
       }

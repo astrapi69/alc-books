@@ -67,7 +67,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Green Isn't a Guarantee",
-      "body": "# What Coverage Measures\n\nCoverage measures which code was **executed** during the test run. It doesn't measure whether a test checks the result.\n\nThe chapter's example is a `DiscountCalculator`: orders above 100 euros get a 10 percent discount. Two clean tests with real assertions check 50 and 200 euros. For exactly this class and these two tests, PIT printed:\n\n```text\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> Generated 4 mutations Killed 3 (75%)\n```\n\nEvery line is covered, and still one of four mutants survives: the one with the shifted boundary, `>` instead of `>=`. At 50 and 200 euros, both comparisons behave the same. The difference lies at exactly 100 euros, and no test checks there."
+      "body": "# What Coverage Measures\n\nCoverage measures which code was **executed** during the test run. It doesn't measure whether a test checks the result.\n\nThe chapter's example is a `DiscountCalculator`. The discount of 10 percent was promised “from 100 euros.” The code has a `>` where a `>=` should be, and customers with exactly 100 euros get no discount. Two clean tests with real assertions check 50 and 200 euros. For exactly this class and these two tests, PIT printed:\n\n```text\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> Generated 4 mutations Killed 3 (75%)\n```\n\nEvery line is covered, and still one of four mutants survives: the one with the shifted boundary, which turns the `>` into `>=`. At 50 and 200 euros, both comparisons behave the same. The difference lies at exactly 100 euros, and no test checks there."
     },
     {
       "id": "ex-cloze-measures",
