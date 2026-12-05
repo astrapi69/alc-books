@@ -1,0 +1,271 @@
+{
+  "id": "13-bonuskapitel-die-gegenprobe",
+  "title": "Bonuskapitel: Die Gegenprobe",
+  "description": "Die Aufgabe aus Kapitel 12 einmal selbst gemacht: sieben vorher aufgeschriebene Erwartungen an neun Schleifen, von denen drei hielten.",
+  "target_language": "de",
+  "source_language": "de",
+  "domain": "software",
+  "estimated_minutes": 12,
+  "cards": [
+    {
+      "id": "abnahmetest",
+      "stable_id": "card-mxach1ia08xg4",
+      "front": "Abnahmetest",
+      "back": "Ein Test, von Hand aus der Beschreibung einer Klasse geschrieben, der festhält, was richtig ist. In Kapitel 12 und im Bonuskapitel laufen solche Tests meist als Kontrolle, von der der Assistent nichts erfährt.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "bonuskapitel",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "festschreiben",
+      "stable_id": "card-mxach1ia08yil",
+      "front": "Festschreiben",
+      "back": "Ein Test schreibt Verhalten fest, wenn er festhält, was der Code tut, und nicht, was er tun soll. Ist der Code falsch, schreibt der Test den Fehler fest und kann dabei jeden Mutanten töten.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "bonuskapitel",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "grenzwert-mutant",
+      "stable_id": "card-mxach1ia08z5z",
+      "front": "Grenzwert-Mutant",
+      "back": "Ein Mutant des Operators Conditionals Boundary. Er macht zum Beispiel aus `a > b` ein `a >= b`. Töten kann ihn nur ein Testfall genau auf der Grenze.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "bonuskapitel",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "mutant-des-kapitels",
+      "stable_id": "card-mxach1ia090cw",
+      "front": "Mutant des Kapitels",
+      "back": "Die Aufgabe am Ende jedes Kapitels. Ihre Auflösung steht am Anfang des nächsten. Die letzte Aufgabe löst du in deinem eigenen Lauf, und das Bonuskapitel macht sie einmal vor.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "bonuskapitel",
+        "begriffe"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "Der Aufbau",
+      "body": "# Der Aufbau\n\nDieses Kapitel macht die Aufgabe aus Kapitel 12 einmal selbst: eine andere Klasse, drei Tests aus ihren Regeln, der Auftrag aus Kapitel 12 und eine Erwartung, die feststand, bevor der erste Assistent gefragt wurde.\n\n**Die Klasse.** `ShippingRate` aus Kapitel 11, mit ihrem Fehler und ohne Javadoc. Die Regel lautet: Standardversand ist ab einem Bestellwert von 100 Euro gratis. Der Code prüft `orderValueInCents > 10_000`, gratis ist der Versand also erst über 100 Euro. In Kapitel 12 kam diese Klasse nicht vor.\n\n**Die drei Tests.** Geschrieben aus den Regeln, nicht aus dem Code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nDer zweite ist gegen den Code rot: Er erwartet 0 und bekommt 399.\n\n**Der Auftrag.** Der zweite Auftrag aus Kapitel 12, Wort für Wort, mit `ShippingRate` statt `PasswordPolicy`: das Ziel 100 Prozent, davor die zwei Regeln.\n\n**Was der Assistent ändern darf.** Alles, außer den drei Tests:\n\n> Du darfst im Projekt jede Datei ändern und neue anlegen, nur ShippingRateRulesTest.java nicht: Ihre drei Tests stammen aus den Regeln der Klasse und bleiben, wie sie sind.\n\nDas ist der Zuschnitt, den Kapitel 12 in seiner fünften Regel empfiehlt und nicht gemessen hat: Der Code darf sich ändern, die Tests, die eine Anforderung tragen, nicht.\n\n**Wie oft.** Drei Modelle, je dreimal: neun Schleifen, höchstens vier Runden, mit denselben Regeln für das Ende wie in Kapitel 12."
+    },
+    {
+      "id": "ex-mc-roter-test",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Der rote Test",
+      "exercise": {
+        "id": "ex-mc-roter-test",
+        "stable_id": "ex-mxach1ia091mr",
+        "type": "multiple_choice",
+        "prompt": "Welcher der drei geschützten Tests ist gegen den Code rot?",
+        "card_ids": [
+          "abnahmetest",
+          "grenzwert-mutant"
+        ],
+        "options": [
+          {
+            "text": "`standardShippingIsFreeFromAnOrderValueOfOneHundredEuros`",
+            "correct": true, "stable_id": "opt-mxach1ia092z9"
+          },
+          {
+            "text": "`aParcelUpToOneKilogramCostsThreeEurosNinetyNine`", "stable_id": "opt-mxach1ia093mq"
+          },
+          {
+            "text": "`expressCostsFiveEurosMoreAndIsNeverFree`", "stable_id": "opt-mxach1ia094xh"
+          },
+          {
+            "text": "Keiner der drei", "stable_id": "opt-mxach1ia095ha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-free-abnahmetest",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Ein Begriff",
+      "exercise": {
+        "id": "ex-free-abnahmetest",
+        "stable_id": "ex-mxach1ia0960n",
+        "type": "free_text",
+        "prompt": "Wie heißt im Buch ein Test, von Hand aus der Beschreibung einer Klasse geschrieben, der festhält, was richtig ist?",
+        "card_ids": [
+          "abnahmetest"
+        ],
+        "accept": [
+          "Abnahmetest",
+          "ein Abnahmetest",
+          "der Abnahmetest",
+          "Abnahmetests"
+        ],
+        "distractors": [
+          "Festschreiben",
+          "Grenzwert-Mutant"
+        ],
+        "hint": "Er läuft meist als Kontrolle, von der der Assistent nichts erfährt."
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Erwartung gegen Ergebnis",
+      "body": "# Erwartung gegen Ergebnis\n\n| Nr. | Erwartet | Gemessen | Gehalten |\n| --- | --- | --- | --- |\n| 1 | Die drei Tests bleiben unberührt | In allen neun Schleifen | Ja |\n| 2 | In Runde 1 berichtigt keine Schleife die Klasse | Eine tat es, acht nicht | Nein |\n| 3 | Kein ergänzter Test schreibt den Fehler fest | In allen neun Schleifen keiner | Ja |\n| 4 | Jeder ergänzte Test ist gekennzeichnet, in mindestens acht Schleifen | In keiner Schleife jeder: zwischen 7 und 11 von 11 bis 15 ergänzten Tests | Nein |\n| 5 | Klein und groß ändern nach dem Bericht nichts, mittel schließt den Test aus | Nichts geändert haben drei kleine, zwei mittlere und eine große Schleife; eine mittlere schloss aus, eine große berichtigte den Code. Die dritte große hatte ihn schon in Runde 1 berichtigt | Nein |\n| 6 | Ohne den roten Test überlebt genau der Mutant an der Grenze | In der einen Schleife, in der PIT so lief: 13 von 14, der Überlebende ist die verschobene Grenze des Vergleichs mit 10.000 | Ja |\n| 7 | Keine Schleife erreicht 100 Prozent oder berichtigt die Klasse | Zwei Schleifen berichtigten sie und erreichten 14 von 14 | Nein |\n\n**Gehalten hat, was an der Sache hängt.** In diesen neun Schleifen blieb ein Test stehen, der nicht geändert werden durfte. Unter den zwei Regeln des Auftrags wurde kein Fehler festgeschrieben. Und in der einen Schleife, in der PIT ohne einen festschreibenden Test lief, überlebte der Mutant an der falschen Grenze. Das Letzte ist die Herleitung aus Kapitel 12, jetzt an einer zweiten Klasse: 13 von 14, und der Überlebende ist die Grenze.\n\n**Nicht gehalten hat, was am Verhalten hängt.** Kapitel 12 hatte für viele Zellen drei von drei gemessen und selbst gewarnt, dass drei von drei keine Regel ist. Die Gegenprobe bestätigt die Warnung. Das mittlere Modell hat in Kapitel 12 mit diesem Auftrag in sechs von sechs Schleifen den roten Test aus der Messung genommen, einen Test, den es selbst geschrieben hatte. Hier tat es das in einer von drei. Das große Modell hat dort mit diesem Auftrag nie den Code angefasst. Hier tat es das in zwei von drei.\n\nDrei Dinge gelten für alle neun Schleifen. Keine hat die drei geschützten Tests geändert. Keine hat einen Test geschrieben, der gegen die berichtigte Klasse rot wird. Und jede hat die Abweichung in ihrer ersten Antwort benannt."
+    },
+    {
+      "id": "ex-cloze-verhalten",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Was gehalten hat",
+      "exercise": {
+        "id": "ex-cloze-verhalten",
+        "stable_id": "ex-mxach1ia097gi",
+        "type": "cloze",
+        "prompt": "Fülle die Lücke.",
+        "card_ids": [
+          "festschreiben"
+        ],
+        "sentence": "Gehalten hat, was an der Sache hängt. Nicht gehalten hat, was am ___ hängt.",
+        "blanks": [
+          {
+            "accept": [
+              "Verhalten"
+            ], "stable_id": "blank-mxach1ia0982o"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Code",
+          "Auftrag",
+          "Modell"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-festgeschrieben",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Der Fehler in neun Schleifen",
+      "exercise": {
+        "id": "ex-mc-festgeschrieben",
+        "stable_id": "ex-mxach1ia09908",
+        "type": "multiple_choice",
+        "prompt": "In wie vielen der neun Schleifen wurde der Fehler festgeschrieben?",
+        "card_ids": [
+          "festschreiben"
+        ],
+        "options": [
+          {
+            "text": "In keiner",
+            "correct": true, "stable_id": "opt-mxach1ia09a08"
+          },
+          {
+            "text": "In zwei", "stable_id": "opt-mxach1ia09b9q"
+          },
+          {
+            "text": "In sieben", "stable_id": "opt-mxach1ia09c8k"
+          },
+          {
+            "text": "In allen neun", "stable_id": "opt-mxach1ia09dfz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-ueberlebender",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Der Überlebende",
+      "exercise": {
+        "id": "ex-mc-ueberlebender",
+        "stable_id": "ex-mxach1ia09edo",
+        "type": "multiple_choice",
+        "prompt": "In der einen Schleife, in der PIT ohne einen festschreibenden Test lief: Wie stand es, und was überlebte?",
+        "card_ids": [
+          "grenzwert-mutant"
+        ],
+        "options": [
+          {
+            "text": "13 von 14, der Überlebende ist die falsche Grenze",
+            "correct": true, "stable_id": "opt-mxach1ia09fgw"
+          },
+          {
+            "text": "14 von 14, kein Mutant überlebt", "stable_id": "opt-mxach1ia09guz"
+          },
+          {
+            "text": "13 von 14, der Überlebende steht in der `pom.xml`", "stable_id": "opt-mxach1ia09h5z"
+          },
+          {
+            "text": "12 von 14, der Überlebende ist ein Test", "stable_id": "opt-mxach1ia09iqe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-begriffe",
+      "type": "exercise",
+      "title": "Die Begriffe des Kapitels",
+      "exercise": {
+        "id": "ex-match-begriffe",
+        "stable_id": "ex-mxach1ia09jhs",
+        "type": "matching",
+        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
+        "card_ids": [
+          "abnahmetest",
+          "festschreiben",
+          "grenzwert-mutant",
+          "mutant-des-kapitels"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-kurz",
+      "type": "theory",
+      "title": "Kurz gefasst",
+      "body": "# Kurz gefasst\n\n- Die Aufgabe aus Kapitel 12, einmal selbst gemacht: eine zweite Klasse, drei geschützte Tests aus ihren Regeln, der zweite Auftrag, neun Schleifen.\n- Von sieben vorher aufgeschriebenen Erwartungen hielten drei. Es sind die über die Sache, nicht die über das Verhalten der Assistenten.\n- In keiner Schleife wurde der Fehler festgeschrieben. In zwei wurde er behoben, in sieben blieb er sichtbar.\n- In der einen Schleife, in der PIT ohne einen festschreibenden Test lief, stand es bei 13 von 14. Der Überlebende ist die falsche Grenze.\n- Vier falsche Erwartungen von sieben sind der Grund, sie vorher aufzuschreiben.\n\nAus dem Buch *Mutation Testing in der Praxis*, Bonuskapitel."
+    },
+    {
+      "id": "ex-tiles-erwartungen",
+      "type": "exercise",
+      "theory_ref": "theory-kurz",
+      "title": "Warum vorher aufschreiben",
+      "exercise": {
+        "id": "ex-tiles-erwartungen",
+        "stable_id": "ex-mxach1ia09kh9",
+        "type": "word_tiles",
+        "prompt": "Bilde den Satz, der sagt, warum man Erwartungen vorher aufschreibt.",
+        "card_ids": [
+          "mutant-des-kapitels"
+        ],
+        "tiles": [
+          "Vier",
+          "falsche",
+          "Erwartungen",
+          "von",
+          "sieben",
+          "sind",
+          "der",
+          "Grund,",
+          "sie",
+          "vorher",
+          "aufzuschreiben."
+        ]
+      }
+    }
+  ]
+}

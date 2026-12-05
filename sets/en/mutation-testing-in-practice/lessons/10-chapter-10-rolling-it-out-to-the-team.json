@@ -1,0 +1,348 @@
+{
+  "id": "10-chapter-10-rolling-it-out-to-the-team",
+  "title": "Chapter 10: Rolling It Out to the Team",
+  "description": "Why the mutation score gives way as a target, which metrics hold up better, and how you answer five typical questions.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 14,
+  "cards": [
+    {
+      "id": "goodharts-law",
+      "stable_id": "card-mxach1if0fzwa",
+      "front": "Goodhart's law",
+      "back": "As soon as a measure becomes a target, it stops being a good measure.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-10",
+        "terms"
+      ]
+    },
+    {
+      "id": "mutation-score",
+      "stable_id": "card-mxach1if0g0lr",
+      "front": "Mutation score",
+      "back": "The share of killed mutants among all generated ones. Two scores are comparable only with the same tool, the same version, the same operators, the same exclusions, and the same scope.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-10",
+        "terms"
+      ]
+    },
+    {
+      "id": "exclusion",
+      "stable_id": "card-mxach1if0g1sk",
+      "front": "Exclusion",
+      "back": "A setting that exempts classes, methods, or calls from mutation (`excludedClasses`, `excludedMethods`, `avoidCallsTo`). An exclusion describes a kind of code, not an inconvenient location, and needs a reason.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-10",
+        "terms"
+      ]
+    },
+    {
+      "id": "baseline-file",
+      "stable_id": "card-mxach1if0g2ae",
+      "front": "Baseline file",
+      "back": "The file the ratchet compares against, with one line per detected mutant. In Chapter 8 it is called `mutation-baseline.txt`, in Chapter 9 `legacy-baseline.txt`.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-10",
+        "terms"
+      ]
+    },
+    {
+      "id": "test-strength",
+      "stable_id": "card-mxach1if0g342",
+      "front": "Test strength",
+      "back": "The share of killed mutants among those that tests reach.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-10",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "Why the Percentage Gives Way",
+      "body": "# Why the Percentage Gives Way\n\nThe mutation score is a fraction. The numerator holds the detected mutants, the denominator all generated ones. Each of the four ways above works on the denominator or on both at once, and none of them needs a test for it.\n\nChapter 2 named the conditions under which two scores can be compared: same tool, same version, same operators. Chapter 9 added one, same exclusions, and the measurement here adds another: same scope. Between two teams all of them are rarely met, and nobody has to hide anything for that. A team with a lot of generated code excludes more than one with pure business logic.\n\nA simple rule follows: a score without its configuration is not a statement. Chapter 8 showed with four real projects what that looks like. One of them runs the group `STRONGER` in addition to the group `DEFAULTS`, the other three don't, and the table there says expressly that its rows are not comparable with each other.\n\n## The Count Holds Up Better\n\nLook at the column “Detected” again: 4, 4, 4, 2, 3. None of the four settings raised it. Two lowered it, because less was asked.\n\nThat isn't a coincidence of these runs, but it's no law either. An exclusion and a smaller scope can't raise the count, at most lower it, because they take mutants away. Other operators can move it in both directions: in Chapter 2 the same tests killed four mutants instead of three with `STRONGER`. The count is therefore a metric only with a fixed configuration. With the configuration fixed, it moves upward only when a test notices something new. For comparison, the improvement from Chapter 9, where the tests of `LateFee` check the exact value and both sides of the limit:\n\n| Run | Mutants | Detected | Score |\n|----------------------------------------------------|-----------------|----------------|---------------|\n| As it is | 12 | 4 | 33% |\n| Tests of one class brought up to date | 12 | 7 | 58% |\n| The same, and the untested class excluded | 7 | 7 | 100% |\n\nThe last row shows both side by side. The real work brings three detected mutants. The exclusion brings 42 percentage points and not a single mutant. Anyone who sees only the score can't tell the two apart. Anyone who sees the count can.\n\nThis count already exists, and it has a place: it is the lines of the file the ratchet from Chapters 8 and 9 compares against, there `mutation-baseline.txt` and `legacy-baseline.txt`, called the baseline file here for short. The file grows only when a pull request rewrites it, and every new line names the mutant that now dies. That is the metric the department head can get: how many lines have been added. In the task it was 1,200 in half a year. A change of operators or a new exclusion shows up in it, because it changes lines of the file or the configuration, and both are in the diff.\n\n## The Count Has a Cheap Path Too\n\nIt would be convenient to stop here. The measurement doesn't allow it.\n\nThe untested class `InvoiceNumber` gets a test of the kind anyone can write in two minutes who only wants to raise the coverage:\n\n```java\n@Test\nvoid runsWithoutError() {\n    InvoiceNumber invoiceNumber = new InvoiceNumber();\n    invoiceNumber.format(2026, 1);\n    invoiceNumber.isCurrent(2026, 2026);\n}\n```\n\nThe test calls both methods and checks nothing. The run afterward:\n\n```text\n>> Line Coverage (for mutated classes only): 10/11 (91%)\n>> Generated 12 mutations Killed 6 (50%)\n>> Mutations with no coverage 0. Test strength 50%\n```\n\nThe line coverage rises from 55 to 91 percent, the score from 33 to 50, the number of detected mutants from 4 to 6. Two mutants die although the test contains not a single assertion. Both sit in the check `number < 1`. The mutant reverses the condition or shifts its boundary, the method throws an exception for the valid number 1, and an exception the test doesn't catch turns it red.\n\nThose are real hits. The test would notice this error. But three of the five mutants survive, among them the one that returns an empty text instead of the invoice number. The class looks tested and is tested to two fifths.\n\nOne number did notice: the test strength fell from 57 to 50 percent. More code is reached, and a smaller part of it is checked. As a target the test strength is as unsuitable as the score. As a second number next to the count, it shows whether new tests check or only execute.\n\nThe lesson is uncomfortable and simple. There is no metric that replaces reading. The count is harder to move upward than the score, because with a fixed setting it demands a test. Whether the test is any good is seen only by someone who looks at it. That is what the review is for, and the baseline file puts every new line in front of it."
+    },
+    {
+      "id": "ex-cloze-configuration",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Without configuration",
+      "exercise": {
+        "id": "ex-cloze-configuration",
+        "stable_id": "ex-mxach1if0g4zs",
+        "type": "cloze",
+        "prompt": "Fill in the blank.",
+        "card_ids": [
+          "mutation-score"
+        ],
+        "sentence": "A score without its configuration is not a ___.",
+        "blanks": [
+          {
+            "accept": [
+              "statement"
+            ], "stable_id": "blank-mxach1if0g51p"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "rule",
+          "measurement",
+          "limit"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-count",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "What doesn't raise the count",
+      "exercise": {
+        "id": "ex-mc-count",
+        "stable_id": "ex-mxach1if0g6r0",
+        "type": "multiple_choice",
+        "prompt": "Which of the following can't raise the number of detected mutants?",
+        "card_ids": [
+          "exclusion",
+          "baseline-file"
+        ],
+        "options": [
+          {
+            "text": "An exclusion or a smaller scope",
+            "correct": true, "stable_id": "opt-mxach1if0g7lj"
+          },
+          {
+            "text": "Other operators", "stable_id": "opt-mxach1if0g8th"
+          },
+          {
+            "text": "A test that notices something new with a fixed configuration", "stable_id": "opt-mxach1if0g9n4"
+          },
+          {
+            "text": "A test without assertion that calls the code", "stable_id": "opt-mxach1if0gasf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-no-assertion",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The test without assertion",
+      "exercise": {
+        "id": "ex-mc-no-assertion",
+        "stable_id": "ex-mxach1if0gbi5",
+        "type": "multiple_choice",
+        "prompt": "The test `runsWithoutError` calls both methods of `InvoiceNumber` and checks nothing. Which number falls afterward?",
+        "card_ids": [
+          "test-strength"
+        ],
+        "options": [
+          {
+            "text": "The test strength falls from 57 to 50 percent.",
+            "correct": true, "stable_id": "opt-mxach1if0gc9j"
+          },
+          {
+            "text": "The line coverage falls from 55 to 50 percent.", "stable_id": "opt-mxach1if0gdxw"
+          },
+          {
+            "text": "The mutation score falls from 33 to 29 percent.", "stable_id": "opt-mxach1if0ge33"
+          },
+          {
+            "text": "The number of detected mutants falls from 6 to 4.", "stable_id": "opt-mxach1if0gfbq"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "What You Offer Instead",
+      "body": "# What You Offer Instead\n\nFour metrics follow from the measurements. The classification is a recommendation.\n\n| Metric | What it shows | Cheap way to move it |\n| --- | --- | --- |\n| Lines of the baseline file, growth per quarter | How many mutants the tests newly detect | Tests without assertion: two more detected mutants, so two lines |\n| Undetected mutants in changed code, surviving or without coverage | Whether new code is checked from the start | A test without assertion or an exclusion; both are in the diff of the pull request |\n| Test strength, as a trend | Whether tests check or only execute | Leaving untested code untested |\n| Exclusions and scope of the run (target classes, operators), every change with a reason | How much was taken out of the question | None in these runs: all four ways from the start of the chapter change exclusions, target classes, or operators |\n\nNone of these numbers belongs on a ranking, and none in a performance target. They belong in the meeting of the team that produces them. You can say this to the department head without lecturing: he gets the overview, but as a trend per team and not as a comparison between teams. A team whose file grows detects more mutants than before; whether its tests get better in the process, the review shows. Whether it is better than another team, none of these numbers says.\n\nThe mutation score itself stays where Chapter 8 put it: as a threshold just below the current state, which reports serious damage. As a guard it is usable. As a target it becomes what Chapter 1 said about coverage.\n\n## Five Questions in the Meeting\n\nAt some point you're sitting in a meeting room, and you are to explain in twenty minutes why the team needs another tool. The other person holds the budget, knows the coverage number from the last report, and asks five questions. For each there is an answer with a measurement from this book behind it, and a sentence you had better not say.\n\n### First Question: “We Have 85 Percent Coverage. Why Anything More?”\n\nThis is how you say it: “Coverage tells us which code our tests execute. It doesn't tell us whether the tests would notice an error in it. I tried it on one of our classes.” Then you show the class, the coverage, and the survivors.\n\nWhat you don't say: “Coverage is worthless.” It remains the precondition, and the other person probably introduced it themselves.\n\n### Second Question: “What Does It Cost?”\n\nThis is how you say it: “The machine costs minutes per run. The real expense is that we sharpen tests where the tool shows gaps. That is work we owe anyway. Now we see where.”\n\nWhat you don't say: “That runs along on the side.” The run does, the evaluation doesn't.\n\n### Third Question: “And What Does It Bring?”\n\nThis is how you say it: “Afterward we know which tests we can trust. We don't know that today.”\n\nWhat you don't say: “Then we'll have fewer errors in production.” Maybe it's true. You can only show it in a year, and even then only with difficulty.\n\n### Fourth Question: “Can I Use It to Compare the Teams?”\n\nThis is how you say it: “I can compare each team with itself. For that I have a number that, with a fixed setting, only rises when tests detect more.”\n\nWhat you don't say: “The teams would manipulate the number.” Nobody likes hearing that, and it isn't true either. They would optimize it, as they were asked to.\n\n### Fifth Question: “How Will I See That We're Making Progress?”\n\nThis is how you say it: “You get, per team, how many mutants the tests newly detect. And once a quarter we look together at what is behind the numbers.”\n\nWhat you don't say: “This number can't be gamed.” Every one can be. With a fixed setting, this one at least costs a test, and every new test is up for review.\n\n## In Brief\n\n- With the same tests, the score lay between 27 and 100 percent depending on the setting. A score without its configuration is not a statement.\n- Two scores are comparable only with the same tool, same version, same operators, same exclusions, and same scope.\n- The number of detected mutants did not rise through any setting in these runs. Exclusions and a smaller scope can't raise it, other operators can change it. With a fixed configuration it rises only when tests detect more.\n- It too has a cheap path: a test without assertion brought two detected mutants and let three survive. The test strength fell in the process.\n- No metric replaces looking into the test. Metrics belong to the team as a trend and not as a ranking between teams.\n- The strongest argument in the meeting is, in my assessment, a class from your own project with full coverage and surviving mutants.\n- The costs are minutes in the pipeline and working time for the evaluation. Name both.\n- Promise nothing you can't measure, and name the limits yourself."
+    },
+    {
+      "id": "ex-free-test-strength",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Check or only execute",
+      "exercise": {
+        "id": "ex-free-test-strength",
+        "stable_id": "ex-mxach1if0ggx5",
+        "type": "free_text",
+        "prompt": "Which metric shows, as a trend, whether tests check or only execute?",
+        "card_ids": [
+          "test-strength"
+        ],
+        "accept": [
+          "test strength",
+          "the test strength",
+          "test strength as a trend"
+        ],
+        "distractors": [
+          "mutation score",
+          "line coverage"
+        ],
+        "hint": "In this chapter's measurement it fell from 57 to 50 percent."
+      }
+    },
+    {
+      "id": "ex-tiles-reading",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The uncomfortable lesson",
+      "exercise": {
+        "id": "ex-tiles-reading",
+        "stable_id": "ex-mxach1if0gh1u",
+        "type": "word_tiles",
+        "prompt": "Build the sentence that sums up the chapter's lesson about metrics.",
+        "card_ids": [
+          "goodharts-law",
+          "mutation-score"
+        ],
+        "tiles": [
+          "There",
+          "is",
+          "no",
+          "metric",
+          "that",
+          "replaces",
+          "reading."
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-compare",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Compare the teams?",
+      "exercise": {
+        "id": "ex-mc-compare",
+        "stable_id": "ex-mxach1if0giim",
+        "type": "multiple_choice",
+        "prompt": "The department head asks: “Can I use it to compare the teams?” What do you answer?",
+        "card_ids": [
+          "mutation-score",
+          "goodharts-law"
+        ],
+        "options": [
+          {
+            "text": "No: with the same tests, the score lay between 27 and 100 percent depending on the setting.",
+            "correct": true, "stable_id": "opt-mxach1if0gjwa"
+          },
+          {
+            "text": "Yes, as soon as all teams use the same tool.", "stable_id": "opt-mxach1if0gknq"
+          },
+          {
+            "text": "Yes, as a ranking, because the score can't be gamed.", "stable_id": "opt-mxach1if0gl8c"
+          },
+          {
+            "text": "Yes, if the number feeds into the performance targets.", "stable_id": "opt-mxach1if0gmo0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-argument",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The strongest argument",
+      "exercise": {
+        "id": "ex-mc-argument",
+        "stable_id": "ex-mxach1if0gnrf",
+        "type": "multiple_choice",
+        "prompt": "The other person asks: “We have 85 percent coverage. Why anything more?” What is your strongest argument, in the book's assessment?",
+        "card_ids": [
+          "mutation-score"
+        ],
+        "options": [
+          {
+            "text": "A class from your own project with full coverage and surviving mutants",
+            "correct": true, "stable_id": "opt-mxach1if0gob2"
+          },
+          {
+            "text": "The statement that coverage is worthless", "stable_id": "opt-mxach1if0gp1n"
+          },
+          {
+            "text": "The promise that there will be fewer errors in production afterward", "stable_id": "opt-mxach1if0gq0o"
+          },
+          {
+            "text": "The assurance that the run goes along on the side", "stable_id": "opt-mxach1if0grwh"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "The terms of the chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mxach1if0gs61",
+        "type": "matching",
+        "prompt": "Match each term to its meaning.",
+        "card_ids": [
+          "goodharts-law",
+          "mutation-score",
+          "exclusion",
+          "baseline-file",
+          "test-strength"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant of the Chapter",
+      "body": "# Mutant of the Chapter\n\nA colleague has found a shortcut. He asks an AI assistant to write tests for the project's 40 untested classes. By evening there are 600 new tests, all green. The line coverage has risen from 62 to 94 percent.\n\nBefore you read the pull request: Which two numbers from this chapter do you want to see, and what do you expect? Take the test without assertion as a hint. The solution is at the beginning of Chapter 11."
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Which two numbers?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxach1if0gtvo",
+        "type": "multiple_choice",
+        "prompt": "An AI assistant has written 600 new, green tests for 40 untested classes, and the line coverage has risen from 62 to 94 percent. Which two numbers do you want to see before the pull request?",
+        "card_ids": [
+          "test-strength",
+          "baseline-file"
+        ],
+        "options": [
+          {
+            "text": "The number of detected mutants and the test strength",
+            "correct": true, "stable_id": "opt-mxach1if0gu48"
+          },
+          {
+            "text": "The line coverage and the mutation score", "stable_id": "opt-mxach1if0gvsk"
+          },
+          {
+            "text": "The number of new tests and the line coverage", "stable_id": "opt-mxach1if0gwwe"
+          },
+          {
+            "text": "Only the mutation score, without its configuration", "stable_id": "opt-mxach1if0gxxp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-solution",
+      "type": "theory",
+      "title": "The Solution",
+      "body": "# The Solution\n\nThe two numbers are the number of detected mutants and the test strength. The first shows whether the 600 tests would notice anything. The second shows whether they check the code or only run it. That is the answer Chapter 10 suggests.\n\nThe expectation behind it did not survive the measurement. After the test without an assertion from Chapter 10, it would be natural to expect the test strength to collapse. In the runs of this chapter, it did not. Of nine sets of AI-written tests, six reached 100 percent, and two more did as soon as their only red test was switched off. At your colleague’s pull request, both numbers would probably say: fine.\n\nThe question you have to ask in addition has no number. It reads: How did the tests know what is right? For 40 untested classes in an old project, the most likely answer, in my assessment, is: from the code. What that means is shown by the third measurement.\n\nFrom the book *Mutation Testing in Practice*, Chapter 10 and the start of Chapter 11."
+    }
+  ]
+}

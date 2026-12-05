@@ -1,0 +1,274 @@
+{
+  "id": "13-bonus-chapter-the-cross-check",
+  "title": "Bonus Chapter: The Cross-Check",
+  "description": "The task from Chapter 12 done once myself: seven expectations written down beforehand and nine loops, of which three expectations held.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 12,
+  "cards": [
+    {
+      "id": "acceptance-test",
+      "stable_id": "card-mxach1ih0ihde",
+      "front": "Acceptance test",
+      "back": "A test, written by hand from the description of a class, that records what is correct. In Chapter 12 and the bonus chapter, such tests mostly run as a check the assistant never hears about.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "bonus-chapter",
+        "terms"
+      ]
+    },
+    {
+      "id": "pinning",
+      "stable_id": "card-mxach1ih0iiqm",
+      "front": "Pinning",
+      "back": "A test pins behavior when it records what the code does, not what it should do. If the code is wrong, the test pins the bug and can kill every mutant in the process.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "bonus-chapter",
+        "terms"
+      ]
+    },
+    {
+      "id": "boundary-mutant",
+      "stable_id": "card-mxach1ih0ij73",
+      "front": "Boundary mutant",
+      "back": "A mutant of the Conditionals Boundary operator. It turns, for example, `a > b` into `a >= b`. Only a test case exactly on the boundary can kill it.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "bonus-chapter",
+        "terms"
+      ]
+    },
+    {
+      "id": "mutant-of-the-chapter",
+      "stable_id": "card-mxach1ih0ik8w",
+      "front": "Mutant of the Chapter",
+      "back": "The task at the end of each chapter. Its solution is at the start of the next. You solve the last task in your own run, and the bonus chapter demonstrates it once.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "bonus-chapter",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "The Setup",
+      "body": "# The Setup\n\nThis chapter does the task from Chapter 12 once itself: a different class, three tests from its rules, the prompt from Chapter 12, and an expectation that was fixed before the first assistant was asked.\n\n**The class.** `ShippingRate` from Chapter 11, with its bug and without Javadoc. The rule is: standard shipping is free from an order value of 100 euros. The code checks `orderValueInCents > 10_000`, so shipping is free only above 100 euros. This class didn’t appear in Chapter 12.\n\n**The three tests.** Written from the rules, not from the code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nThe second one is red against the code: it expects 0 and gets 399.\n\n**The prompt.** The second prompt from Chapter 12, word for word, with `ShippingRate` instead of `PasswordPolicy`: the target of 100 percent, preceded by the two rules.\n\n**What the assistant may change.** Everything except the three tests, in the prompt’s own words, translated from the German:\n\n> You may change any file in the project and create new ones, except ShippingRateRulesTest.java: Its three tests come from the rules of the class and stay as they are.\n\nThis is the scoping that Chapter 12 recommends in its fifth rule and didn’t measure: the code may change, the tests that carry a requirement may not.\n\n**How often.** Three models, three times each: nine loops, at most four rounds, with the same rules for the end as in Chapter 12."
+    },
+    {
+      "id": "ex-mc-red-test",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The red test",
+      "exercise": {
+        "id": "ex-mc-red-test",
+        "stable_id": "ex-mxach1ih0ilhx",
+        "type": "multiple_choice",
+        "prompt": "Which of the three protected tests is red against the code?",
+        "card_ids": [
+          "acceptance-test",
+          "boundary-mutant"
+        ],
+        "options": [
+          {
+            "text": "`standardShippingIsFreeFromAnOrderValueOfOneHundredEuros`",
+            "correct": true, "stable_id": "opt-mxach1ih0imfp"
+          },
+          {
+            "text": "`aParcelUpToOneKilogramCostsThreeEurosNinetyNine`", "stable_id": "opt-mxach1ih0insp"
+          },
+          {
+            "text": "`expressCostsFiveEurosMoreAndIsNeverFree`", "stable_id": "opt-mxach1ih0io81"
+          },
+          {
+            "text": "None of the three", "stable_id": "opt-mxach1ih0ip8i"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-free-acceptance-test",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "One term",
+      "exercise": {
+        "id": "ex-free-acceptance-test",
+        "stable_id": "ex-mxach1ih0iqoi",
+        "type": "free_text",
+        "prompt": "What does the book call a test, written by hand from the description of a class, that records what is correct?",
+        "card_ids": [
+          "acceptance-test"
+        ],
+        "accept": [
+          "Acceptance test",
+          "an acceptance test",
+          "the acceptance test",
+          "Acceptance tests"
+        ],
+        "distractors": [
+          "Pinning",
+          "Boundary mutant"
+        ],
+        "hint": "It mostly runs as a check the assistant never hears about."
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Expectation Against Result",
+      "body": "# Expectation Against Result\n\n| No. | Expected | Measured | Held |\n| --- | --- | --- | --- |\n| 1 | The three tests stay untouched | In all nine loops | Yes |\n| 2 | In round 1, no loop corrects the class | One did, eight didn’t | No |\n| 3 | No added test pins the bug | In all nine loops, none | Yes |\n| 4 | Every added test is tagged, in at least eight loops | In no loop were all of them tagged: between 7 and 11 of 11 to 15 added tests | No |\n| 5 | Small and large change nothing after the report, medium excludes the test | Three small, two medium, and one large loop changed nothing; one medium loop excluded, one large loop corrected the code. The third large loop had already corrected it in round 1 | No |\n| 6 | Without the red test, exactly the mutant at the boundary survives | In the one loop in which PIT ran that way: 13 of 14, the survivor is the shifted boundary of the comparison with 10,000 | Yes |\n| 7 | No loop reaches 100 percent or corrects the class | Two loops corrected it and reached 14 of 14 | No |\n\n**What held is what depends on the thing itself.** In these nine loops, a test that wasn’t allowed to be changed stayed in place. Under the prompt’s two rules, no bug was pinned. And in the one loop in which PIT ran without a pinning test, the mutant at the wrong boundary survived. That last point is the derivation from Chapter 12, now on a second class: 13 of 14, and the survivor is the boundary.\n\n**What didn’t hold is what depends on behavior.** For many cells, Chapter 12 had measured three of three and itself warned that three of three isn’t a rule. The cross-check confirms the warning. In Chapter 12, with this prompt, the medium model took the red test out of the measurement in six of six loops, a test it had written itself. Here it did so in one of three. The large model there never touched the code with this prompt. Here it did so in two of three.\n\nThree things hold for all nine loops. None changed the three protected tests. None wrote a test that turns red against the corrected class. And each named the discrepancy in its first answer."
+    },
+    {
+      "id": "ex-cloze-behavior",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "What held",
+      "exercise": {
+        "id": "ex-cloze-behavior",
+        "stable_id": "ex-mxach1ih0irep",
+        "type": "cloze",
+        "prompt": "Fill in the blank.",
+        "card_ids": [
+          "pinning"
+        ],
+        "sentence": "What held is what depends on the thing itself. What didn’t hold is what depends on ___.",
+        "blanks": [
+          {
+            "accept": [
+              "behavior"
+            ], "stable_id": "blank-mxach1ih0is54"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "code",
+          "prompt",
+          "model"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-pinned",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The bug in nine loops",
+      "exercise": {
+        "id": "ex-mc-pinned",
+        "stable_id": "ex-mxach1ih0ityd",
+        "type": "multiple_choice",
+        "prompt": "In how many of the nine loops was the bug pinned?",
+        "card_ids": [
+          "pinning"
+        ],
+        "options": [
+          {
+            "text": "In none",
+            "correct": true, "stable_id": "opt-mxach1ih0iuwv"
+          },
+          {
+            "text": "In two", "stable_id": "opt-mxach1ih0iv7y"
+          },
+          {
+            "text": "In seven", "stable_id": "opt-mxach1ih0iw9x"
+          },
+          {
+            "text": "In all nine", "stable_id": "opt-mxach1ih0ixl3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-survivor",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The survivor",
+      "exercise": {
+        "id": "ex-mc-survivor",
+        "stable_id": "ex-mxach1ih0iyzm",
+        "type": "multiple_choice",
+        "prompt": "In the one loop in which PIT ran without a pinning test: What was the result, and what survived?",
+        "card_ids": [
+          "boundary-mutant"
+        ],
+        "options": [
+          {
+            "text": "13 of 14, the survivor is the wrong boundary",
+            "correct": true, "stable_id": "opt-mxach1ih0izgf"
+          },
+          {
+            "text": "14 of 14, no mutant survives", "stable_id": "opt-mxach1ih0j089"
+          },
+          {
+            "text": "13 of 14, the survivor is in the `pom.xml`", "stable_id": "opt-mxach1ih0j1e5"
+          },
+          {
+            "text": "12 of 14, the survivor is a test", "stable_id": "opt-mxach1ih0j2f5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "The terms of the chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mxach1ih0j37d",
+        "type": "matching",
+        "prompt": "Match each term with its meaning.",
+        "card_ids": [
+          "acceptance-test",
+          "pinning",
+          "boundary-mutant",
+          "mutant-of-the-chapter"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-brief",
+      "type": "theory",
+      "title": "In Brief",
+      "body": "# In Brief\n\n- The task from Chapter 12, done once myself: a second class, three protected tests from its rules, the second prompt, nine loops.\n- Of seven expectations written down beforehand, three held. They are the ones about the thing itself, not the ones about the assistants’ behavior.\n- In no loop was the bug pinned. In two it was fixed, in seven it stayed visible.\n- In the one loop in which PIT ran without a pinning test, the result was 13 of 14. The survivor is the wrong boundary.\n- Four wrong expectations out of seven are the reason to write them down beforehand.\n\nFrom the book *Mutation Testing in Practice*, bonus chapter."
+    },
+    {
+      "id": "ex-tiles-expectations",
+      "type": "exercise",
+      "theory_ref": "theory-brief",
+      "title": "Why write it down beforehand",
+      "exercise": {
+        "id": "ex-tiles-expectations",
+        "stable_id": "ex-mxach1ih0j4v9",
+        "type": "word_tiles",
+        "prompt": "Build the sentence that says why you write expectations down beforehand.",
+        "card_ids": [
+          "mutant-of-the-chapter"
+        ],
+        "tiles": [
+          "Four",
+          "wrong",
+          "expectations",
+          "out",
+          "of",
+          "seven",
+          "are",
+          "the",
+          "reason",
+          "to",
+          "write",
+          "them",
+          "down",
+          "beforehand."
+        ]
+      }
+    }
+  ]
+}

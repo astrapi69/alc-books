@@ -1,0 +1,364 @@
+{
+  "id": "08-kapitel-8-ci-integration",
+  "title": "Kapitel 8: CI-Integration",
+  "description": "Wie ein Mutationslauf in die Pipeline kommt, welche Schwelle welchen Schaden bemerkt und warum eine Sperrklinke mehr sieht als eine Prozentzahl.",
+  "target_language": "de",
+  "source_language": "de",
+  "domain": "software",
+  "estimated_minutes": 14,
+  "cards": [
+    {
+      "id": "schwelle",
+      "stable_id": "card-mxach1i604g30",
+      "front": "Schwelle",
+      "back": "Ein Wert, an dem der Build scheitert: Bei den Prozentschwellen liegt das Projekt darunter, bei `maxSurviving` darüber. `mutationThreshold` gilt dem Anteil erkannter Mutanten, `testStrengthThreshold` der Teststärke, `coverageThreshold` der Zeilenabdeckung. `maxSurviving` begrenzt die Zahl der nicht erkannten Mutanten.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "sperrklinke",
+      "stable_id": "card-mxach1i604h97",
+      "front": "Sperrklinke",
+      "back": "Die Regel: Was vorher erkannt wurde, muss weiter erkannt werden. Sie bewegt sich nur in eine Richtung.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "vergleichsdatei",
+      "stable_id": "card-mxach1i604icd",
+      "front": "Vergleichsdatei",
+      "back": "Die Datei, mit der die Sperrklinke vergleicht, mit einer Zeile je erkannten Mutanten. In Kapitel 8 heißt sie `mutation-baseline.txt`, in Kapitel 9 `legacy-baseline.txt`.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "teststaerke",
+      "stable_id": "card-mxach1i604jzj",
+      "front": "Teststärke",
+      "back": "Anteil der getöteten Mutanten an denen, die von Tests erreicht werden.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "inkrementelle-analyse",
+      "stable_id": "card-mxach1i604kgg",
+      "front": "Inkrementelle Analyse",
+      "back": "PIT verwendet Ergebnisse früherer Läufe wieder. Eingeschaltet wird sie über `withHistory`, seit PIT 1.23.0 braucht sie ein eigenes Plugin.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "zielklassen",
+      "stable_id": "card-mxach1i604lx2",
+      "front": "Zielklassen",
+      "back": "Die Klassen, die mutiert werden (`targetClasses`). Ohne Angabe nimmt PIT alle Pakete, die es findet.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "Die Pipeline und vier Schwellen",
+      "body": "# Der Lauf in der Pipeline\n\nDie einfachste Pipeline besteht aus drei Schritten: Tests laufen lassen, PIT laufen lassen, den Bericht aufbewahren. So sieht der Kern im Begleitprojekt aus, in GitHub Actions und hier leicht gekürzt:\n\n```yaml\njobs:\n  pit:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-java@v6\n        with:\n          distribution: temurin\n          java-version: \"21\"\n          cache: maven\n      - name: Unit tests\n        run: mvn -B -ntp test\n      - name: Mutation testing with PIT\n        run: >-\n          mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage\n          -DoutputFormats=HTML,XML\n      - name: Upload PIT report\n        if: always()\n        uses: actions/upload-artifact@v7\n        with:\n          name: pit-report\n          path: target/pit-reports\n```\n\nDrei Einzelheiten sind wichtiger, als sie aussehen.\n\n**Die Tests laufen vorher als eigener Schritt.** PIT verlangt eine grüne Testsuite. Schlägt ein Test fehl, bricht es ab, bevor der erste Mutant entsteht. Ein eigener Schritt davor zeigt dir sofort, ob das Problem ein roter Test ist oder ein Mutant.\n\n**Der Bericht wird immer aufbewahrt.** Das `if: always()` sorgt dafür, dass der Bericht auch dann hochgeladen wird, wenn eine Schwelle den Build scheitern lässt. PIT schreibt den Bericht, bevor es die Schwelle prüft. Gerade der rote Lauf ist der, dessen Bericht du lesen willst.\n\n**XML gehört dazu.** Der HTML-Bericht ist für dich, die XML-Datei für alles, was nach dem Lauf automatisch geschieht. Die Sperrklinke weiter unten liest sie.\n\nDer Lauf startet bei jedem Pull Request und bei jedem Push auf den Hauptzweig. Ob das bei jedem Push sinnvoll ist, hängt an der Laufzeit. Kapitel 7 hat sie für ein Projekt mit 1.347 Mutanten gemessen: gut eine Minute. Bei zehnfacher Größe wird man den vollen Lauf auf den Hauptzweig beschränken und im Pull Request nur das Geänderte prüfen.\n\n## Vier Schwellen, zwei Schäden\n\nPIT kennt für Maven vier Schwellen, die den Build scheitern lassen.\n\n| Parameter | Der Build scheitert, wenn |\n| --- | --- |\n| `mutationThreshold` | der Anteil erkannter Mutanten unter dem Wert liegt |\n| `testStrengthThreshold` | die Teststärke unter dem Wert liegt, also der Anteil unter den Mutanten mit Abdeckung |\n| `coverageThreshold` | die Zeilenabdeckung unter dem Wert liegt |\n| `maxSurviving` | mehr Mutanten unerkannt bleiben, als der Wert erlaubt |\n\nWelche davon taugt als Wächter? Das Begleitprojekt hat zwei typische Schäden durchgespielt. Im ersten verschwindet eine Testklasse. Im zweiten bleibt die Testklasse, aber der Test mit den guten Werten wird gelöscht, und übrig bleibt der mit der Menge 1 aus Kapitel 6.\n\n| Schwelle | Testklasse gelöscht | Test abgeschwächt |\n| --- | --- | --- |\n| Zustand nach dem Schaden | 13 von 15 erkannt, Teststärke 100, Zeilen 20 von 22 | 14 von 15 erkannt, Teststärke 93, Zeilen 22 von 22 |\n| `mutationThreshold` 80 | Grün | Grün |\n| `mutationThreshold` 95 | Rot | Rot |\n| `testStrengthThreshold` 95 | Grün | Rot |\n| `coverageThreshold` 100 | Rot | Grün |\n| `maxSurviving` 0 | Rot | Rot |\n\nDie Tabelle hat drei Lehren.\n\n**Die Teststärke bemerkt gelöschte Tests nicht.** Sie rechnet nur mit Mutanten, die ein Test erreicht. Verschwindet der Test, verschwinden die Mutanten aus der Rechnung, und die Teststärke bleibt bei 100 Prozent. Als einzige Schwelle ist sie ungeeignet.\n\n**Die Zeilenabdeckung bemerkt abgeschwächte Tests nicht.** Das ist die Coverage-Lüge aus Kapitel 1, diesmal als Pipeline-Regel. Der schwache Test führt die Zeile aus, also ist die Abdeckung vollständig.\n\n**Nur zwei Regeln bemerken beides:** eine `mutationThreshold` knapp unter dem Ist-Stand und `maxSurviving`. Die Meldungen sind eindeutig:\n\n```text\nMutation score of 87 is below threshold of 95\nHad 2 surviving mutants, but only 0 survivors allowed\n```\n\n`maxSurviving` zählt dabei auch Mutanten ohne Abdeckung mit. Der Name sagt „überlebend“, gemeint ist „nicht erkannt“.\n\nWelche der beiden du nimmst, hängt am Projekt. `maxSurviving` ist die schärfere Regel, weil sie in absoluten Zahlen rechnet: Ein einziger neuer Überlebender macht den Build rot, egal wie groß das Projekt ist. Bei einer Prozentschwelle verschwindet ein einzelner Mutant in einem großen Projekt in der Rundung. Dafür musst du `maxSurviving` nachziehen, sobald du einen Überlebenden als äquivalent anerkannt hast."
+    },
+    {
+      "id": "ex-cloze-bericht",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Der Bericht und die Schwelle",
+      "exercise": {
+        "id": "ex-cloze-bericht",
+        "stable_id": "ex-mxach1i604mdp",
+        "type": "cloze",
+        "prompt": "Fülle die Lücke.",
+        "card_ids": [
+          "schwelle"
+        ],
+        "sentence": "PIT schreibt den Bericht, bevor es die ___ prüft.",
+        "blanks": [
+          {
+            "accept": [
+              "Schwelle"
+            ], "stable_id": "blank-mxach1i604n7w"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Tests",
+          "Abdeckung",
+          "Historie"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-teststaerke",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Eine Testklasse verschwindet",
+      "exercise": {
+        "id": "ex-mc-teststaerke",
+        "stable_id": "ex-mxach1i604oy3",
+        "type": "multiple_choice",
+        "prompt": "Eine Testklasse wird gelöscht. Welche dieser Schwellen bleibt dabei grün?",
+        "card_ids": [
+          "teststaerke",
+          "schwelle"
+        ],
+        "options": [
+          {
+            "text": "`testStrengthThreshold` 95",
+            "correct": true, "stable_id": "opt-mxach1i604pqc"
+          },
+          {
+            "text": "`mutationThreshold` 95", "stable_id": "opt-mxach1i604qt5"
+          },
+          {
+            "text": "`coverageThreshold` 100", "stable_id": "opt-mxach1i604r8g"
+          },
+          {
+            "text": "`maxSurviving` 0", "stable_id": "opt-mxach1i604snl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-zeilenabdeckung",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Ein Test wird schwächer",
+      "exercise": {
+        "id": "ex-mc-zeilenabdeckung",
+        "stable_id": "ex-mxach1i604tuh",
+        "type": "multiple_choice",
+        "prompt": "Ein Test wird abgeschwächt, die Testklasse bleibt. Welche dieser Schwellen bleibt grün?",
+        "card_ids": [
+          "schwelle"
+        ],
+        "options": [
+          {
+            "text": "`coverageThreshold` 100",
+            "correct": true, "stable_id": "opt-mxach1i604uaq"
+          },
+          {
+            "text": "`mutationThreshold` 95", "stable_id": "opt-mxach1i604vtf"
+          },
+          {
+            "text": "`testStrengthThreshold` 95", "stable_id": "opt-mxach1i604wve"
+          },
+          {
+            "text": "`maxSurviving` 0", "stable_id": "opt-mxach1i604xpd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Sperrklinke und geänderter Code",
+      "body": "# Die Sperrklinke\n\nBeide Regeln vergleichen mit einer festen Zahl. Die Zahl muss jemand pflegen, und sie sagt nicht, welcher Mutant neu überlebt. Die Alternative vergleicht mit einer Liste: den Mutanten, die beim letzten anerkannten Stand erkannt wurden. Die Regel lautet dann: Was vorher erkannt wurde, muss weiter erkannt werden. Das Prinzip heißt Sperrklinke, weil es sich nur in eine Richtung bewegt.\n\nIm Begleitprojekt liegt die Liste als Datei `mutation-baseline.txt` im Repository. Sie enthält eine Zeile je erkannten Mutanten, zum Beispiel diese beiden:\n\n```text\n...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\n...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\n```\n\nNach dem Lauf liest ein Skript von rund 120 Zeilen den XML-Bericht und vergleicht ihn mit der Datei. Fehlt die Testklasse `PriceCalculatorTest`, meldet es:\n\n```text\nreport: 13 of 15 mutants detected (87%)\nmutation-baseline.txt: 15 detected mutants\nno longer detected: ...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\nno longer detected: ...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 2 no longer detected, 0 gone from the report, 0 new and detected\n```\n\nBeim abgeschwächten Test ist es eine Zeile, die des Math-Mutanten. In beiden Fällen endet der Schritt mit einem Fehler.\n\nDas ist der Unterschied zur Schwelle. Die Schwelle sagt „87 ist kleiner als 95“. Die Sperrklinke sagt, welche zwei Mutanten gestern noch starben.\n\nDie Gegenprobe gehört dazu. Kommt neuer Code mit einem guten Test hinzu, entstehen drei neue Mutanten, alle erkannt. Auch dann schlägt die Prüfung fehl:\n\n```text\nreport: 18 of 18 mutants detected (100%)\nmutation-baseline.txt: 15 detected mutants\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer addition with subtraction\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer multiplication with division\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 0 no longer detected, 0 gone from the report, 3 new and detected\n```\n\nDas ist Absicht. Die Prüfung verlangt, dass die Datei dem Lauf entspricht. Der Pull Request schreibt die Datei neu, die drei Zeilen stehen als Zugang im Diff, und die Prüfung ist grün. Dasselbe gilt in die andere Richtung: Wer einen Test löscht und die Datei nachzieht, hat entfernte Zeilen im Diff. Die Datei macht den Verlust nicht unmöglich. Sie macht ihn sichtbar, und zwar dort, wo ohnehin jemand hinsieht.\n\nDrei Dinge musst du dafür entscheiden.\n\n1. **Wo der Vergleichsstand liegt.** Im Begleitprojekt liegt er im Repository, als Textdatei mit den erkannten Mutanten und nicht als ganzer Bericht. Die Alternative ist ein Artefakt: Der Lauf auf dem Hauptzweig bewahrt seine XML-Datei auf, und der Lauf im Pull Request lädt sie herunter. Die Datei im Repository braucht keine Verbindung zwischen zwei Läufen, und jede Änderung an ihr steht im Diff. Damit niemand PIT lokal starten muss, gibt der Lauf nach einer gescheiterten Prüfung die neu geschriebene Datei aus und bewahrt sie als Artefakt auf.\n2. **Ob auch ein Zugang die Prüfung scheitern lässt.** Im Begleitprojekt ja. Die mildere Variante scheitert nur an Verlusten und listet neue Mutanten bloß auf. Dann veraltet die Datei, und neuer Code ist erst geschützt, wenn jemand sie von Hand nachzieht.\n3. **Woran ein Mutant wiedererkannt wird.** Das Skript nimmt Klasse, Methode, Operator und Beschreibung, aber nicht die Zeilennummer. Sonst sähe jeder Mutant in verschobenem Code wie ein neuer aus. Eine umbenannte Methode erscheint deshalb doppelt: Ihre alten Zeilen meldet die Prüfung als verschwunden, ihre neuen, soweit erkannt, als Zugang.\n\nEine Grenze bleibt. In der Datei stehen nur erkannte Mutanten. Neuer Code ohne Test erzeugt Mutanten, die nie erkannt wurden, und die Sperrklinke schweigt dazu. Das bleibt Sache der Schwelle. Die Sperrklinke ersetzt sie nicht, sie ergänzt sie.\n\n## Nur geänderten Code prüfen\n\nKapitel 3 hat es angekündigt: Der wirksamste Weg, Mutation Testing in eine Pipeline zu bekommen, ist, nur das Geänderte zu mutieren. Früher hatte PIT dafür ein eigenes Maven-Ziel. Seit Version 1.18.0 gibt es das nicht mehr. Das Maven-Plugin von 1.30.2 kennt vier Ziele: `mutationCoverage`, `report` und zwei für zusammengefasste Berichte. Die Anbindung an Git bietet der Entwickler von PIT im kommerziellen Arcmutate an.\n\nZwei freie Wege bleiben, und beide sind gemessen.\n\n### Die geänderten Klassen als Ziel\n\nGit weiß, welche Dateien sich geändert haben, und `targetClasses` nimmt eine Liste von Klassen. Dazwischen fehlt nur eine Übersetzung von Pfaden in Klassennamen. Im Begleitprojekt erledigt das ein Skript von zwanzig Zeilen:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nmvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\"\n```\n\nGemessen an einer Änderung, die einer Klasse eine Methode hinzufügt:\n\n| Lauf | Mutanten | Sekunden |\n| --- | --- | --- |\n| Ganzes Projekt | 18 | 11 |\n| Nur die geänderte Klasse | 5 | 5 |\n\nBei 18 Mutanten ist der Gewinn klein, weil der Start von Maven den Lauf bestimmt. Das Verhältnis der Mutanten zeigt, worauf es ankommt. Kapitel 7 hat gemessen, dass die Zeit der Zahl der Mutanten folgt.\n\nDer Weg hat eine Lücke, und sie ist grundsätzlich. Geprüft werden die Mutanten der geänderten Klassen. Wer nur einen Test ändert oder löscht, ändert keine Produktivklasse, und der Lauf hat nichts zu tun. Der Schaden aus der Auflösung bliebe unbemerkt. Deshalb gehört zu diesem Weg immer ein voller Lauf auf dem Hauptzweig.\n\n### Die Historie im Cache\n\nDer zweite Weg ist die inkrementelle Analyse aus Kapitel 7. PIT merkt sich in einer Datei, was es schon geprüft hat, und analysiert beim nächsten Lauf nur, was sich geändert hat. In einer Pipeline startet jeder Lauf auf einer frischen Maschine. Die Datei muss also zwischen den Läufen aufbewahrt werden. Dafür gibt es in GitHub Actions einen Cache.\n\nSo macht es eines der Projekte, an denen dieses Buch misst, die Bibliothek `silly-collection`. Der Ausschnitt ist um die Bindung der Action an einen festen Commit gekürzt:\n\n```yaml\n- name: PIT history of this pull request\n  if: ${{ github.event_name == 'pull_request' }}\n  uses: actions/cache@v6\n  with:\n    path: build/pitHistory.txt\n    key: pit-history-pr-${{ github.event.pull_request.number }}-${{ github.sha }}\n    restore-keys: |\n      pit-history-pr-${{ github.event.pull_request.number }}-\n```\n\nGemessen an 1.347 Mutanten: Der erste Lauf eines Pull Requests dauerte 80 Sekunden. Die Wiederholung übernahm alle Mutanten aus der Historie und brauchte 8.\n\nZwei Entscheidungen stecken in diesen wenigen Zeilen.\n\n**Die Historie gehört zum Pull Request.** Der Schlüssel enthält seine Nummer. Ein Pull Request liest nur, was er selbst geschrieben hat. Sein erster Lauf ist deshalb immer ein voller.\n\n**Der Hauptzweig liest nie eine Historie.** Die Bedingung beschränkt den Schritt auf Pull Requests. Die Zahl, an der ein Release hängt, stammt immer aus einem vollen Lauf. Eine fehlerhafte Historie kann einen Pull Request zu gut aussehen lassen, aber nie ein Release.\n\n### Was die Historie übersieht\n\nBleibt die Frage, ob die Historie bemerkt, wenn jemand die Tests beschädigt. Das Begleitprojekt hat das gemessen, mit Maven und für diesen Versuch um fünf kleine Klassen und ihre Tests erweitert. Ein erster Lauf schreibt die Historie: 27 von 28 Mutanten erkannt. Dann folgen je Zeile genau eine Änderung und danach zwei Läufe auf derselben Maschine, ein voller und einer, der die Historie liest. Weichen die beiden Berichte voneinander ab, hat die Historie ein Ergebnis übernommen, das nicht mehr stimmt.\n\n| Die eine Änderung | Voller Lauf | Lauf mit Historie |\n| --- | --- | --- |\n| Keine | 27 von 28 erkannt | 27, gleich |\n| Eine Testklasse gelöscht | 25 | 25, gleich |\n| Einen Test aus einer Testklasse gelöscht | 26 | 26, gleich |\n| Neue Testklasse, die einen Überlebenden tötet | 28 | 28, gleich |\n| Die Assertion steckt in einer Hilfsklasse, und nur die wird schwächer | 25 | 27, zwei Mutanten zu Unrecht getötet |\n| Eine aufgerufene Klasse liefert einen anderen Grenzwert | 26 | 27, einer zu Unrecht getötet |\n| Die Testklasse gelöscht, deren Tests zwei Timeouts auslösten | 22 | 24, beide Timeouts übernommen |\n| Aus dieser Testklasse nur einen Test gelöscht | 24 | 25, ein Timeout übernommen |\n\nDie Tabelle hat drei Lehren.\n\n**Was an der Testklasse selbst geschieht, bemerkt die Historie, außer bei früheren Timeouts.** Eine gelöschte Testklasse, ein gelöschter Test, eine neue Testklasse: In diesen drei Fällen stimmte der Lauf mit Historie Mutant für Mutant mit dem vollen überein. Die betroffenen Mutanten waren im ersten Lauf getötet worden oder hatten überlebt.\n\n**Eine Ecke weiter ist sie blind.** In der fünften Zeile der Tabelle ruft der Test eine Hilfsklasse auf, die für ihn vergleicht. Wird nur die Hilfsklasse schwächer, bleibt die Testklasse Byte für Byte gleich, und die Historie übernimmt „getötet“. Dasselbe geschieht, wenn sich nicht die mutierte Klasse ändert, sondern eine Klasse, die von ihr aufgerufen wird. Der Quellcode erklärt es: PIT erkennt eine Änderung an einem Hash über die Klasse, ihre Oberklasse und ihre äußere Klasse. Was eine Klasse aufruft, geht nicht ein. Die Dokumentation von PIT verschweigt das nicht. Sie nennt die inkrementelle Analyse experimentell und die Annahme über Abhängigkeiten „currently unproven“.\n\n**Ein früherer Timeout bleibt stehen.** Lief ein Mutant im ersten Lauf in die Zeitgrenze, übernimmt die Historie das Ergebnis, solange die mutierte Klasse unverändert ist. Auf die Tests sieht sie dabei nicht. Im Versuch galten zwei Mutanten weiter als erkannt, obwohl ihre Testklasse gelöscht war und der volle Lauf sie ohne jede Abdeckung meldete.\n\nAlle Abweichungen gehen in dieselbe Richtung: Der Lauf mit Historie sieht besser aus als der volle. Ein Pull Request kann damit grüner wirken, als er ist. Deshalb zählen die beiden Entscheidungen von oben doppelt. Die Historie ist eine Abkürzung für den Pull Request, und der volle Lauf auf dem Hauptzweig bleibt der Maßstab.\n\n## Kurz gefasst\n\n- Eine Schwelle weit unter dem Ist-Stand schützt nicht vor Verfall. Setze sie knapp darunter.\n- Die Teststärke bemerkt gelöschte Tests nicht, die Zeilenabdeckung keine abgeschwächten. `mutationThreshold` und `maxSurviving` bemerken beides.\n- Eine Sperrklinke vergleicht mit dem Stand davor, hier einer Datei im Repository, und nennt die Mutanten, die nicht mehr sterben.\n- Nur geänderten Code zu prüfen geht frei über `targetClasses` aus dem Git-Diff oder über die Historie im Cache. Der volle Lauf auf dem Hauptzweig bleibt nötig.\n- Die Historie bemerkt Änderungen an der Testklasse selbst, wenn der Mutant zuvor getötet worden war oder überlebt hatte. Eine geschwächte Hilfsklasse, eine geänderte aufgerufene Klasse und einen früheren Timeout übersieht sie.\n- PIT verlangt eine grüne Testsuite. Ein wackliger Test hält auch den Mutationslauf an."
+    },
+    {
+      "id": "ex-free-sperrklinke",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Die Regel mit der Liste",
+      "exercise": {
+        "id": "ex-free-sperrklinke",
+        "stable_id": "ex-mxach1i604ygv",
+        "type": "free_text",
+        "prompt": "Welche Regel vergleicht nicht mit einer festen Zahl, sondern mit einer Liste: den Mutanten, die beim letzten anerkannten Stand erkannt wurden?",
+        "card_ids": [
+          "sperrklinke"
+        ],
+        "accept": [
+          "Sperrklinke",
+          "die Sperrklinke",
+          "eine Sperrklinke"
+        ],
+        "distractors": [
+          "Schwelle",
+          "Teststärke"
+        ],
+        "hint": "Ihre Datei liegt im Repository und enthält eine Zeile je erkanntem Mutanten."
+      }
+    },
+    {
+      "id": "ex-tiles-sperrklinke",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Der Name der Sperrklinke",
+      "exercise": {
+        "id": "ex-tiles-sperrklinke",
+        "stable_id": "ex-mxach1i604zay",
+        "type": "word_tiles",
+        "prompt": "Bilde den Satz, der erklärt, woher die Sperrklinke ihren Namen hat.",
+        "card_ids": [
+          "sperrklinke",
+          "vergleichsdatei"
+        ],
+        "tiles": [
+          "Das",
+          "Prinzip",
+          "heißt",
+          "Sperrklinke,",
+          "weil",
+          "es",
+          "sich",
+          "nur",
+          "in",
+          "eine",
+          "Richtung",
+          "bewegt."
+        ]
+      }
+    },
+    {
+      "id": "ex-cloze-hauptzweig",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Der Maßstab",
+      "exercise": {
+        "id": "ex-cloze-hauptzweig",
+        "stable_id": "ex-mxach1i6050ds",
+        "type": "cloze",
+        "prompt": "Fülle die Lücke.",
+        "card_ids": [
+          "inkrementelle-analyse"
+        ],
+        "sentence": "Die Historie ist eine Abkürzung für den Pull Request, und der volle Lauf auf dem ___ bleibt der Maßstab.",
+        "blanks": [
+          {
+            "accept": [
+              "Hauptzweig"
+            ], "stable_id": "blank-mxach1i6051i9"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Entwicklerrechner",
+          "Cache",
+          "Server"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-historie",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Was die Historie übersieht",
+      "exercise": {
+        "id": "ex-mc-historie",
+        "stable_id": "ex-mxach1i6052ji",
+        "type": "multiple_choice",
+        "prompt": "Welche Änderung bemerkt der Lauf mit Historie nicht?",
+        "card_ids": [
+          "inkrementelle-analyse"
+        ],
+        "options": [
+          {
+            "text": "Nur die Hilfsklasse, in der die Assertion steckt, wird schwächer.",
+            "correct": true, "stable_id": "opt-mxach1i6053wb"
+          },
+          {
+            "text": "Eine Testklasse wird gelöscht.", "stable_id": "opt-mxach1i6054d8"
+          },
+          {
+            "text": "Ein einzelner Test wird aus einer Testklasse gelöscht.", "stable_id": "opt-mxach1i6055nr"
+          },
+          {
+            "text": "Eine neue Testklasse tötet einen Überlebenden.", "stable_id": "opt-mxach1i6056bz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-begriffe",
+      "type": "exercise",
+      "title": "Die Begriffe des Kapitels",
+      "exercise": {
+        "id": "ex-match-begriffe",
+        "stable_id": "ex-mxach1i6057fk",
+        "type": "matching",
+        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
+        "card_ids": [
+          "schwelle",
+          "sperrklinke",
+          "vergleichsdatei",
+          "teststaerke",
+          "inkrementelle-analyse",
+          "zielklassen"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant des Kapitels",
+      "body": "# Mutant des Kapitels\n\nEin Team übernimmt ein zehn Jahre altes Projekt. Der erste Mutationslauf dauert vierzig Minuten und endet bei 41 Prozent erkannten Mutanten. Die Teamleiterin will eine Schwelle in die Pipeline setzen.\n\nBei 41 Prozent ist jeder Build grün, und die Zahl sagt nichts. Bei 80 Prozent ist jeder Build rot, und niemand kann mehr arbeiten. Welche Regel aus diesem Kapitel passt auf dieses Projekt, und warum ist es keine Prozentschwelle? Die Auflösung steht am Anfang von Kapitel 9."
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Welche Regel passt?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxach1i6058va",
+        "type": "multiple_choice",
+        "prompt": "Ein zehn Jahre altes Projekt steht bei 41 Prozent erkannten Mutanten, der volle Lauf dauert vierzig Minuten. Welche Regel setzt du in die Pipeline?",
+        "card_ids": [
+          "sperrklinke",
+          "schwelle"
+        ],
+        "options": [
+          {
+            "text": "Die Sperrklinke: Sie hält den Stand als Liste fest und fragt, ob etwas verloren gegangen ist.",
+            "correct": true, "stable_id": "opt-mxach1i6059ab"
+          },
+          {
+            "text": "Eine `mutationThreshold` von 80: Sie zeigt dem Team, wohin es soll.", "stable_id": "opt-mxach1i605aj6"
+          },
+          {
+            "text": "Eine `mutationThreshold` knapp unter 41: Sie bemerkt jeden Tausch zweier Mutanten.", "stable_id": "opt-mxach1i605bbx"
+          },
+          {
+            "text": "Ein `testStrengthThreshold`: Er bemerkt auch gelöschte Tests.", "stable_id": "opt-mxach1i605cuk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-aufloesung",
+      "type": "theory",
+      "title": "Die Auflösung",
+      "body": "# Die Auflösung\n\nDie Regel ist die Sperrklinke. Sie fragt nicht, wie gut das Projekt ist. Sie fragt, ob etwas verloren gegangen ist. Für ein Projekt bei 41 Prozent ist das die einzige Frage, die sich heute schon mit Ja oder Nein beantworten lässt.\n\nEine Prozentschwelle passt aus zwei Gründen nicht. Der erste steht schon in der Aufgabe: Bei 41 ist jeder Build grün, bei 80 jeder rot. Der zweite ist grundsätzlicher. Eine Prozentzahl hält den Stand als Zahl fest und nicht als Liste. Stirbt ein Mutant neu und überlebt dafür ein anderer, bleibt die Zahl gleich. Weiter unten ist genau dieser Tausch gemessen.\n\nDie vierzig Minuten standen ebenfalls in der Aufgabe, auch wenn nach ihnen nicht gefragt war. Ein Lauf dieser Länge gehört nicht in jeden Pull Request. Kapitel 7 und 8 haben die Mittel dagegen gezeigt, und am Ende dieses Kapitels stehen sie im Zusammenhang.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 8 und Anfang von Kapitel 9."
+    }
+  ]
+}

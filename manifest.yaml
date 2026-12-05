@@ -80,7 +80,7 @@ sets:
     level: none
     path: sets/de/mutation-testing-in-der-praxis
     version: '1.0.0'
-    lesson_count: 1
+    lesson_count: 13
     # Aus dem Buch erzeugt und noch nicht fachlich geprüft: review_status
     # richtet sich nach der HERKUNFT, nicht nach der Qualität.
     review_status: generated
@@ -105,7 +105,7 @@ sets:
     level: none
     path: sets/en/mutation-testing-in-practice
     version: '1.0.0'
-    lesson_count: 1
+    lesson_count: 13
     # Generated from the book and not yet reviewed by an expert:
     # review_status states the ORIGIN, not the quality.
     review_status: generated

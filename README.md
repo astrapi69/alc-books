@@ -15,8 +15,10 @@ directly and no vendor can lock away.
 | [`biologische-souveranitat`](sets/de/biologische-souveranitat/) | 23 | CRISPR, germline editing, and who owns your genetic code |
 | [`das-lebende-stimmrecht`](sets/de/das-lebende-stimmrecht/) | 15 | how democratic participation stays alive |
 | [`ia-para-principiantes`](sets/es/ia-para-principiantes/) | 10 | practical AI literacy for everyday life, from prompts to real-world projects |
+| [`mutation-testing-in-der-praxis`](sets/de/mutation-testing-in-der-praxis/) | 13 | mutation testing with Java and PIT: measuring whether tests check the result (German edition) |
+| [`mutation-testing-in-practice`](sets/en/mutation-testing-in-practice/) | 13 | mutation testing with Java and PIT: measuring whether tests check the result (English edition) |
 
-Both carry `review_status: generated`: they were produced from the book
+All of them carry `review_status: generated`: they were produced from the book
 text and have not been reviewed by a domain expert yet. That field states
 ORIGIN, not quality, and it is what keeps a set out of the "reviewed"
 count until someone has read it.

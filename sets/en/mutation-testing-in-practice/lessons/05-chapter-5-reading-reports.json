@@ -1,0 +1,282 @@
+{
+  "id": "05-chapter-5-reading-reports",
+  "title": "Chapter 5: Reading Reports",
+  "description": "How the PIT report is built, how a survivor becomes a test, and which survivors deserve your time.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 12,
+  "cards": [
+    {
+      "id": "exclusion",
+      "stable_id": "card-mxach1ic0bovm",
+      "front": "Exclusion",
+      "back": "A setting that exempts classes, methods, or calls from mutation (`excludedClasses`, `excludedMethods`, `avoidCallsTo`). An exclusion describes a kind of code, not an inconvenient location, and needs a reason.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-5",
+        "terms"
+      ]
+    },
+    {
+      "id": "boundary-mutant",
+      "stable_id": "card-mxach1ic0bp1a",
+      "front": "Boundary mutant",
+      "back": "A mutant of the Conditionals Boundary operator. It turns, for example, `a > b` into `a >= b`. Only a test case exactly on the boundary can kill it.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-5",
+        "terms"
+      ]
+    },
+    {
+      "id": "mutation-coverage",
+      "stable_id": "card-mxach1ic0bq0j",
+      "front": "Mutation Coverage",
+      "back": "The name under which PIT lists the mutation score in the report.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-5",
+        "terms"
+      ]
+    },
+    {
+      "id": "test-strength",
+      "stable_id": "card-mxach1ic0brv4",
+      "front": "Test strength",
+      "back": "The share of killed mutants among those that tests reach.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-5",
+        "terms"
+      ]
+    },
+    {
+      "id": "not-covered",
+      "stable_id": "card-mxach1ic0bs1w",
+      "front": "Not covered",
+      "back": "State `NO_COVERAGE`: No test executes the location.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-5",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-1",
+      "type": "theory",
+      "title": "The HTML Report",
+      "body": "# The HTML Report\n\nThe console tells you how many mutants survived. The HTML report tells you where. You find it at `target/pit-reports/index.html`.\n\nThe first page answers the question of where it is worth looking. For the example project, it looked like this before and after the correction, measured with the group `STRONGER`:\n\n| State | Line Coverage | Mutation Coverage | Test Strength |\n| --- | --- | --- | --- |\n| Before the correction | 6/6, 100 percent | 4/5, 80 percent | 4/5, 80 percent |\n| After the correction | 6/6, 100 percent | 5/5, 100 percent | 5/5, 100 percent |\n\nThe Line Coverage column doesn't move. That is the whole first chapter in one table.\n\nIn the class view, every line is colored:\n\n| Color | Meaning |\n| --- | --- |\n| Light green | The line is executed by tests |\n| Dark green | The mutants of this line were killed |\n| Light pink | The line is executed by no test |\n| Dark pink | At least one mutant of this line survived |\n\nDark pink is the color you are looking for. It marks code that your tests execute without checking it.\n\nBelow the source code, PIT lists each mutant individually, with line number, description, and result. This is what the list looks like for the example project before the correction, read from the real report with the group `STRONGER`:\n\n```text\n11  1. removed conditional - replaced comparison check with true → KILLED\n    2. changed conditional boundary → SURVIVED\n    3. removed conditional - replaced comparison check with false → KILLED\n12  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n14  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n```"
+    },
+    {
+      "id": "ex-cloze-dark-pink",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The color dark pink",
+      "exercise": {
+        "id": "ex-cloze-dark-pink",
+        "stable_id": "ex-mxach1ic0bttg",
+        "type": "cloze",
+        "prompt": "Fill in the blank.",
+        "card_ids": [
+          "not-covered"
+        ],
+        "sentence": "Dark pink is the color you are looking for. It marks code that your tests ___ without checking it.",
+        "blanks": [
+          {
+            "accept": [
+              "execute"
+            ], "stable_id": "blank-mxach1ic0buei"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "write",
+          "delete",
+          "mutate"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-colors",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The colors in the report",
+      "exercise": {
+        "id": "ex-mc-colors",
+        "stable_id": "ex-mxach1ic0bvwt",
+        "type": "multiple_choice",
+        "prompt": "Which color in the PIT report means that at least one mutant of the line survived?",
+        "card_ids": [
+          "mutation-coverage"
+        ],
+        "options": [
+          {
+            "text": "Dark pink",
+            "correct": true, "stable_id": "opt-mxach1ic0bw9d"
+          },
+          {
+            "text": "Light pink", "stable_id": "opt-mxach1ic0bxjn"
+          },
+          {
+            "text": "Dark green", "stable_id": "opt-mxach1ic0byv9"
+          },
+          {
+            "text": "Light green", "stable_id": "opt-mxach1ic0bzjq"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "From Survivor to Test",
+      "body": "# From Survivor to Test\n\nA survivor is a task. Here is how you work through it in five steps, using the mutant from the first run.\n\n1. **Find the line.** In the report, the condition is marked dark pink.\n2. **Read the description.** “changed conditional boundary” means: `> 0` became `>= 0`.\n3. **Look for the separating input value.** At which value do the original and the mutant behave differently? For a boundary mutant, it is always the boundary itself. Here that is 100 euros.\n4. **Decide what is correct.** This is the step most people skip. What should happen at exactly 100 euros?\n5. **Write the test and repeat the run.**\n\nThe requirement says “discount from 100 euros.” So at 100 euros there must be a 10 euro discount. The test for it:\n\n```java\n@ParameterizedTest\n@CsvSource({\n    \"99.99,  0\",\n    \"100,    10.00\",\n    \"100.01, 10.001\",\n    \"200,    20.00\"\n})\nvoid appliesDiscountFromThreshold(BigDecimal orderValue, BigDecimal expected) {\n    assertEquals(0, expected.compareTo(calculator.discountFor(orderValue)));\n}\n```\n\nThis test turns red. Not against the mutant, but against your own code.\n\nNot every survivor calls for the same reaction. With the questions from steps 3 and 4, you sort each one into one of five groups.\n\n| Kind | How you recognize it | What you do |\n| --- | --- | --- |\n| Missing test case | There is a separating input value, but no test uses it | Add a test case |\n| Weak assertion | A test reaches the case but checks the result too coarsely | Sharpen the assertion |\n| Real bug | The new test turns red against the original | Fix the code |\n| Equivalent mutant | There is no separating input value | Simplify the code or exclude it with a reason |\n| Trivial mutant | The location is not business behavior, for example a text output for developers | Exclude it via `excludedMethods` or `excludedClasses` |\n\nThe third row is the most valuable. The fifth row is the most dangerous. Exclusions are convenient, and whoever excludes too quickly dresses up their report. Exclude only what you can justify to a colleague in one sentence.\n\nThree rules apply to exclusions:\n\n1. **Every exclusion needs a reason**, and the reason goes in the configuration as a comment.\n2. **Exclusions describe a kind of code**, not an inconvenient location. “All `toString` methods” is an exclusion. “The class whose tests we can't get right” is not.\n3. **Whoever excludes to reach a number deceives themselves.** It is the same pattern as with coverage in Chapter 1.\n\n```xml\n<excludedMethods>\n    <param>toString</param>\n    <param>hashCode</param>\n</excludedMethods>\n```\n\nAll cases have one thing in common. The tool provides the hint, and you make the decision. A survivor that nobody judges is just a line in a report."
+    },
+    {
+      "id": "ex-mc-kind",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Which kind of survivor?",
+      "exercise": {
+        "id": "ex-mc-kind",
+        "stable_id": "ex-mxach1ic0c0lc",
+        "type": "multiple_choice",
+        "prompt": "The new test for exactly 100 euros turns red against the original, not against the mutant. Which kind of survivor is this?",
+        "card_ids": [
+          "boundary-mutant"
+        ],
+        "options": [
+          {
+            "text": "Real bug",
+            "correct": true, "stable_id": "opt-mxach1ic0c1at"
+          },
+          {
+            "text": "Missing test case", "stable_id": "opt-mxach1ic0c22x"
+          },
+          {
+            "text": "Weak assertion", "stable_id": "opt-mxach1ic0c3lv"
+          },
+          {
+            "text": "Trivial mutant", "stable_id": "opt-mxach1ic0c4li"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-reason",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The reason",
+      "exercise": {
+        "id": "ex-tiles-reason",
+        "stable_id": "ex-mxach1ic0c5m9",
+        "type": "word_tiles",
+        "prompt": "Build the sentence that says what an exclusion needs.",
+        "card_ids": [
+          "exclusion"
+        ],
+        "tiles": [
+          "Exclusions",
+          "need",
+          "a",
+          "reason."
+        ]
+      }
+    },
+    {
+      "id": "ex-free-exclusion",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "One term",
+      "exercise": {
+        "id": "ex-free-exclusion",
+        "stable_id": "ex-mxach1ic0c6tu",
+        "type": "free_text",
+        "prompt": "What is the setting called that exempts classes, methods, or calls from mutation?",
+        "card_ids": [
+          "exclusion"
+        ],
+        "accept": [
+          "Exclusion",
+          "an exclusion",
+          "the exclusion",
+          "Exclusions"
+        ],
+        "distractors": [
+          "Threshold",
+          "Operator group"
+        ],
+        "hint": "It always needs a reason you can give a colleague in one sentence."
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "Terms in this chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mxach1ic0c7q8",
+        "type": "matching",
+        "prompt": "Match each term with its meaning.",
+        "card_ids": [
+          "exclusion",
+          "boundary-mutant",
+          "mutation-coverage",
+          "test-strength",
+          "not-covered"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant of the Chapter",
+      "body": "# Mutant of the Chapter\n\nCorrect the condition in the example project and add the parameterized test:\n\n```java\n@ParameterizedTest\n@CsvSource({\n    \"99.99,  0\",\n    \"100,    10.00\",\n    \"100.01, 10.001\",\n    \"200,    20.00\"\n})\nvoid appliesDiscountFromThreshold(BigDecimal orderValue, BigDecimal expected) {\n    assertEquals(0, expected.compareTo(calculator.discountFor(orderValue)));\n}\n```\n\nStart the run again.\n\n1. Are all four mutants dead now?\n2. Which of the four data rows in the test kills the boundary mutant?\n3. Which data row could you delete without a mutant surviving?\n\nThe third question leads straight into Chapter 6: How many tests do you really need, and which ones?"
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Which data row kills the mutant?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mxach1ic0c8e8",
+        "type": "multiple_choice",
+        "prompt": "Which data row of the parameterized test kills the boundary mutant?",
+        "card_ids": [
+          "boundary-mutant"
+        ],
+        "options": [
+          {
+            "text": "`100, 10.00`",
+            "correct": true, "stable_id": "opt-mxach1ic0c9qy"
+          },
+          {
+            "text": "`99.99, 0`", "stable_id": "opt-mxach1ic0ca78"
+          },
+          {
+            "text": "`100.01, 10.001`", "stable_id": "opt-mxach1ic0cbgf"
+          },
+          {
+            "text": "`200, 20.00`", "stable_id": "opt-mxach1ic0ccbx"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-solution",
+      "type": "theory",
+      "title": "The Solution",
+      "body": "# The Solution\n\nAfter the correction, all mutants are dead. Measured: 4 of 4 without any operators specified, 5 of 5 with the group `STRONGER`.\n\nExactly one data row kills the boundary mutant, namely `100, 10.00`. The mutant turns `>= 0` back into `> 0` and gives no discount at 100 euros. The test expects 10 euros. Red. The XML report confirms it: as the killing test, it names the second call of the parameterized test, that is, the row with 100.\n\nThe third question has an uncomfortable answer: Of the four data rows, only this one is needed. The other three kill no mutant that the two original tests don't already kill. Measured: Without the row with 100, the boundary mutant survives, and three of four mutants are killed. Without any one of the other three rows, it stays at four of four.\n\nAre the three rows therefore superfluous? No. The row `99.99, 0` pins the other side of the boundary. It protects against an error that no standard operator reproduces: that someone changes the threshold value itself.\n\nFrom this follows the most important limitation of Chapter 6. Mutation testing reliably shows you which tests are missing. It does not reliably show you which tests you may delete.\n\nFrom the book *Mutation Testing in Practice*, Chapter 5 and the start of Chapter 6."
+    }
+  ]
+}
