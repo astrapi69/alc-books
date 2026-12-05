@@ -70,6 +70,56 @@ sets:
       - libro
       - ia
       - principiantes
+  - id: mutation-testing-in-der-praxis
+    title: Mutation Testing in der Praxis
+    title_native: Mutation Testing in der Praxis
+    target_language: de
+    source_language: de
+    domain: software
+    # Sachthema: bewusst ohne Sprachniveau (engine#127, level-Vertrag).
+    level: none
+    path: sets/de/mutation-testing-in-der-praxis
+    version: '1.0.0'
+    lesson_count: 1
+    # Aus dem Buch erzeugt und noch nicht fachlich geprüft: review_status
+    # richtet sich nach der HERKUNFT, nicht nach der Qualität.
+    review_status: generated
+    book:
+      title: 'Mutation Testing in der Praxis: Testqualität messen mit Java und PIT'
+      author: Asterios Raptis
+      url: https://www.amazon.de/dp/B0HTKDHQLM
+      asin: B0HTKDHQLM
+    tags:
+      - buch
+      - mutation-testing
+      - java
+      - pit
+      - testqualitaet
+  - id: mutation-testing-in-practice
+    title: Mutation Testing in Practice
+    title_native: Mutation Testing in Practice
+    target_language: en
+    source_language: en
+    domain: software
+    # A subject, deliberately without a language level (engine#127).
+    level: none
+    path: sets/en/mutation-testing-in-practice
+    version: '1.0.0'
+    lesson_count: 1
+    # Generated from the book and not yet reviewed by an expert:
+    # review_status states the ORIGIN, not the quality.
+    review_status: generated
+    book:
+      title: 'Mutation Testing in Practice: Measuring Test Quality with Java and PIT'
+      author: Asterios Raptis
+      url: https://www.amazon.com/dp/B0HTK9NLSL
+      asin: B0HTK9NLSL
+    tags:
+      - book
+      - mutation-testing
+      - java
+      - pit
+      - test-quality
   - id: example-set
     title: Spanish A1 (example)
     title_native: Español A1 (ejemplo)

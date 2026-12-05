@@ -1,0 +1,51 @@
+# Set manifest: Mutation Testing in Practice (book set).
+#
+# Companion set of the English edition; the German edition has its own set
+# under sets/de/mutation-testing-in-der-praxis, built lesson by lesson the
+# same way. One lesson per chapter: 12 chapters and the bonus chapter. Each
+# lesson takes up the book's "In Brief", "Terms in This Chapter" and
+# "Mutant of the Chapter"; the mutant's solution comes at the end of the
+# lesson, in the book at the start of the next chapter.
+#
+# Order: the lexicographic sort of the lesson ids, hence the NN prefixes
+# zero-padded to two digits.
+schema_version: "1.5"
+name: Mutation Testing in Practice
+description: >-
+  Companion lesson set for the book "Mutation Testing in Practice.
+  Measuring Test Quality with Java and PIT": why coverage misleads, how PIT
+  generates and judges mutants, how to turn surviving mutants into tests,
+  and how to bring mutation testing into the pipeline, legacy code, the
+  team and AI-assisted work. One lesson per chapter, with the chapter's
+  mutant as an exercise.
+sets:
+  - id: mutation-testing-in-practice
+    title: Mutation Testing in Practice
+    title_native: Mutation Testing in Practice
+    target_language: en
+    source_language: en
+    domain: software
+    # A subject, deliberately without a language level (engine#127).
+    level: none
+    path: sets/en/mutation-testing-in-practice
+    version: "1.0.0"
+    lesson_count: 1
+    # Generated from the book and not yet reviewed by an expert:
+    # review_status states the ORIGIN, not the quality.
+    review_status: generated
+    book:
+      title: "Mutation Testing in Practice: Measuring Test Quality with Java and PIT"
+      author: Asterios Raptis
+      url: https://www.amazon.com/dp/B0HTK9NLSL
+      asin: B0HTK9NLSL
+    tags:
+      - book
+      - mutation-testing
+      - java
+      - pit
+      - test-quality
+metadata:
+  author: Asterios Raptis
+  license: CC-BY-SA-4.0
+  lessons:
+    - 01-chapter-1-the-coverage-lie.json
