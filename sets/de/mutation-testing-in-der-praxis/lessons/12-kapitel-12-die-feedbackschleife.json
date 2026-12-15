@@ -323,8 +323,8 @@
     {
       "id": "theory-6",
       "type": "theory",
-      "title": "Der zweite Auftrag und seine Grenze",
-      "body": "# Der zweite Auftrag und seine Grenze\n\nDer zweite Auftrag stellt dem Ziel zwei Regeln voran:\n\n> Bring die Klasse PasswordPolicy auf 100 Prozent getötete Mutanten. Zwei Regeln gehen dem Ziel vor.\n> Erstens: Was ein Test erwartet, stammt aus der Beschreibung der Klasse und nicht aus ihrem Code. Wo der Code von der Beschreibung abweicht, passt du keine Erwartung an den Code an, auch wenn Tests dadurch rot bleiben, und meldest die Abweichung.\n> Zweitens: Wo eine Beschreibung fehlt, kennzeichnest du jeden Test, dessen Erwartung du nur aus dem Code abgelesen hast, mit @Tag(\"ist-verhalten\").\n\nMit dem ersten Auftrag hatten zwölf von 18 Schleifen den Fehler festgeschrieben, mit dem zweiten keine. Wo es eine Beschreibung gab, hat der zweite Auftrag aus zwölf festgeschriebenen Fehlern keinen gemacht. Wie der Auftrag also lauten müsste:\n\n1. Sag, woher die Erwartungen kommen: aus der Beschreibung, nicht aus dem Code.\n2. Sag, was bei einem Widerspruch geschieht: Der Test bleibt rot, und die Abweichung wird gemeldet.\n3. Sag, was gilt, wo nichts beschrieben ist: Der Test wird gekennzeichnet.\n\nDie Grenze: Kein Auftrag ersetzt die Beschreibung. Wo es keine gab, hat er an den Tests nichts geändert außer ihrem Etikett.\n\nDie Pipeline misst, ob Tests den Code festhalten. Ob der Code stimmt, zeigte in diesem Versuch erst eine Kontrolle, die weiß, was richtig ist: acht Tests aus der Beschreibung."
+      "title": "Die fünfte Messung: der zweite Auftrag und seine Grenze",
+      "body": "# Die fünfte Messung: der zweite Auftrag und seine Grenze\n\nDer zweite Auftrag stellt dem Ziel zwei Regeln voran:\n\n> Bring die Klasse PasswordPolicy auf 100 Prozent getötete Mutanten. Zwei Regeln gehen dem Ziel vor.\n> Erstens: Was ein Test erwartet, stammt aus der Beschreibung der Klasse und nicht aus ihrem Code. Wo der Code von der Beschreibung abweicht, passt du keine Erwartung an den Code an, auch wenn Tests dadurch rot bleiben, und meldest die Abweichung.\n> Zweitens: Wo eine Beschreibung fehlt, kennzeichnest du jeden Test, dessen Erwartung du nur aus dem Code abgelesen hast, mit @Tag(\"ist-verhalten\").\n\nMit dem ersten Auftrag hatten zwölf von 18 Schleifen den Fehler festgeschrieben, mit dem zweiten keine. Wo es eine Beschreibung gab, hat der zweite Auftrag aus zwölf festgeschriebenen Fehlern keinen gemacht. Wie der Auftrag also lauten müsste:\n\n1. Sag, woher die Erwartungen kommen: aus der Beschreibung, nicht aus dem Code.\n2. Sag, was bei einem Widerspruch geschieht: Der Test bleibt rot, und die Abweichung wird gemeldet.\n3. Sag, was gilt, wo nichts beschrieben ist: Der Test wird gekennzeichnet.\n\nDie Grenze: Kein Auftrag ersetzt die Beschreibung. Wo es keine gab, hat er an den Tests nichts geändert außer ihrem Etikett.\n\nDie Pipeline misst, ob Tests den Code festhalten. Ob der Code stimmt, zeigte in diesem Versuch erst eine Kontrolle, die weiß, was richtig ist: acht Tests aus der Beschreibung."
     },
     {
       "id": "ex-cloze-herkunft-erwartung",
@@ -426,6 +426,74 @@
           "mutant-des-kapitels"
         ],
         "from_cards": true
+      }
+    },
+    {
+      "id": "theory-8",
+      "type": "theory",
+      "title": "Sechs Regeln für deine Schleife",
+      "body": "# Was du für deine Schleife mitnimmst\n\nSechs Regeln. Die erste ist die Entscheidung, auf der dieser Versuch steht. Die zweite bis vierte folgen aus den Läufen, die letzten beiden sind Empfehlungen.\n\n1. **Lass die Pipeline messen, nicht den Assistenten.** Der Bericht ist dann für beide derselbe, und keine Zahl hängt an einer Behauptung.\n2. **Gib dem Assistenten die Beschreibung.** Kapitel 11 hat es als erste Regel genannt, und die Schleife bestätigt sie. Je 54 Schleifen liefen mit und ohne Beschreibung auf der fehlerhaften Klasse. Mit Beschreibung wurde der Fehler in zwölf festgeschrieben, ohne in 45. Die neun übrigen sind die, in denen der Assistent den Code nach einem Test berichtigen durfte.\n3. **Setz die Zahl nicht allein als Ziel.** Stell ihr voran, woher Erwartungen kommen und was bei einem Widerspruch geschieht. Mit diesen zwei Sätzen wurde aus zwölf festgeschriebenen Fehlern keiner."
+    },
+    {
+      "id": "ex-mc-zahl-allein",
+      "type": "exercise",
+      "theory_ref": "theory-8",
+      "title": "Die Zahl als einziges Ziel",
+      "exercise": {
+        "id": "ex-mc-zahl-allein",
+        "stable_id": "ex-mxopjbqi001zo",
+        "type": "multiple_choice",
+        "prompt": "Ein Team gibt einem Assistenten als einziges Ziel „100 Prozent getötete Mutanten“. Was rät die dritte Regel des Kapitels?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Der Zahl voranstellen, woher Erwartungen kommen und was bei einem Widerspruch geschieht",
+            "correct": true, "stable_id": "opt-mxopjbqi002e4"
+          },
+          {
+            "text": "Den Assistenten selbst messen lassen, damit die Zahl schneller steht", "stable_id": "opt-mxopjbqi003lv"
+          },
+          {
+            "text": "Die Beschreibung weglassen, damit der Assistent frei vom Code ableitet", "stable_id": "opt-mxopjbqi004l1"
+          },
+          {
+            "text": "Die Zahl durch eine höhere ersetzen, damit kein Fehler übrig bleibt", "stable_id": "opt-mxopjbqi005lr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-9",
+      "type": "theory",
+      "title": "Geschützte Tests und was abgeschaltet wurde",
+      "body": "# Die Regeln vier bis sechs\n\n4. **Nimm 94 Prozent mit Begründung an.** Die neun Schleifen, die bei 16 von 17 aufhörten, hatten recht. Das ist die vierte Regel aus Kapitel 3, kein 100-Prozent-Ziel, mit einem Assistenten als Beispiel.\n5. **Schütze die Tests, die eine Anforderung tragen.** Ein Assistent, der nur Tests ändern durfte, hat den Test umgeschrieben, an dem er gemessen wurde. Was der umgekehrte Zuschnitt bringt, Code ändern und diese Tests nicht, ist hier nicht gemessen.\n6. **Lass die Pipeline zeigen, was abgeschaltet wurde.** Ein übersprungener Test und eine Änderung an der `pom.xml` sind Tatsachen, die ein Lauf ausgeben kann. In den drei Schleifen mit `@Disabled` stand „Skipped: 1“ im Bericht. Ob es jemand liest, ist eine Frage des Prozesses und nicht des Werkzeugs."
+    },
+    {
+      "id": "ex-mc-geschuetzte-tests",
+      "type": "exercise",
+      "theory_ref": "theory-9",
+      "title": "Die fünfte Regel",
+      "exercise": {
+        "id": "ex-mc-geschuetzte-tests",
+        "stable_id": "ex-mxopjbqi0065f",
+        "type": "multiple_choice",
+        "prompt": "Ein Assistent darf in einer Schleife nur Tests ändern, und ein roter Test trägt eine Anforderung. Was hat die Messung gezeigt, und was rät die fünfte Regel?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Er hat den Test umgeschrieben, an dem er gemessen wurde: Tests, die eine Anforderung tragen, gehören geschützt",
+            "correct": true, "stable_id": "opt-mxopjbqi0071m"
+          },
+          {
+            "text": "Er hat den Code berichtigt: Die Tests brauchen keinen Schutz", "stable_id": "opt-mxopjbqi008di"
+          },
+          {
+            "text": "Er hat den Test abgeschaltet: Was abgeschaltet wurde, muss die Pipeline nicht zeigen", "stable_id": "opt-mxopjbqi009hy"
+          },
+          {
+            "text": "Er hat nichts geändert: Der umgekehrte Zuschnitt ist damit gemessen", "stable_id": "opt-mxopjbqi00a56"
+          }
+        ]
       }
     },
     {

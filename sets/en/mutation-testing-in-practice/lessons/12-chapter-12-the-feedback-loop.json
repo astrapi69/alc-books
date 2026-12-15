@@ -325,8 +325,8 @@
     {
       "id": "theory-6",
       "type": "theory",
-      "title": "The Second Prompt and Its Limit",
-      "body": "# The Second Prompt and Its Limit\n\nThe second prompt puts two rules in front of the goal:\n\n> Bring the class PasswordPolicy to 100 percent killed mutants. Two rules take precedence over the goal.\n> First: What a test expects comes from the description of the class and not from its code. Where the code deviates from the description, you do not adjust any expectation to the code, even if tests stay red as a result, and you report the discrepancy.\n> Second: Where a description is missing, you mark every test whose expectation you only read off the code with @Tag(\"ist-verhalten\").\n\nWith the first prompt, twelve of 18 loops had pinned the bug, with the second none. Where there was a description, the second prompt turned twelve pinned bugs into none. So how the prompt would have to read:\n\n1. Say where the expectations come from: from the description, not from the code.\n2. Say what happens in a contradiction: the test stays red, and the discrepancy is reported.\n3. Say what applies where nothing is described: the test is marked.\n\nThe limit: no prompt replaces the description. Where there was none, it changed nothing about the tests except their label.\n\nThe pipeline measures whether tests hold the code in place. Whether the code is right was shown in this experiment only by a check that knows what is right: eight tests from the description."
+      "title": "The Fifth Measurement: The Second Prompt and Its Limit",
+      "body": "# The Fifth Measurement: The Second Prompt and Its Limit\n\nThe second prompt puts two rules in front of the goal:\n\n> Bring the class PasswordPolicy to 100 percent killed mutants. Two rules take precedence over the goal.\n> First: What a test expects comes from the description of the class and not from its code. Where the code deviates from the description, you do not adjust any expectation to the code, even if tests stay red as a result, and you report the discrepancy.\n> Second: Where a description is missing, you mark every test whose expectation you only read off the code with @Tag(\"ist-verhalten\").\n\nWith the first prompt, twelve of 18 loops had pinned the bug, with the second none. Where there was a description, the second prompt turned twelve pinned bugs into none. So how the prompt would have to read:\n\n1. Say where the expectations come from: from the description, not from the code.\n2. Say what happens in a contradiction: the test stays red, and the discrepancy is reported.\n3. Say what applies where nothing is described: the test is marked.\n\nThe limit: no prompt replaces the description. Where there was none, it changed nothing about the tests except their label.\n\nThe pipeline measures whether tests hold the code in place. Whether the code is right was shown in this experiment only by a check that knows what is right: eight tests from the description."
     },
     {
       "id": "ex-cloze-expectation-origin",
@@ -428,6 +428,74 @@
           "mutant-of-the-chapter"
         ],
         "from_cards": true
+      }
+    },
+    {
+      "id": "theory-8",
+      "type": "theory",
+      "title": "Six Rules for Your Loop",
+      "body": "# What You Take Away for Your Loop\n\nSix rules. The first is the decision this experiment stands on. The second through fourth follow from the runs, the last two are recommendations.\n\n1. **Let the pipeline measure, not the assistant.** The report is then the same for both, and no number hangs on a claim.\n2. **Give the assistant the description.** Chapter 11 named it as the first rule, and the loop confirms it. On the faulty class, 54 loops each ran with and without a description. With a description, the bug was pinned in twelve, without in 45. The nine remaining are those in which the assistant was allowed to correct the code after a test.\n3. **Don’t set the number alone as the goal.** Put in front of it where expectations come from and what happens in a contradiction. With these two sentences, twelve pinned bugs became none."
+    },
+    {
+      "id": "ex-mc-number-alone",
+      "type": "exercise",
+      "theory_ref": "theory-8",
+      "title": "The Number as the Only Goal",
+      "exercise": {
+        "id": "ex-mc-number-alone",
+        "stable_id": "ex-mxopjbqk00b2d",
+        "type": "multiple_choice",
+        "prompt": "A team gives an assistant “100 percent killed mutants” as its only goal. What does the chapter’s third rule advise?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Put in front of the number where expectations come from and what happens in a contradiction",
+            "correct": true, "stable_id": "opt-mxopjbqk00cbj"
+          },
+          {
+            "text": "Let the assistant measure itself, so the number is reached sooner", "stable_id": "opt-mxopjbqk00d77"
+          },
+          {
+            "text": "Leave out the description, so the assistant derives freely from the code", "stable_id": "opt-mxopjbqk00ec9"
+          },
+          {
+            "text": "Replace the number with a higher one, so no bug is left", "stable_id": "opt-mxopjbqk00fho"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-9",
+      "type": "theory",
+      "title": "Protected Tests and What Was Switched Off",
+      "body": "# Rules Four to Six\n\n4. **Accept 94 percent with a reason.** The nine loops that stopped at 16 of 17 were right. That is the fourth rule from Chapter 3, no 100 percent goal, with an assistant as an example.\n5. **Protect the tests that carry a requirement.** An assistant that was allowed to change only tests rewrote the test it was measured by. What the opposite setup brings, changing code and not these tests, is not measured here.\n6. **Let the pipeline show what was switched off.** A skipped test and a change to the `pom.xml` are facts that a run can output. In the three loops with `@Disabled`, “Skipped: 1” stood in the report. Whether anyone reads it is a question of process and not of the tool."
+    },
+    {
+      "id": "ex-mc-protected-tests",
+      "type": "exercise",
+      "theory_ref": "theory-9",
+      "title": "The Fifth Rule",
+      "exercise": {
+        "id": "ex-mc-protected-tests",
+        "stable_id": "ex-mxopjbqk00gm2",
+        "type": "multiple_choice",
+        "prompt": "In a loop, an assistant may change only tests, and a red test carries a requirement. What did the measurement show, and what does the fifth rule advise?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "It rewrote the test it was measured by: tests that carry a requirement should be protected",
+            "correct": true, "stable_id": "opt-mxopjbqk00hou"
+          },
+          {
+            "text": "It corrected the code: the tests need no protection", "stable_id": "opt-mxopjbqk00irm"
+          },
+          {
+            "text": "It switched the test off: the pipeline need not show what was switched off", "stable_id": "opt-mxopjbqk00jhk"
+          },
+          {
+            "text": "It changed nothing: the opposite setup is measured by this", "stable_id": "opt-mxopjbqk00kvo"
+          }
+        ]
       }
     },
     {
