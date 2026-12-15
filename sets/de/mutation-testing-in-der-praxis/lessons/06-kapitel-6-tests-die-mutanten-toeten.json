@@ -5,7 +5,7 @@
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
-  "estimated_minutes": 15,
+  "estimated_minutes": 18,
   "cards": [
     {
       "id": "assertion",
@@ -84,8 +84,8 @@
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "Starke Assertions und gute Testwerte",
-      "body": "# Starke Assertions\n\nEin Test tötet einen Mutanten nur, wenn seine Assertion genau genug ist. Das war die dritte Regel aus Kapitel 2. Hier ist sie für die wichtigsten Standard-Operatoren ausbuchstabiert.\n\n| Operator | Was er verändert | Welche Prüfung ihn tötet |\n| --- | --- | --- |\n| Null Returns | Rückgabewert wird `null` | Jede Prüfung des konkreten Werts |\n| Empty Returns | Rückgabe wird leer: `\"\"`, leere Liste, `Optional.empty()`, bei `Integer` und Verwandten 0 | Prüfung des Inhalts, nicht nur auf „nicht null“ |\n| Primitive Returns | `int`, `long`, `double` und Verwandte werden 0 | Ein Testfall, dessen erwartetes Ergebnis nicht 0 ist |\n| True Returns, False Returns | Boolescher Rückgabewert wird fest `true` oder `false` | Je ein Testfall für beide Ausgänge |\n| Math | `+` wird `-`, `*` wird `/` und umgekehrt | Das exakte Rechenergebnis mit gut gewählten Zahlen |\n| Conditionals Boundary | `>` wird `>=` und umgekehrt | Ein Testfall genau auf der Grenze |\n| Void Method Calls | Der Aufruf einer `void`-Methode wird entfernt | Prüfung der Wirkung oder des Aufrufs |\n\nDrei schwache Muster begegnen dir immer wieder. So ersetzt du sie:\n\n```java\n// schwach: tötet nur den Null-Mutanten\nassertNotNull(result);\n// stark\nassertEquals(new BigDecimal(\"20.00\"), result);\n\n// schwach: jede nicht leere Liste besteht\nassertTrue(items.size() > 0);\n// stark\nassertEquals(List.of(\"A\", \"B\"), items);\n\n// schwach: prüft nur, dass nichts kracht\nassertDoesNotThrow(() -> service.process(order));\n// stark: prüft, was dabei herauskommt\nassertEquals(Status.DONE, service.process(order));\n```\n\n## Die Falle der bequemen Zahlen\n\nAuch eine exakte Assertion hilft nicht, wenn die Testwerte den Fehler verstecken. Null und eins sind die üblichen Verdächtigen:\n\n- `x * 1` ergibt dasselbe wie `x / 1`. Der Math-Mutant überlebt.\n- `x + 0` ergibt dasselbe wie `x - 0`. Der Math-Mutant überlebt.\n- Ein erwartetes Ergebnis von 0 besteht auch dann, wenn die Methode nur noch 0 zurückgibt.\n\nWähle Testwerte, bei denen ein Fehler sichtbar wird. Zwei und drei sind bessere Freunde als null und eins.\n\n## Versandkosten: die zu grobe Assertion\n\n```java\npublic int shippingCost(int weightKg) {\n    int cost = 5;\n    if (weightKg > 10) {\n        cost = cost + 3;\n    }\n    return cost;\n}\n```\n\n```java\n@Test\nvoid heavyParcelsCostMoney() {\n    assertTrue(calculator.shippingCost(20) > 0);\n}\n```\n\nDer Lauf zeigt vier Mutanten, und drei überleben. Der Zuschlag wird abgezogen statt addiert, die Grenze verschiebt sich, die Bedingung kehrt sich um. In allen drei Fällen bleibt das Ergebnis größer als null. Es stirbt nur der Mutant, der die Methode fest 0 zurückgeben lässt. Ein einziger Test, 100 Prozent Zeilenabdeckung, 25 Prozent getötete Mutanten."
+      "title": "Starke Assertions",
+      "body": "# Starke Assertions\n\nEin Test tötet einen Mutanten nur, wenn seine Assertion genau genug ist. Das war die dritte Regel aus Kapitel 2. Hier ist sie für die wichtigsten Standard-Operatoren ausbuchstabiert.\n\n| Operator | Was er verändert | Welche Prüfung ihn tötet |\n| --- | --- | --- |\n| Null Returns | Rückgabewert wird `null` | Jede Prüfung des konkreten Werts |\n| Empty Returns | Rückgabe wird leer: `\"\"`, leere Liste, `Optional.empty()`, bei `Integer` und Verwandten 0 | Prüfung des Inhalts, nicht nur auf „nicht null“ |\n| Primitive Returns | `int`, `long`, `double` und Verwandte werden 0 | Ein Testfall, dessen erwartetes Ergebnis nicht 0 ist |\n| True Returns, False Returns | Boolescher Rückgabewert wird fest `true` oder `false` | Je ein Testfall für beide Ausgänge |\n| Math | `+` wird `-`, `*` wird `/` und umgekehrt | Das exakte Rechenergebnis mit gut gewählten Zahlen |\n| Conditionals Boundary | `>` wird `>=` und umgekehrt | Ein Testfall genau auf der Grenze |\n| Void Method Calls | Der Aufruf einer `void`-Methode wird entfernt | Prüfung der Wirkung oder des Aufrufs |"
     },
     {
       "id": "ex-mc-primitive",
@@ -103,46 +103,103 @@
         "options": [
           {
             "text": "Ein Testfall, dessen erwartetes Ergebnis nicht 0 ist",
-            "correct": true, "stable_id": "opt-mxach1i4030pk"
+            "correct": true,
+            "stable_id": "opt-mxach1i4030pk"
           },
           {
-            "text": "Ein `assertNotNull` auf das Ergebnis", "stable_id": "opt-mxach1i4031of"
+            "text": "Ein `assertNotNull` auf das Ergebnis",
+            "stable_id": "opt-mxach1i4031of"
           },
           {
-            "text": "Ein Testfall, dessen erwartetes Ergebnis 0 ist", "stable_id": "opt-mxach1i40324b"
+            "text": "Ein Testfall, dessen erwartetes Ergebnis 0 ist",
+            "stable_id": "opt-mxach1i40324b"
           },
           {
-            "text": "Ein `assertDoesNotThrow` um den Aufruf", "stable_id": "opt-mxach1i4033ri"
+            "text": "Ein `assertDoesNotThrow` um den Aufruf",
+            "stable_id": "opt-mxach1i4033ri"
           }
         ]
       }
     },
     {
-      "id": "ex-tiles-fehlende",
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Schwache Muster ersetzen",
+      "body": "# Schwache Muster ersetzen\n\nDrei schwache Muster begegnen dir immer wieder. So ersetzt du sie:\n\n```java\n// schwach: tötet nur den Null-Mutanten\nassertNotNull(result);\n// stark\nassertEquals(new BigDecimal(\"20.00\"), result);\n\n// schwach: jede nicht leere Liste besteht\nassertTrue(items.size() > 0);\n// stark\nassertEquals(List.of(\"A\", \"B\"), items);\n\n// schwach: prüft nur, dass nichts kracht\nassertDoesNotThrow(() -> service.process(order));\n// stark: prüft, was dabei herauskommt\nassertEquals(Status.DONE, service.process(order));\n```"
+    },
+    {
+      "id": "ex-mc-starke-pruefung",
       "type": "exercise",
-      "theory_ref": "theory-1",
-      "title": "Was Mutation Testing zeigt",
+      "theory_ref": "theory-2",
+      "title": "Welche Prüfung ist stark?",
       "exercise": {
-        "id": "ex-tiles-fehlende",
-        "stable_id": "ex-mxach1i4034ul",
-        "type": "word_tiles",
-        "prompt": "Bilde den Satz, der sagt, was Mutation Testing zeigt.",
+        "id": "ex-mc-starke-pruefung",
+        "stable_id": "ex-mxooiu1k001iy",
+        "type": "multiple_choice",
+        "prompt": "Ein Test soll die Elemente einer Liste prüfen und dabei möglichst viele Mutanten töten. Welche der Prüfungen ist stark, weil sie den konkreten Inhalt verlangt?",
         "card_ids": [
           "assertion"
         ],
-        "tiles": [
-          "Mutation",
-          "Testing",
-          "zeigt",
-          "fehlende",
-          "Tests."
+        "options": [
+          {
+            "text": "`assertEquals(List.of(\"A\", \"B\"), items)`",
+            "correct": true, "stable_id": "opt-mxooiu1k002e6"
+          },
+          {
+            "text": "`assertTrue(items.size() > 0)`", "stable_id": "opt-mxooiu1k0039u"
+          },
+          {
+            "text": "`assertNotNull(result)`", "stable_id": "opt-mxooiu1k004vg"
+          },
+          {
+            "text": "`assertDoesNotThrow(() -> service.process(order))`", "stable_id": "opt-mxooiu1k0052p"
+          }
         ]
       }
     },
     {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "Die Falle der bequemen Zahlen",
+      "body": "# Die Falle der bequemen Zahlen\n\nAuch eine exakte Assertion hilft nicht, wenn die Testwerte den Fehler verstecken. Null und eins sind die üblichen Verdächtigen:\n\n- `x * 1` ergibt dasselbe wie `x / 1`. Der Math-Mutant überlebt.\n- `x + 0` ergibt dasselbe wie `x - 0`. Der Math-Mutant überlebt.\n- Ein erwartetes Ergebnis von 0 besteht auch dann, wenn die Methode nur noch 0 zurückgibt.\n\nWähle Testwerte, bei denen ein Fehler sichtbar wird. Zwei und drei sind bessere Freunde als null und eins."
+    },
+    {
+      "id": "ex-tiles-zwei-drei",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Bessere Testwerte",
+      "exercise": {
+        "id": "ex-tiles-zwei-drei",
+        "stable_id": "ex-mxooiu1k006rz",
+        "type": "word_tiles",
+        "prompt": "Null und eins verstecken Fehler, weil `x * 1` dasselbe ergibt wie `x / 1`. Bilde den Satz, der bessere Testwerte nennt.",
+        "card_ids": [
+          "assertion"
+        ],
+        "tiles": [
+          "Zwei",
+          "und",
+          "drei",
+          "sind",
+          "bessere",
+          "Freunde",
+          "als",
+          "null",
+          "und",
+          "eins."
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "Versandkosten: die zu grobe Assertion",
+      "body": "# Versandkosten: die zu grobe Assertion\n\n```java\npublic int shippingCost(int weightKg) {\n    int cost = 5;\n    if (weightKg > 10) {\n        cost = cost + 3;\n    }\n    return cost;\n}\n```\n\n```java\n@Test\nvoid heavyParcelsCostMoney() {\n    assertTrue(calculator.shippingCost(20) > 0);\n}\n```\n\nDer Lauf zeigt vier Mutanten, und drei überleben. Der Zuschlag wird abgezogen statt addiert, die Grenze verschiebt sich, die Bedingung kehrt sich um. In allen drei Fällen bleibt das Ergebnis größer als null. Es stirbt nur der Mutant, der die Methode fest 0 zurückgeben lässt. Ein einziger Test, 100 Prozent Zeilenabdeckung, 25 Prozent getötete Mutanten."
+    },
+    {
       "id": "ex-mc-versand",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-4",
       "title": "Warum drei Mutanten überleben",
       "exercise": {
         "id": "ex-mc-versand",
@@ -155,36 +212,40 @@
         "options": [
           {
             "text": "In allen drei Fällen bleibt das Ergebnis größer als null",
-            "correct": true, "stable_id": "opt-mxach1i4036m0"
+            "correct": true,
+            "stable_id": "opt-mxach1i4036m0"
           },
           {
-            "text": "Der Test führt die Zeile mit dem Zuschlag nie aus", "stable_id": "opt-mxach1i403762"
+            "text": "Der Test führt die Zeile mit dem Zuschlag nie aus",
+            "stable_id": "opt-mxach1i403762"
           },
           {
-            "text": "PIT erzeugt für diese Methode nur den Mutanten mit fester Rückgabe 0", "stable_id": "opt-mxach1i40387j"
+            "text": "PIT erzeugt für diese Methode nur den Mutanten mit fester Rückgabe 0",
+            "stable_id": "opt-mxach1i40387j"
           },
           {
-            "text": "Die Zeilenabdeckung ist zu niedrig", "stable_id": "opt-mxach1i40395b"
+            "text": "Die Zeilenabdeckung ist zu niedrig",
+            "stable_id": "opt-mxach1i40395b"
           }
         ]
       }
     },
     {
-      "id": "theory-2",
+      "id": "theory-5",
       "type": "theory",
-      "title": "Grenzen, Seiteneffekte und Mocks",
-      "body": "# Grenzen, Seiteneffekte und Mocks\n\nParametrisierte Tests sind das günstigste Mittel gegen überlebende Mutanten. Eine neue Datenzeile kostet eine Zeile Code. Aber mehr Zeilen sind nicht automatisch besser.\n\nFür jede Grenze im Code brauchst du ein Tripel: knapp darunter, genau darauf, knapp darüber.\n\n```java\n@ParameterizedTest(name = \"age {0} -> adult: {1}\")\n@CsvSource({\n    \"17, false\",\n    \"18, true\",\n    \"19, true\"\n})\nvoid checksAdulthood(int age, boolean expected) {\n    assertEquals(expected, isAdult(age));\n}\n```\n\nDie mittlere Zeile tötet den Grenzwert-Mutanten. Die dritte tötet keinen Mutanten, den die anderen beiden nicht auch töten, fängt aber einen Fehler, den Menschen machen: ein Gleichheitszeichen, wo ein Größer-gleich stehen müsste.\n\n## Äquivalenzklassen\n\nDas Grenzwert-Tripel setzt voraus, dass du die Grenzen kennst. Die Technik, sie systematisch zu finden, heißt Äquivalenzklassenbildung.\n\nDie Idee: Du teilst alle möglichen Eingaben in Gruppen, in denen sich das Programm gleich verhalten soll. Aus jeder Gruppe genügt ein Vertreter. An jeder Grenze zwischen zwei Gruppen testest du zusätzlich die Werte direkt daneben.\n\n| Klasse | Erwartetes Verhalten | Vertreter | Grenzwerte |\n|----------------------------|--------------------------|--------------------|--------------------------|\n| Unter 100 Euro | Kein Rabatt | 50 | 99,99 |\n| Ab 100 Euro | 10 Prozent Rabatt | 200 | 100 und 100,01 |\n| Negativer Bestellwert | Nicht festgelegt | -50 | 0 und -0,01 |\n| Kein Wert | Nicht festgelegt | `null` | Keine |\n\nHier berühren sich die Verfahren. Äquivalenzklassen sagen dir vorab, welche Tests du brauchst. Mutation Testing sagt dir danach, welche du vergessen hast.\n\n## Seiteneffekte prüfen mit Mockito\n\nNicht jede Methode gibt etwas zurück. Manche lösen etwas aus: eine Buchung, eine Nachricht, einen Protokolleintrag. Genau dort schlägt der Operator Void Method Calls zu.\n\n```java\npublic class OrderService {\n\n    private final DiscountCalculator calculator;\n    private final AuditLog auditLog;\n\n    public OrderService(DiscountCalculator calculator, AuditLog auditLog) {\n        this.calculator = calculator;\n        this.auditLog = auditLog;\n    }\n\n    public BigDecimal checkout(BigDecimal orderValue) {\n        BigDecimal discount = calculator.discountFor(orderValue);\n        auditLog.record(orderValue, discount);\n        return orderValue.subtract(discount);\n    }\n}\n```\n\nDer naheliegende Test prüft nur den Endbetrag. Er ist grün und prüft etwas Sinnvolles. Trotzdem überlebt ein Mutant: PIT entfernt den Aufruf `auditLog.record(...)`, und niemand merkt es. Eine Zeile schließt die Lücke:\n\n```java\nverify(auditLog).record(\n        argThat(value -> value.compareTo(new BigDecimal(\"200\")) == 0),\n        argThat(discount -> discount.compareTo(new BigDecimal(\"20\")) == 0));\n```\n\nDie Argumente werden über `compareTo` verglichen, aus demselben Grund wie in Kapitel 1: `equals` vergleicht bei `BigDecimal` auch die Zahl der Nachkommastellen. Ein `verify(auditLog).record(any(), any())` tötet den Mutanten ebenfalls, würde aber falsche oder vertauschte Werte nicht bemerken. Je genauer die Prüfung, desto mehr Fehler deckt sie auf.\n\n## Die Falle des Über-Mockings\n\nMocks haben eine Kehrseite. Ersetzt du auch den echten `DiscountCalculator` durch einen Mock, prüft der Test nur noch die Verdrahtung. Die Faustregel: Mocke die Grenzen deines Systems, also Datenbank, Netzwerk, Uhrzeit und fremde Dienste. Mocke nicht deine eigene Rechenlogik."
+      "title": "Grenzwerte: das Tripel",
+      "body": "# Grenzwerte: das Tripel\n\nParametrisierte Tests sind das günstigste Mittel gegen überlebende Mutanten. Eine neue Datenzeile kostet eine Zeile Code. Aber mehr Zeilen sind nicht automatisch besser.\n\nFür jede Grenze im Code brauchst du ein Tripel: knapp darunter, genau darauf, knapp darüber.\n\n```java\n@ParameterizedTest(name = \"age {0} -> adult: {1}\")\n@CsvSource({\n    \"17, false\",\n    \"18, true\",\n    \"19, true\"\n})\nvoid checksAdulthood(int age, boolean expected) {\n    assertEquals(expected, isAdult(age));\n}\n```\n\nDie mittlere Zeile tötet den Grenzwert-Mutanten. Die dritte tötet keinen Mutanten, den die anderen beiden nicht auch töten, fängt aber einen Fehler, den Menschen machen: ein Gleichheitszeichen, wo ein Größer-gleich stehen müsste."
     },
     {
       "id": "ex-cloze-tripel",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-5",
       "title": "Die Grenze absichern",
       "exercise": {
         "id": "ex-cloze-tripel",
         "stable_id": "ex-mxach1i403ajr",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
+        "prompt": "Parametrisierte Tests sind das günstigste Mittel gegen überlebende Mutanten, und für jede Grenze im Code gilt eine Regel. Fülle die Lücke.",
         "card_ids": [
           "tripel"
         ],
@@ -193,7 +254,8 @@
           {
             "accept": [
               "Tripel"
-            ], "stable_id": "blank-mxach1i403bm2"
+            ],
+            "stable_id": "blank-mxach1i403bm2"
           }
         ],
         "cloze_mode": "select",
@@ -205,9 +267,15 @@
       }
     },
     {
+      "id": "theory-6",
+      "type": "theory",
+      "title": "Äquivalenzklassen",
+      "body": "# Äquivalenzklassen\n\nDas Grenzwert-Tripel setzt voraus, dass du die Grenzen kennst. Die Technik, sie systematisch zu finden, heißt Äquivalenzklassenbildung.\n\nDie Idee: Du teilst alle möglichen Eingaben in Gruppen, in denen sich das Programm gleich verhalten soll. Aus jeder Gruppe genügt ein Vertreter. An jeder Grenze zwischen zwei Gruppen testest du zusätzlich die Werte direkt daneben.\n\n| Klasse | Erwartetes Verhalten | Vertreter | Grenzwerte |\n|----------------------------|--------------------------|--------------------|--------------------------|\n| Unter 100 Euro | Kein Rabatt | 50 | 99,99 |\n| Ab 100 Euro | 10 Prozent Rabatt | 200 | 100 und 100,01 |\n| Negativer Bestellwert | Nicht festgelegt | -50 | 0 und -0,01 |\n| Kein Wert | Nicht festgelegt | `null` | Keine |\n\nHier berühren sich die Verfahren. Äquivalenzklassen sagen dir vorab, welche Tests du brauchst. Mutation Testing sagt dir danach, welche du vergessen hast."
+    },
+    {
       "id": "ex-free-aequivalenz",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-6",
       "title": "Ein Begriff",
       "exercise": {
         "id": "ex-free-aequivalenz",
@@ -231,9 +299,37 @@
       }
     },
     {
+      "id": "ex-tiles-fehlende",
+      "type": "exercise",
+      "theory_ref": "theory-6",
+      "title": "Was Mutation Testing zeigt",
+      "exercise": {
+        "id": "ex-tiles-fehlende",
+        "stable_id": "ex-mxach1i4034ul",
+        "type": "word_tiles",
+        "prompt": "Äquivalenzklassen sagen dir vorab, welche Tests du brauchst. Bilde den Satz, der sagt, was Mutation Testing dir zeigt.",
+        "card_ids": [
+          "assertion"
+        ],
+        "tiles": [
+          "Mutation",
+          "Testing",
+          "zeigt",
+          "fehlende",
+          "Tests."
+        ]
+      }
+    },
+    {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "Seiteneffekte prüfen mit Mockito",
+      "body": "# Seiteneffekte prüfen mit Mockito\n\nNicht jede Methode gibt etwas zurück. Manche lösen etwas aus: eine Buchung, eine Nachricht, einen Protokolleintrag. Genau dort schlägt der Operator Void Method Calls zu.\n\n```java\npublic class OrderService {\n\n    private final DiscountCalculator calculator;\n    private final AuditLog auditLog;\n\n    public OrderService(DiscountCalculator calculator, AuditLog auditLog) {\n        this.calculator = calculator;\n        this.auditLog = auditLog;\n    }\n\n    public BigDecimal checkout(BigDecimal orderValue) {\n        BigDecimal discount = calculator.discountFor(orderValue);\n        auditLog.record(orderValue, discount);\n        return orderValue.subtract(discount);\n    }\n}\n```\n\nDer naheliegende Test prüft nur den Endbetrag. Er ist grün und prüft etwas Sinnvolles. Trotzdem überlebt ein Mutant: PIT entfernt den Aufruf `auditLog.record(...)`, und niemand merkt es. Eine Zeile schließt die Lücke:\n\n```java\nverify(auditLog).record(\n        argThat(value -> value.compareTo(new BigDecimal(\"200\")) == 0),\n        argThat(discount -> discount.compareTo(new BigDecimal(\"20\")) == 0));\n```"
+    },
+    {
       "id": "ex-mc-void",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "Der entfernte Aufruf",
       "exercise": {
         "id": "ex-mc-void",
@@ -246,37 +342,83 @@
         "options": [
           {
             "text": "Void Method Calls",
-            "correct": true, "stable_id": "opt-mxach1i403eqa"
+            "correct": true,
+            "stable_id": "opt-mxach1i403eqa"
           },
           {
-            "text": "Math", "stable_id": "opt-mxach1i403fq6"
+            "text": "Math",
+            "stable_id": "opt-mxach1i403fq6"
           },
           {
-            "text": "Null Returns", "stable_id": "opt-mxach1i403g4u"
+            "text": "Null Returns",
+            "stable_id": "opt-mxach1i403g4u"
           },
           {
-            "text": "Conditionals Boundary", "stable_id": "opt-mxach1i403hx0"
+            "text": "Conditionals Boundary",
+            "stable_id": "opt-mxach1i403hx0"
           }
         ]
       }
     },
     {
+      "id": "theory-8",
+      "type": "theory",
+      "title": "Die Argumente genau prüfen",
+      "body": "# Die Argumente genau prüfen\n\nDie Argumente werden über `compareTo` verglichen, aus demselben Grund wie in Kapitel 1: `equals` vergleicht bei `BigDecimal` auch die Zahl der Nachkommastellen. Ein `verify(auditLog).record(any(), any())` tötet den Mutanten ebenfalls, würde aber falsche oder vertauschte Werte nicht bemerken. Je genauer die Prüfung, desto mehr Fehler deckt sie auf."
+    },
+    {
+      "id": "ex-cloze-nachkommastellen",
+      "type": "exercise",
+      "theory_ref": "theory-8",
+      "title": "Warum compareTo",
+      "exercise": {
+        "id": "ex-cloze-nachkommastellen",
+        "stable_id": "ex-mxooiu1k007gu",
+        "type": "cloze",
+        "prompt": "Die Argumente des Aufrufs `auditLog.record(...)` werden bei `BigDecimal` über `compareTo` verglichen und nicht über `equals`. Fülle die Lücke.",
+        "card_ids": [
+          "assertion"
+        ],
+        "sentence": "`equals` vergleicht bei `BigDecimal` auch die Zahl der ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Nachkommastellen"
+            ], "stable_id": "blank-mxooiu1k00894"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Vorkommastellen",
+          "Rundungsmodi",
+          "Vorzeichen"
+        ]
+      }
+    },
+    {
+      "id": "theory-9",
+      "type": "theory",
+      "title": "Die Falle des Über-Mockings",
+      "body": "# Die Falle des Über-Mockings\n\nMocks haben eine Kehrseite. Ersetzt du auch den echten `DiscountCalculator` durch einen Mock, prüft der Test nur noch die Verdrahtung. Die Faustregel: Mocke die Grenzen deines Systems, also Datenbank, Netzwerk, Uhrzeit und fremde Dienste. Mocke nicht deine eigene Rechenlogik."
+    },
+    {
       "id": "ex-cloze-mocks",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-9",
       "title": "Was du nicht mockst",
       "exercise": {
         "id": "ex-cloze-mocks",
         "stable_id": "ex-mxach1i403i46",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
+        "prompt": "Ersetzt du im Test auch die echte Rechenlogik durch einen Mock, prüft der Test nur noch die Verdrahtung. Die Faustregel nennt, was du nicht mockst. Fülle die Lücke.",
         "card_ids": [],
         "sentence": "Mocke nicht deine eigene ___.",
         "blanks": [
           {
             "accept": [
               "Rechenlogik"
-            ], "stable_id": "blank-mxach1i403jso"
+            ],
+            "stable_id": "blank-mxach1i403jso"
           }
         ],
         "cloze_mode": "select",
@@ -329,16 +471,20 @@
         "options": [
           {
             "text": "Mit der Menge 1 liefern Multiplikation und Division dasselbe; ein Zahlenpaar wie 3 und 4 trennt sie",
-            "correct": true, "stable_id": "opt-mxach1i403mh0"
+            "correct": true,
+            "stable_id": "opt-mxach1i403mh0"
           },
           {
-            "text": "Die Assertion ist zu grob; es braucht ein `assertNotNull`", "stable_id": "opt-mxach1i403n27"
+            "text": "Die Assertion ist zu grob; es braucht ein `assertNotNull`",
+            "stable_id": "opt-mxach1i403n27"
           },
           {
-            "text": "Der Test führt die Methode `total` gar nicht aus", "stable_id": "opt-mxach1i403otu"
+            "text": "Der Test führt die Methode `total` gar nicht aus",
+            "stable_id": "opt-mxach1i403otu"
           },
           {
-            "text": "Der Mutant wird von PIT nicht erzeugt", "stable_id": "opt-mxach1i403puk"
+            "text": "Der Mutant wird von PIT nicht erzeugt",
+            "stable_id": "opt-mxach1i403puk"
           }
         ]
       }

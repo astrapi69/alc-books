@@ -5,7 +5,7 @@
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
-  "estimated_minutes": 14,
+  "estimated_minutes": 19,
   "cards": [
     {
       "id": "operator-group",
@@ -72,26 +72,89 @@
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "Setting up PIT in Maven",
-      "body": "# Setting Up PIT in Maven\n\nThe example project from Chapter 1 needs only this entry in the `pom.xml`:\n\n```xml\n<plugin>\n    <groupId>org.pitest</groupId>\n    <artifactId>pitest-maven</artifactId>\n    <version>1.30.2</version>\n    <dependencies>\n        <dependency>\n            <groupId>org.pitest</groupId>\n            <artifactId>pitest-junit5-plugin</artifactId>\n            <version>1.2.3</version>\n        </dependency>\n    </dependencies>\n</plugin>\n```\n\nNothing more is needed to begin with. PIT finds the classes in the output directory itself and picks the matching test plugin automatically.\n\n# The Most Common Beginner Mistake\n\nPIT is registered, you start the build as usual, and nothing happens:\n\n```bash\nmvn package\n```\n\nThe build runs through, the tests are green, and there is no trace of mutants.\n\nThe reason: The PIT plugin is not attached to any phase of the Maven lifecycle. It runs only when you call its goal explicitly. That makes sense, because in real projects a mutation run takes too long to drag along with every build.\n\nOne command starts the first run:\n\n```bash\nmvn test-compile org.pitest:pitest-maven:mutationCoverage\n```\n\nYou find the HTML report under `target/pit-reports`."
+      "title": "Setting Up PIT in Maven",
+      "body": "# Setting Up PIT in Maven\n\nThe example project from Chapter 1 needs only this entry in the `pom.xml`:\n\n```xml\n<plugin>\n    <groupId>org.pitest</groupId>\n    <artifactId>pitest-maven</artifactId>\n    <version>1.30.2</version>\n    <dependencies>\n        <dependency>\n            <groupId>org.pitest</groupId>\n            <artifactId>pitest-junit5-plugin</artifactId>\n            <version>1.2.3</version>\n        </dependency>\n    </dependencies>\n</plugin>\n```\n\nNothing more is needed to begin with. PIT finds the classes in the output directory itself and picks the matching test plugin automatically."
+    },
+    {
+      "id": "ex-mc-pom-entry",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "What PIT finds by itself",
+      "exercise": {
+        "id": "ex-mc-pom-entry",
+        "stable_id": "ex-mxooj8qx034lh",
+        "type": "multiple_choice",
+        "prompt": "In the example project, only the entry of the PIT plugin is in the `pom.xml`. What else has to be set up to begin with?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Nothing: PIT finds the classes in the output directory itself and picks the matching test plugin automatically.",
+            "correct": true, "stable_id": "opt-mxooj8qx035w2"
+          },
+          {
+            "text": "Every class to be mutated has to be entered individually.", "stable_id": "opt-mxooj8qx03691"
+          },
+          {
+            "text": "The test plugin has to be selected in a separate file.", "stable_id": "opt-mxooj8qx0372f"
+          },
+          {
+            "text": "The plugin has to be attached to a phase of the Maven lifecycle.", "stable_id": "opt-mxooj8qx038oj"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "The Most Common Beginner Mistake",
+      "body": "# The Most Common Beginner Mistake\n\nPIT is registered, you start the build as usual, and nothing happens:\n\n```bash\nmvn package\n```\n\nThe build runs through, the tests are green, and there is no trace of mutants.\n\nThe reason: The PIT plugin is not attached to any phase of the Maven lifecycle. It runs only when you call its goal explicitly. That makes sense, because in real projects a mutation run takes too long to drag along with every build.\n\nOne command starts the first run:\n\n```bash\nmvn test-compile org.pitest:pitest-maven:mutationCoverage\n```\n\nYou find the HTML report under `target/pit-reports`."
+    },
+    {
+      "id": "ex-mc-mvn-package",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Why mvn package mutates nothing",
+      "exercise": {
+        "id": "ex-mc-mvn-package",
+        "stable_id": "ex-mxooj8qx039f6",
+        "type": "multiple_choice",
+        "prompt": "PIT is registered in the `pom.xml`, you start `mvn package`, and no mutant appears. What is the reason?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "The PIT plugin is not attached to any phase of the Maven lifecycle and runs only when you call its goal explicitly.",
+            "correct": true, "stable_id": "opt-mxooj8qx03amx"
+          },
+          {
+            "text": "At least one test is red.", "stable_id": "opt-mxooj8qx03b7w"
+          },
+          {
+            "text": "The `pom.xml` contains an error.", "stable_id": "opt-mxooj8qx03cu1"
+          },
+          {
+            "text": "PIT finds no location in the example project that can be changed.", "stable_id": "opt-mxooj8qx03d53"
+          }
+        ]
+      }
     },
     {
       "id": "ex-cloze-goal",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "Calling the goal",
       "exercise": {
         "id": "ex-cloze-goal",
         "stable_id": "ex-mxach1ic0b4xo",
         "type": "cloze",
-        "prompt": "Fill in the blank.",
+        "prompt": "Which goal do you use to start PIT in Maven? Fill in the blank in the sentence.",
         "card_ids": [],
         "sentence": "The run starts only through the explicitly called goal ___, not through `mvn package`.",
         "blanks": [
           {
             "accept": [
               "mutationCoverage"
-            ], "stable_id": "blank-mxach1ic0b58g"
+            ],
+            "stable_id": "blank-mxach1ic0b58g"
           }
         ],
         "cloze_mode": "select",
@@ -103,15 +166,49 @@
       }
     },
     {
-      "id": "theory-2",
+      "id": "theory-3",
       "type": "theory",
-      "title": "The first run and the operator groups",
-      "body": "# The First Run\n\nThe code still contains the error from Chapter 1, and there are only the two original tests. On the console, the run ends with this summary:\n\n```text\n- Mutators\n> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator\n>> Generated 1 Killed 0 (0%)\n> KILLED 0 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0\n> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator\n>> Generated 2 Killed 2 (100%)\n> KILLED 2 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0\n> org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator\n>> Generated 1 Killed 1 (100%)\n> KILLED 1 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0\n\n- Statistics\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> 2 tests examined\n>> Generated 4 mutations Killed 3 (75%)\n>> Mutations with no coverage 0. Test strength 75%\n>> Ran 5 tests (1.25 tests per mutation)\n```\n\nThe output comes from a real run of November 28, 2026 and is shortened: it leaves out the lines of the other states, which are all zero here, and the block with the times.\n\nTwo lines of it sum up the whole first chapter: 100 percent line coverage, but only 75 percent killed mutants.\n\n- **Four mutants from three operators.** One shifts the boundary of the condition, one negates it, two replace the return values with `null`.\n- **The survivor is the boundary mutant.** Exactly the one you built by hand in Chapter 1. PIT finds it in under a second.\n- **Five test runs instead of eight.** Four mutants times two tests would be eight. PIT gets by with five.\n\nRemember this whenever you evaluate a result: no surviving mutant only means that the active operators found nothing. It does not mean that the line is checked.\n\nA minion is a separate Java process that PIT starts for the tests. If a mutant crashes or hangs, only the minion is affected, not the whole run. The interpretation of the minion comes from how the tool works and is not separately sourced here.\n\n# What Really Runs: Three Settings Compared\n\nThe same code with the same two tests, started three times:\n\n```bash\nmvn test-compile org.pitest:pitest-maven:mutationCoverage\nmvn test-compile org.pitest:pitest-maven:mutationCoverage -Dmutators=DEFAULTS\nmvn test-compile org.pitest:pitest-maven:mutationCoverage -Dmutators=STRONGER\n```\n\n| Setting | Mutants | Killed | Second mutant on the condition |\n| --- | --- | --- | --- |\n| No setting | 4 | 3 | Negate Conditionals negates the condition |\n| `DEFAULTS` | 4 | 3 | Remove Conditionals replaces the condition with `false` |\n| `STRONGER` | 5 | 4 | Remove Conditionals replaces it once with `true` and once with `false` |\n\n**`DEFAULTS` is not the default.** If you specify nothing, you get the operator Negate Conditionals. If you write `DEFAULTS`, you don't.\n\n**`STRONGER` deviates from the documentation.** The documentation describes the group as the default group with two additions. The report of PIT 1.30.2 lists fifteen active operators, among them all four variants of Remove Conditionals and the operator for `switch`. Here too, Negate Conditionals is missing.\n\nThree rules follow from this:\n\n1. **Set the operators explicitly.** Only then does everyone on the team and every pipeline deliver the same result.\n2. **Check what runs.** The HTML report names every active operator under “Active mutators.” That is the reliable source, not the group name and not the documentation.\n3. **Compare scores only with the same list.** After every update of PIT, it is worth a look whether the list has changed."
+      "title": "The First Run",
+      "body": "# The First Run\n\nThe code still contains the error from Chapter 1, and there are only the two original tests. On the console, the run ends with this summary:\n\n```text\n- Mutators\n> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator\n>> Generated 1 Killed 0 (0%)\n> KILLED 0 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0\n> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator\n>> Generated 2 Killed 2 (100%)\n> KILLED 2 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0\n> org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator\n>> Generated 1 Killed 1 (100%)\n> KILLED 1 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0\n\n- Statistics\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> 2 tests examined\n>> Generated 4 mutations Killed 3 (75%)\n>> Mutations with no coverage 0. Test strength 75%\n>> Ran 5 tests (1.25 tests per mutation)\n```\n\nThe output comes from a real run of November 28, 2026 and is shortened: it leaves out the lines of the other states, which are all zero here, and the block with the times."
+    },
+    {
+      "id": "ex-mc-summary",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "The two lines of the first run",
+      "exercise": {
+        "id": "ex-mc-summary",
+        "stable_id": "ex-mxooj8qx03ezq",
+        "type": "multiple_choice",
+        "prompt": "The first run on the `DiscountCalculator` with the two original tests ends with a summary. Which two numbers sum up the first chapter?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "100 percent line coverage, but only 75 percent killed mutants",
+            "correct": true, "stable_id": "opt-mxooj8qx03fwc"
+          },
+          {
+            "text": "100 percent line coverage and 100 percent killed mutants", "stable_id": "opt-mxooj8qx03gia"
+          },
+          {
+            "text": "75 percent line coverage and 100 percent killed mutants", "stable_id": "opt-mxooj8qx03h39"
+          },
+          {
+            "text": "75 percent line coverage and 75 percent killed mutants", "stable_id": "opt-mxooj8qx03i0s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "What the Output Says",
+      "body": "# What the Output Says\n\nTwo lines of it sum up the whole first chapter: 100 percent line coverage, but only 75 percent killed mutants.\n\n- **Four mutants from three operators.** One shifts the boundary of the condition, one negates it, two replace the return values with `null`.\n- **The survivor is the boundary mutant.** Exactly the one you built by hand in Chapter 1. PIT finds it in under a second.\n- **Five test runs instead of eight.** Four mutants times two tests would be eight. PIT gets by with five.\n\nRemember this whenever you evaluate a result: no surviving mutant only means that the active operators found nothing. It does not mean that the line is checked."
     },
     {
       "id": "ex-mc-output",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-4",
       "title": "Reading the output of PIT",
       "exercise": {
         "id": "ex-mc-output",
@@ -124,46 +221,20 @@
         "options": [
           {
             "text": "The boundary mutant that you built by hand in Chapter 1",
-            "correct": true, "stable_id": "opt-mxach1ic0b75n"
+            "correct": true,
+            "stable_id": "opt-mxach1ic0b75n"
           },
           {
-            "text": "The mutant that negates the condition", "stable_id": "opt-mxach1ic0b8d2"
+            "text": "The mutant that negates the condition",
+            "stable_id": "opt-mxach1ic0b8d2"
           },
           {
-            "text": "One of the two mutants that replace a return value with `null`", "stable_id": "opt-mxach1ic0b9e7"
+            "text": "One of the two mutants that replace a return value with `null`",
+            "stable_id": "opt-mxach1ic0b9e7"
           },
           {
-            "text": "A mutant of the multiplication `orderValue.multiply(RATE)`", "stable_id": "opt-mxach1ic0ba9p"
-          }
-        ]
-      }
-    },
-    {
-      "id": "ex-mc-defaults",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "DEFAULTS and the default",
-      "exercise": {
-        "id": "ex-mc-defaults",
-        "stable_id": "ex-mxach1ic0bb9e",
-        "type": "multiple_choice",
-        "prompt": "What holds in PIT 1.30.2 for the group `DEFAULTS`?",
-        "card_ids": [
-          "operator-group"
-        ],
-        "options": [
-          {
-            "text": "It is not the default: A run with no setting takes Negate Conditionals, `DEFAULTS` does not.",
-            "correct": true, "stable_id": "opt-mxach1ic0bc06"
-          },
-          {
-            "text": "It is identical to a run with `mutators` not set.", "stable_id": "opt-mxach1ic0bdpt"
-          },
-          {
-            "text": "It yields five mutants and four killed ones for the example.", "stable_id": "opt-mxach1ic0bel1"
-          },
-          {
-            "text": "It matches exactly what the documentation describes and contains Negate Conditionals.", "stable_id": "opt-mxach1ic0bfqg"
+            "text": "A mutant of the multiplication `orderValue.multiply(RATE)`",
+            "stable_id": "opt-mxach1ic0ba9p"
           }
         ]
       }
@@ -171,13 +242,13 @@
     {
       "id": "ex-tiles-active",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-4",
       "title": "A run without survivors",
       "exercise": {
         "id": "ex-tiles-active",
         "stable_id": "ex-mxach1ic0bghd",
         "type": "word_tiles",
-        "prompt": "Build the sentence that says what a run without survivors means.",
+        "prompt": "A run reports no surviving mutant. Build the sentence that says what that means.",
         "card_ids": [
           "operator-group"
         ],
@@ -195,15 +266,45 @@
           "nothing."
         ],
         "accept_orderings": [
-          [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-          [0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
         ]
       }
     },
     {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "The Minion",
+      "body": "# The Minion\n\nA minion is a separate Java process that PIT starts for the tests. If a mutant crashes or hangs, only the minion is affected, not the whole run. The interpretation of the minion comes from how the tool works and is not separately sourced here."
+    },
+    {
       "id": "ex-free-minion",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-5",
       "title": "One term",
       "exercise": {
         "id": "ex-free-minion",
@@ -224,6 +325,118 @@
           "Plugin"
         ],
         "hint": "If a mutant crashes or hangs, only this process is affected."
+      }
+    },
+    {
+      "id": "theory-6",
+      "type": "theory",
+      "title": "What Really Runs: Three Settings Compared",
+      "body": "# What Really Runs: Three Settings Compared\n\nThe same code with the same two tests, started three times:\n\n```bash\nmvn test-compile org.pitest:pitest-maven:mutationCoverage\nmvn test-compile org.pitest:pitest-maven:mutationCoverage -Dmutators=DEFAULTS\nmvn test-compile org.pitest:pitest-maven:mutationCoverage -Dmutators=STRONGER\n```\n\n| Setting | Mutants | Killed | Second mutant on the condition |\n| --- | --- | --- | --- |\n| No setting | 4 | 3 | Negate Conditionals negates the condition |\n| `DEFAULTS` | 4 | 3 | Remove Conditionals replaces the condition with `false` |\n| `STRONGER` | 5 | 4 | Remove Conditionals replaces it once with `true` and once with `false` |"
+    },
+    {
+      "id": "ex-mc-stronger-numbers",
+      "type": "exercise",
+      "theory_ref": "theory-6",
+      "title": "The result with STRONGER",
+      "exercise": {
+        "id": "ex-mc-stronger-numbers",
+        "stable_id": "ex-mxooj8qx03jk5",
+        "type": "multiple_choice",
+        "prompt": "The same code with the same two tests runs with `-Dmutators=STRONGER`. How many mutants are generated, and how many of them are killed?",
+        "card_ids": [
+          "operator-group"
+        ],
+        "options": [
+          {
+            "text": "Five mutants, four of them killed",
+            "correct": true, "stable_id": "opt-mxooj8qx03k49"
+          },
+          {
+            "text": "Four mutants, three of them killed", "stable_id": "opt-mxooj8qx03lpv"
+          },
+          {
+            "text": "Five mutants, three of them killed", "stable_id": "opt-mxooj8qx03m4g"
+          },
+          {
+            "text": "Four mutants, four of them killed", "stable_id": "opt-mxooj8qx03ncj"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "DEFAULTS and STRONGER in Detail",
+      "body": "# DEFAULTS and STRONGER in Detail\n\n**`DEFAULTS` is not the default.** If you specify nothing, you get the operator Negate Conditionals. If you write `DEFAULTS`, you don't.\n\n**`STRONGER` deviates from the documentation.** The documentation describes the group as the default group with two additions. The report of PIT 1.30.2 lists fifteen active operators, among them all four variants of Remove Conditionals and the operator for `switch`. Here too, Negate Conditionals is missing."
+    },
+    {
+      "id": "ex-mc-defaults",
+      "type": "exercise",
+      "theory_ref": "theory-7",
+      "title": "DEFAULTS and the default",
+      "exercise": {
+        "id": "ex-mc-defaults",
+        "stable_id": "ex-mxach1ic0bb9e",
+        "type": "multiple_choice",
+        "prompt": "What holds in PIT 1.30.2 for the group `DEFAULTS`?",
+        "card_ids": [
+          "operator-group"
+        ],
+        "options": [
+          {
+            "text": "It is not the default: A run with no setting takes Negate Conditionals, `DEFAULTS` does not.",
+            "correct": true,
+            "stable_id": "opt-mxach1ic0bc06"
+          },
+          {
+            "text": "It is identical to a run with `mutators` not set.",
+            "stable_id": "opt-mxach1ic0bdpt"
+          },
+          {
+            "text": "It yields five mutants and four killed ones for the example.",
+            "stable_id": "opt-mxach1ic0bel1"
+          },
+          {
+            "text": "It matches exactly what the documentation describes and contains Negate Conditionals.",
+            "stable_id": "opt-mxach1ic0bfqg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-8",
+      "type": "theory",
+      "title": "Three Rules for the Operators",
+      "body": "# Three Rules for the Operators\n\nThree rules follow from this:\n\n1. **Set the operators explicitly.** Only then does everyone on the team and every pipeline deliver the same result.\n2. **Check what runs.** The HTML report names every active operator under “Active mutators.” That is the reliable source, not the group name and not the documentation.\n3. **Compare scores only with the same list.** After every update of PIT, it is worth a look whether the list has changed."
+    },
+    {
+      "id": "ex-mc-reliable-source",
+      "type": "exercise",
+      "theory_ref": "theory-8",
+      "title": "The reliable source",
+      "exercise": {
+        "id": "ex-mc-reliable-source",
+        "stable_id": "ex-mxooj8qx03ozf",
+        "type": "multiple_choice",
+        "prompt": "You want to know which operators are really active in your run. Which source is reliable according to the chapter?",
+        "card_ids": [
+          "operator-group"
+        ],
+        "options": [
+          {
+            "text": "The HTML report, which names every active operator under “Active mutators”",
+            "correct": true, "stable_id": "opt-mxooj8qx03pjm"
+          },
+          {
+            "text": "The name of the operator group", "stable_id": "opt-mxooj8qx03q4q"
+          },
+          {
+            "text": "The documentation of PIT", "stable_id": "opt-mxooj8qx03r4z"
+          },
+          {
+            "text": "The version number of PIT", "stable_id": "opt-mxooj8qx03sop"
+          }
+        ]
       }
     },
     {
@@ -267,16 +480,20 @@
         "options": [
           {
             "text": "Fifteen",
-            "correct": true, "stable_id": "opt-mxach1ic0bkx8"
+            "correct": true,
+            "stable_id": "opt-mxach1ic0bkx8"
           },
           {
-            "text": "Eleven", "stable_id": "opt-mxach1ic0bl27"
+            "text": "Eleven",
+            "stable_id": "opt-mxach1ic0bl27"
           },
           {
-            "text": "Twelve", "stable_id": "opt-mxach1ic0bmrk"
+            "text": "Twelve",
+            "stable_id": "opt-mxach1ic0bmrk"
           },
           {
-            "text": "Thirteen", "stable_id": "opt-mxach1ic0bnbp"
+            "text": "Thirteen",
+            "stable_id": "opt-mxach1ic0bnbp"
           }
         ]
       }

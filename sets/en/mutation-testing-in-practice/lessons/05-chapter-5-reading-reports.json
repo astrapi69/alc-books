@@ -5,7 +5,7 @@
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
-  "estimated_minutes": 12,
+  "estimated_minutes": 16,
   "cards": [
     {
       "id": "exclusion",
@@ -73,18 +73,54 @@
       "id": "theory-1",
       "type": "theory",
       "title": "The HTML Report",
-      "body": "# The HTML Report\n\nThe console tells you how many mutants survived. The HTML report tells you where. You find it at `target/pit-reports/index.html`.\n\nThe first page answers the question of where it is worth looking. For the example project, it looked like this before and after the correction, measured with the group `STRONGER`:\n\n| State | Line Coverage | Mutation Coverage | Test Strength |\n| --- | --- | --- | --- |\n| Before the correction | 6/6, 100 percent | 4/5, 80 percent | 4/5, 80 percent |\n| After the correction | 6/6, 100 percent | 5/5, 100 percent | 5/5, 100 percent |\n\nThe Line Coverage column doesn't move. That is the whole first chapter in one table.\n\nIn the class view, every line is colored:\n\n| Color | Meaning |\n| --- | --- |\n| Light green | The line is executed by tests |\n| Dark green | The mutants of this line were killed |\n| Light pink | The line is executed by no test |\n| Dark pink | At least one mutant of this line survived |\n\nDark pink is the color you are looking for. It marks code that your tests execute without checking it.\n\nBelow the source code, PIT lists each mutant individually, with line number, description, and result. This is what the list looks like for the example project before the correction, read from the real report with the group `STRONGER`:\n\n```text\n11  1. removed conditional - replaced comparison check with true → KILLED\n    2. changed conditional boundary → SURVIVED\n    3. removed conditional - replaced comparison check with false → KILLED\n12  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n14  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n```"
+      "body": "# The HTML Report\n\nThe console tells you how many mutants survived. The HTML report tells you where. You find it at `target/pit-reports/index.html`.\n\nThe first page answers the question of where it is worth looking. For the example project, it looked like this before and after the correction, measured with the group `STRONGER`:\n\n| State | Line Coverage | Mutation Coverage | Test Strength |\n| --- | --- | --- | --- |\n| Before the correction | 6/6, 100 percent | 4/5, 80 percent | 4/5, 80 percent |\n| After the correction | 6/6, 100 percent | 5/5, 100 percent | 5/5, 100 percent |\n\nThe Line Coverage column doesn't move. That is the whole first chapter in one table."
+    },
+    {
+      "id": "ex-mc-column",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The column that does not move",
+      "exercise": {
+        "id": "ex-mc-column",
+        "stable_id": "ex-mxooje2u00iqq",
+        "type": "multiple_choice",
+        "prompt": "For the example project, the first page of the PIT report shows three columns before and after the correction. Which column does not change through the correction?",
+        "card_ids": [
+          "mutation-coverage"
+        ],
+        "options": [
+          {
+            "text": "Line Coverage: it stands at 100 percent before and after",
+            "correct": true, "stable_id": "opt-mxooje2u00j52"
+          },
+          {
+            "text": "Mutation Coverage", "stable_id": "opt-mxooje2u00k6q"
+          },
+          {
+            "text": "Test Strength", "stable_id": "opt-mxooje2u00l9z"
+          },
+          {
+            "text": "All three columns change", "stable_id": "opt-mxooje2u00myd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "The Colors in the Class View",
+      "body": "# The Colors in the Class View\n\nIn the class view, every line is colored:\n\n| Color | Meaning |\n| --- | --- |\n| Light green | The line is executed by tests |\n| Dark green | The mutants of this line were killed |\n| Light pink | The line is executed by no test |\n| Dark pink | At least one mutant of this line survived |\n\nDark pink is the color you are looking for. It marks code that your tests execute without checking it."
     },
     {
       "id": "ex-cloze-dark-pink",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "The color dark pink",
       "exercise": {
         "id": "ex-cloze-dark-pink",
         "stable_id": "ex-mxach1ic0bttg",
         "type": "cloze",
-        "prompt": "Fill in the blank.",
+        "prompt": "In the class view of the PIT report, every line is colored, and dark pink is the color you are looking for. Fill in the blank.",
         "card_ids": [
           "test-strength"
         ],
@@ -93,7 +129,8 @@
           {
             "accept": [
               "execute"
-            ], "stable_id": "blank-mxach1ic0buei"
+            ],
+            "stable_id": "blank-mxach1ic0buei"
           }
         ],
         "cloze_mode": "select",
@@ -107,7 +144,7 @@
     {
       "id": "ex-mc-colors",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "The colors in the report",
       "exercise": {
         "id": "ex-mc-colors",
@@ -120,30 +157,139 @@
         "options": [
           {
             "text": "Dark pink",
-            "correct": true, "stable_id": "opt-mxach1ic0bw9d"
+            "correct": true,
+            "stable_id": "opt-mxach1ic0bw9d"
           },
           {
-            "text": "Light pink", "stable_id": "opt-mxach1ic0bxjn"
+            "text": "Light pink",
+            "stable_id": "opt-mxach1ic0bxjn"
           },
           {
-            "text": "Dark green", "stable_id": "opt-mxach1ic0byv9"
+            "text": "Dark green",
+            "stable_id": "opt-mxach1ic0byv9"
           },
           {
-            "text": "Light green", "stable_id": "opt-mxach1ic0bzjq"
+            "text": "Light green",
+            "stable_id": "opt-mxach1ic0bzjq"
           }
         ]
       }
     },
     {
-      "id": "theory-2",
+      "id": "theory-3",
+      "type": "theory",
+      "title": "The List of Mutants",
+      "body": "# The List of Mutants\n\nBelow the source code, PIT lists each mutant individually, with line number, description, and result. This is what the list looks like for the example project before the correction, read from the real report with the group `STRONGER`:\n\n```text\n11  1. removed conditional - replaced comparison check with true → KILLED\n    2. changed conditional boundary → SURVIVED\n    3. removed conditional - replaced comparison check with false → KILLED\n12  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n14  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n```"
+    },
+    {
+      "id": "ex-mc-list",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Which mutant survived?",
+      "exercise": {
+        "id": "ex-mc-list",
+        "stable_id": "ex-mxooje2u00nne",
+        "type": "multiple_choice",
+        "prompt": "Below the source code, PIT lists each mutant of the example project before the correction. Which entry of the list survived?",
+        "card_ids": [
+          "boundary-mutant"
+        ],
+        "options": [
+          {
+            "text": "Line 11: “changed conditional boundary”",
+            "correct": true, "stable_id": "opt-mxooje2u00oi1"
+          },
+          {
+            "text": "Line 11: “removed conditional - replaced comparison check with true”", "stable_id": "opt-mxooje2u00ppc"
+          },
+          {
+            "text": "Line 12: “replaced return value with null” for `discountFor`", "stable_id": "opt-mxooje2u00q7t"
+          },
+          {
+            "text": "Line 14: “replaced return value with null” for `discountFor`", "stable_id": "opt-mxooje2u00ry8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
       "type": "theory",
       "title": "From Survivor to Test",
-      "body": "# From Survivor to Test\n\nA survivor is a task. Here is how you work through it in five steps, using the mutant from the first run.\n\n1. **Find the line.** In the report, the condition is marked dark pink.\n2. **Read the description.** “changed conditional boundary” means: `> 0` became `>= 0`.\n3. **Look for the separating input value.** At which value do the original and the mutant behave differently? For a boundary mutant, it is always the boundary itself. Here that is 100 euros.\n4. **Decide what is correct.** This is the step most people skip. What should happen at exactly 100 euros?\n5. **Write the test and repeat the run.**\n\nThe requirement says “discount from 100 euros.” So at 100 euros there must be a 10 euro discount. The test for it:\n\n```java\n@ParameterizedTest\n@CsvSource({\n    \"99.99,  0\",\n    \"100,    10.00\",\n    \"100.01, 10.001\",\n    \"200,    20.00\"\n})\nvoid appliesDiscountFromThreshold(BigDecimal orderValue, BigDecimal expected) {\n    assertEquals(0, expected.compareTo(calculator.discountFor(orderValue)));\n}\n```\n\nThis test turns red. Not against the mutant, but against your own code.\n\nNot every survivor calls for the same reaction. With the questions from steps 3 and 4, you sort each one into one of five groups.\n\n| Kind | How you recognize it | What you do |\n| --- | --- | --- |\n| Missing test case | There is a separating input value, but no test uses it | Add a test case |\n| Weak assertion | A test reaches the case but checks the result too coarsely | Sharpen the assertion |\n| Real bug | The new test turns red against the original | Fix the code |\n| Equivalent mutant | There is no separating input value | Simplify the code or exclude it with a reason |\n| Trivial mutant | The location is not business behavior, for example a text output for developers | Exclude it via `excludedMethods` or `excludedClasses` |\n\nThe third row is the most valuable. The fifth row is the most dangerous. Exclusions are convenient, and whoever excludes too quickly dresses up their report. Exclude only what you can justify to a colleague in one sentence.\n\nThree rules apply to exclusions:\n\n1. **Every exclusion needs a reason**, and the reason goes in the configuration as a comment.\n2. **Exclusions describe a kind of code**, not an inconvenient location. “All `toString` methods” is an exclusion. “The class whose tests we can't get right” is not.\n3. **Whoever excludes to reach a number deceives themselves.** It is the same pattern as with coverage in Chapter 1.\n\n```xml\n<excludedMethods>\n    <param>toString</param>\n    <param>hashCode</param>\n</excludedMethods>\n```\n\nAll cases have one thing in common. The tool provides the hint, and you make the decision. A survivor that nobody judges is just a line in a report."
+      "body": "# From Survivor to Test\n\nA survivor is a task. Here is how you work through it in five steps, using the mutant from the first run.\n\n1. **Find the line.** In the report, the condition is marked dark pink.\n2. **Read the description.** “changed conditional boundary” means: `> 0` became `>= 0`.\n3. **Look for the separating input value.** At which value do the original and the mutant behave differently? For a boundary mutant, it is always the boundary itself. Here that is 100 euros.\n4. **Decide what is correct.** This is the step most people skip. What should happen at exactly 100 euros?\n5. **Write the test and repeat the run.**"
+    },
+    {
+      "id": "ex-cloze-separating-value",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "The separating input value",
+      "exercise": {
+        "id": "ex-cloze-separating-value",
+        "stable_id": "ex-mxooje2u00skf",
+        "type": "cloze",
+        "prompt": "For a survivor, you look for the input value at which the original and the mutant behave differently. Fill in the blank.",
+        "card_ids": [
+          "boundary-mutant"
+        ],
+        "sentence": "For a boundary mutant, the separating input value is always the ___ itself.",
+        "blanks": [
+          {
+            "accept": [
+              "boundary"
+            ], "stable_id": "blank-mxooje2u00txq"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "line",
+          "description",
+          "requirement"
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "The Test for the Boundary",
+      "body": "# The Test for the Boundary\n\nThe requirement says “discount from 100 euros.” So at 100 euros there must be a 10 euro discount. The test for it:\n\n```java\n@ParameterizedTest\n@CsvSource({\n    \"99.99,  0\",\n    \"100,    10.00\",\n    \"100.01, 10.001\",\n    \"200,    20.00\"\n})\nvoid appliesDiscountFromThreshold(BigDecimal orderValue, BigDecimal expected) {\n    assertEquals(0, expected.compareTo(calculator.discountFor(orderValue)));\n}\n```\n\nThis test turns red. Not against the mutant, but against your own code."
+    },
+    {
+      "id": "ex-mc-requirement",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "What holds at 100 euros",
+      "exercise": {
+        "id": "ex-mc-requirement",
+        "stable_id": "ex-mxooje2u00uxx",
+        "type": "multiple_choice",
+        "prompt": "The requirement says “discount from 100 euros.” What must the test expect for an order of exactly 100 euros?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "A 10 euro discount, and it turns red against your own code, not against the mutant",
+            "correct": true, "stable_id": "opt-mxooje2u00v6g"
+          },
+          {
+            "text": "No discount, because 100 euros is not above the boundary", "stable_id": "opt-mxooje2u00w3u"
+          },
+          {
+            "text": "A 10 euro discount, and it turns green at once", "stable_id": "opt-mxooje2u00xxn"
+          },
+          {
+            "text": "The mutant decides this, not the requirement", "stable_id": "opt-mxooje2u00y4w"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-6",
+      "type": "theory",
+      "title": "Five Kinds of Survivors",
+      "body": "# Five Kinds of Survivors\n\nNot every survivor calls for the same reaction. With the questions from steps 3 and 4, you sort each one into one of five groups.\n\n| Kind | How you recognize it | What you do |\n| --- | --- | --- |\n| Missing test case | There is a separating input value, but no test uses it | Add a test case |\n| Weak assertion | A test reaches the case but checks the result too coarsely | Sharpen the assertion |\n| Real bug | The new test turns red against the original | Fix the code |\n| Equivalent mutant | There is no separating input value | Simplify the code or exclude it with a reason |\n| Trivial mutant | The location is not business behavior, for example a text output for developers | Exclude it via `excludedMethods` or `excludedClasses` |\n\nThe third row is the most valuable. The fifth row is the most dangerous. Exclusions are convenient, and whoever excludes too quickly dresses up their report. Exclude only what you can justify to a colleague in one sentence."
     },
     {
       "id": "ex-mc-kind",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-6",
       "title": "Which kind of survivor?",
       "exercise": {
         "id": "ex-mc-kind",
@@ -156,30 +302,40 @@
         "options": [
           {
             "text": "Real bug",
-            "correct": true, "stable_id": "opt-mxach1ic0c1at"
+            "correct": true,
+            "stable_id": "opt-mxach1ic0c1at"
           },
           {
-            "text": "Equivalent mutant", "stable_id": "opt-mxacpibd002cg"
+            "text": "Equivalent mutant",
+            "stable_id": "opt-mxacpibd002cg"
           },
           {
-            "text": "Weak assertion", "stable_id": "opt-mxach1ic0c3lv"
+            "text": "Weak assertion",
+            "stable_id": "opt-mxach1ic0c3lv"
           },
           {
-            "text": "Trivial mutant", "stable_id": "opt-mxach1ic0c4li"
+            "text": "Trivial mutant",
+            "stable_id": "opt-mxach1ic0c4li"
           }
         ]
       }
     },
     {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "Three Rules for Exclusions",
+      "body": "# Three Rules for Exclusions\n\nThree rules apply to exclusions:\n\n1. **Every exclusion needs a reason**, and the reason goes in the configuration as a comment.\n2. **Exclusions describe a kind of code**, not an inconvenient location. “All `toString` methods” is an exclusion. “The class whose tests we can't get right” is not.\n3. **Whoever excludes to reach a number deceives themselves.** It is the same pattern as with coverage in Chapter 1.\n\n```xml\n<excludedMethods>\n    <param>toString</param>\n    <param>hashCode</param>\n</excludedMethods>\n```\n\nAll cases have one thing in common. The tool provides the hint, and you make the decision. A survivor that nobody judges is just a line in a report."
+    },
+    {
       "id": "ex-tiles-reason",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "The reason",
       "exercise": {
         "id": "ex-tiles-reason",
         "stable_id": "ex-mxach1ic0c5m9",
         "type": "word_tiles",
-        "prompt": "Build the sentence that says what an exclusion needs.",
+        "prompt": "An exclusion exempts code from mutation via `excludedMethods` or `excludedClasses`, and one rule applies to it. Build the sentence that says what an exclusion needs.",
         "card_ids": [
           "exclusion"
         ],
@@ -194,7 +350,7 @@
     {
       "id": "ex-free-exclusion",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "One term",
       "exercise": {
         "id": "ex-free-exclusion",
@@ -258,16 +414,20 @@
         "options": [
           {
             "text": "`100, 10.00`",
-            "correct": true, "stable_id": "opt-mxach1ic0c9qy"
+            "correct": true,
+            "stable_id": "opt-mxach1ic0c9qy"
           },
           {
-            "text": "`99.99, 0`", "stable_id": "opt-mxach1ic0ca78"
+            "text": "`99.99, 0`",
+            "stable_id": "opt-mxach1ic0ca78"
           },
           {
-            "text": "`100.01, 10.001`", "stable_id": "opt-mxach1ic0cbgf"
+            "text": "`100.01, 10.001`",
+            "stable_id": "opt-mxach1ic0cbgf"
           },
           {
-            "text": "`200, 20.00`", "stable_id": "opt-mxach1ic0ccbx"
+            "text": "`200, 20.00`",
+            "stable_id": "opt-mxach1ic0ccbx"
           }
         ]
       }

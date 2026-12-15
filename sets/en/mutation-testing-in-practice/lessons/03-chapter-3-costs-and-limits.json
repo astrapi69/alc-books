@@ -5,7 +5,7 @@
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
-  "estimated_minutes": 13,
+  "estimated_minutes": 18,
   "cards": [
     {
       "id": "equivalent-mutant",
@@ -60,8 +60,8 @@
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "What mutation testing costs",
-      "body": "# The Calculation\n\nMutation testing is expensive because it runs your tests not just once, but once per mutant.\n\nEffort ≈ number of mutants × run time of the tests per mutant\n\nAn example with assumed numbers: Your project generates 2,000 mutants, and the test suite runs for 30 seconds. If the whole suite runs against every mutant, that is 60,000 seconds. Almost 17 hours for a single pass.\n\nCoverage, by contrast, costs one test run plus a little measuring overhead. Nobody calculates naively anymore. But the formula remains the yardstick: every optimization lowers either the number of mutants or the run time per mutant.\n\n# Three Levers in Your Hands\n\n**The scope.** Nobody forces you to mutate the whole project. With `targetClasses` you restrict the run to one package or a single class. For daily work, this is the most important lever: you change one class, so you mutate that one class.\n\n**The operators.** More operators generate more mutants. In the companion project there were four with no setting and five with the group STRONGER, so a quarter more work for the same code.\n\n**The tests.** The biggest lever lies outside the tool. Fast, narrowly scoped unit tests make mutation testing cheap. Slow tests that start up a database or an application context make it expensive, again and again, with every mutant.\n\n# What Timeouts Cost\n\nA killed mutant costs little: the first red test ends the check. A mutant that runs into an infinite loop costs the most.\n\nIn its first step, PIT measures how long each test usually takes. Against a mutant it may run a little longer before the tool aborts. This margin consists of a factor and a fixed surcharge. Every timeout therefore costs at least the surcharge in waiting time, even if the test would otherwise be done in milliseconds.\n\nThe default values: a factor of 1.25 and a surcharge of 4,000 milliseconds. A test that usually takes 20 milliseconds may therefore run for a good four seconds against a mutant."
+      "title": "The Calculation",
+      "body": "# The Calculation\n\nMutation testing is expensive because it runs your tests not just once, but once per mutant.\n\nEffort ≈ number of mutants × run time of the tests per mutant\n\nAn example with assumed numbers: Your project generates 2,000 mutants, and the test suite runs for 30 seconds. If the whole suite runs against every mutant, that is 60,000 seconds. Almost 17 hours for a single pass.\n\nCoverage, by contrast, costs one test run plus a little measuring overhead. Nobody calculates naively anymore. But the formula remains the yardstick: every optimization lowers either the number of mutants or the run time per mutant."
     },
     {
       "id": "ex-cloze-per-mutant",
@@ -72,14 +72,15 @@
         "id": "ex-cloze-per-mutant",
         "stable_id": "ex-mxach1ib0afas",
         "type": "cloze",
-        "prompt": "Fill in the blank.",
+        "prompt": "The calculation behind the costs of mutation testing. Fill in the blank in the sentence.",
         "card_ids": [],
         "sentence": "Mutation testing is expensive because it runs your tests not just once, but once per ___.",
         "blanks": [
           {
             "accept": [
               "mutant"
-            ], "stable_id": "blank-mxach1ib0ago4"
+            ],
+            "stable_id": "blank-mxach1ib0ago4"
           }
         ],
         "cloze_mode": "select",
@@ -104,16 +105,20 @@
         "options": [
           {
             "text": "60,000 seconds, almost 17 hours",
-            "correct": true, "stable_id": "opt-mxach1ib0ai1o"
+            "correct": true,
+            "stable_id": "opt-mxach1ib0ai1o"
           },
           {
-            "text": "30 seconds, because the suite runs only once", "stable_id": "opt-mxach1ib0ajlo"
+            "text": "30 seconds, because the suite runs only once",
+            "stable_id": "opt-mxach1ib0ajlo"
           },
           {
-            "text": "2,000 seconds", "stable_id": "opt-mxach1ib0akzt"
+            "text": "2,000 seconds",
+            "stable_id": "opt-mxach1ib0akzt"
           },
           {
-            "text": "30 hours", "stable_id": "opt-mxach1ib0al0d"
+            "text": "30 hours",
+            "stable_id": "opt-mxach1ib0al0d"
           }
         ]
       }
@@ -121,13 +126,113 @@
     {
       "id": "theory-2",
       "type": "theory",
-      "title": "Equivalent mutants and blind spots",
-      "body": "# Equivalent Mutants\n\nComputing time costs money. Equivalent mutants cost something more valuable: your attention.\n\n```java\npublic int max(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n```\n\nThe boundary operator turns `a > b` into `a >= b`. The only case in which anything changes is `a == b`. Then the original returns `b` and the mutant returns `a`. Both values are equal.\n\nYou can write tests until you're blue in the face. This mutant survives because there is no behavior to tell apart.\n\nHere is how to deal with it:\n\n1. **Doubt first.** Most survivors are real gaps. Consider a mutant equivalent only once you can explain why no input value makes a difference.\n2. **Question the code.** An equivalent mutant often points to superfluous or roundabout code. If the location can be written more simply, the mutant disappears.\n3. **Accept and record.** If it stays equivalent, note it or exclude the location. Otherwise the next person will check it again in three months.\n4. **Set no 100-percent target.** Anyone who forces a full score forces the team to fight mutants that can't die.\n\n# What Mutation Testing Doesn't Find\n\nMutation testing checks whether your tests protect the code that exists. Nothing more. Three kinds of errors stay invisible:\n\n- **Missing code.** A forgotten requirement creates no mutant. Nobody can change what isn't there.\n- **Misunderstood requirements.** If code and test share the same mistake, all mutants die, and the program is wrong anyway.\n- **Everything beyond unit tests.** The method does not measure performance, concurrency, or the interplay of systems.\n\nA high mutation score therefore does not mean error-free. It means: what you built is well guarded."
+      "title": "Three Levers in Your Hands",
+      "body": "# Three Levers in Your Hands\n\n**The scope.** Nobody forces you to mutate the whole project. With `targetClasses` you restrict the run to one package or a single class. For daily work, this is the most important lever: you change one class, so you mutate that one class.\n\n**The operators.** More operators generate more mutants. In the companion project there were four with no setting and five with the group STRONGER, so a quarter more work for the same code.\n\n**The tests.** The biggest lever lies outside the tool. Fast, narrowly scoped unit tests make mutation testing cheap. Slow tests that start up a database or an application context make it expensive, again and again, with every mutant."
+    },
+    {
+      "id": "ex-mc-operators-effort",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "More operators, more work",
+      "exercise": {
+        "id": "ex-mc-operators-effort",
+        "stable_id": "ex-mxooj8qu01u6g",
+        "type": "multiple_choice",
+        "prompt": "In the companion project, the same code generated four mutants with no setting and five with the group STRONGER. How much more work is that?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "A quarter more work",
+            "correct": true,
+            "stable_id": "opt-mxooj8qu01vqb"
+          },
+          {
+            "text": "Twice as much work",
+            "stable_id": "opt-mxooj8qu01wxf"
+          },
+          {
+            "text": "A fifth more work",
+            "stable_id": "opt-mxooj8qu01xo1"
+          },
+          {
+            "text": "None, because the tests stay the same",
+            "stable_id": "opt-mxooj8qu01y93"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-fast-tests",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Fast tests make it cheap",
+      "exercise": {
+        "id": "ex-tiles-fast-tests",
+        "stable_id": "ex-mxooj8qu01zim",
+        "type": "word_tiles",
+        "prompt": "The biggest lever for the costs lies outside the tool. Build the sentence that names it.",
+        "card_ids": [],
+        "tiles": [
+          "Fast,",
+          "narrowly",
+          "scoped",
+          "unit",
+          "tests",
+          "make",
+          "mutation",
+          "testing",
+          "cheap."
+        ]
+      }
+    },
+    {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "What Timeouts Cost",
+      "body": "# What Timeouts Cost\n\nA killed mutant costs little: the first red test ends the check. A mutant that runs into an infinite loop costs the most.\n\nIn its first step, PIT measures how long each test usually takes. Against a mutant it may run a little longer before the tool aborts. This margin consists of a factor and a fixed surcharge. Every timeout therefore costs at least the surcharge in waiting time, even if the test would otherwise be done in milliseconds.\n\nThe default values: a factor of 1.25 and a surcharge of 4,000 milliseconds. A test that usually takes 20 milliseconds may therefore run for a good four seconds against a mutant."
+    },
+    {
+      "id": "ex-mc-timeout-duration",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "How long a test may run",
+      "exercise": {
+        "id": "ex-mc-timeout-duration",
+        "stable_id": "ex-mxooj8qu020tn",
+        "type": "multiple_choice",
+        "prompt": "A test usually takes 20 milliseconds. With the default values of PIT, how long may it run against a mutant before the tool aborts?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "A good four seconds",
+            "correct": true,
+            "stable_id": "opt-mxooj8qu021tp"
+          },
+          {
+            "text": "Only a few milliseconds longer than usual",
+            "stable_id": "opt-mxooj8qu022v4"
+          },
+          {
+            "text": "Exactly 20 milliseconds",
+            "stable_id": "opt-mxooj8qu023h2"
+          },
+          {
+            "text": "About 1.25 seconds",
+            "stable_id": "opt-mxooj8qu024h1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "Equivalent Mutants",
+      "body": "# Equivalent Mutants\n\nComputing time costs money. Equivalent mutants cost something more valuable: your attention.\n\n```java\npublic int max(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n```\n\nThe boundary operator turns `a > b` into `a >= b`. The only case in which anything changes is `a == b`. Then the original returns `b` and the mutant returns `a`. Both values are equal.\n\nYou can write tests until you're blue in the face. This mutant survives because there is no behavior to tell apart."
     },
     {
       "id": "ex-free-equivalent",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-4",
       "title": "One term",
       "exercise": {
         "id": "ex-free-equivalent",
@@ -152,37 +257,89 @@
       }
     },
     {
-      "id": "ex-tiles-guarded",
+      "id": "ex-mc-max-equivalent",
       "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "What a high score means",
+      "theory_ref": "theory-4",
+      "title": "Why the mutant in max survives",
       "exercise": {
-        "id": "ex-tiles-guarded",
-        "stable_id": "ex-mxach1ib0anh2",
-        "type": "word_tiles",
-        "prompt": "Build the sentence that puts a high mutation score in perspective.",
-        "card_ids": [],
-        "tiles": [
-          "A",
-          "high",
-          "mutation",
-          "score",
-          "therefore",
-          "does",
-          "not",
-          "mean",
-          "error-free."
+        "id": "ex-mc-max-equivalent",
+        "stable_id": "ex-mxooj8qu025u2",
+        "type": "multiple_choice",
+        "prompt": "In the method `max(int a, int b)`, the boundary operator turns `a > b` into `a >= b`, and the mutant survives. Why?",
+        "card_ids": [
+          "equivalent-mutant"
         ],
-        "accept_orderings": [
-          [0, 1, 2, 3, 4, 5, 6, 7, 8],
-          [0, 1, 2, 3, 5, 4, 6, 7, 8]
+        "options": [
+          {
+            "text": "Only for `a == b` does anything change, and then both return values are equal.",
+            "correct": true,
+            "stable_id": "opt-mxooj8qu026tg"
+          },
+          {
+            "text": "No test executes the line with the condition.",
+            "stable_id": "opt-mxooj8qu0272t"
+          },
+          {
+            "text": "The assertion of the tests is too coarse.",
+            "stable_id": "opt-mxooj8qu028b1"
+          },
+          {
+            "text": "The mutant runs into an infinite loop.",
+            "stable_id": "opt-mxooj8qu0297s"
+          }
         ]
       }
     },
     {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "How to Deal with Equivalent Mutants",
+      "body": "# How to Deal with Equivalent Mutants\n\nHere is how to deal with it:\n\n1. **Doubt first.** Most survivors are real gaps. Consider a mutant equivalent only once you can explain why no input value makes a difference.\n2. **Question the code.** An equivalent mutant often points to superfluous or roundabout code. If the location can be written more simply, the mutant disappears.\n3. **Accept and record.** If it stays equivalent, note it or exclude the location. Otherwise the next person will check it again in three months.\n4. **Set no 100-percent target.** Anyone who forces a full score forces the team to fight mutants that can't die."
+    },
+    {
+      "id": "ex-mc-doubt-first",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "When a mutant is equivalent",
+      "exercise": {
+        "id": "ex-mc-doubt-first",
+        "stable_id": "ex-mxooj8qu02ag0",
+        "type": "multiple_choice",
+        "prompt": "A mutant survives, and you wonder whether it is equivalent. When may you consider it so?",
+        "card_ids": [
+          "equivalent-mutant"
+        ],
+        "options": [
+          {
+            "text": "Only once you can explain why no input value makes a difference.",
+            "correct": true,
+            "stable_id": "opt-mxooj8qu02b19"
+          },
+          {
+            "text": "As soon as it survives.",
+            "stable_id": "opt-mxooj8qu02ctc"
+          },
+          {
+            "text": "As soon as it sits at a boundary.",
+            "stable_id": "opt-mxooj8qu02d7q"
+          },
+          {
+            "text": "As soon as the mutation score stays below 100 percent.",
+            "stable_id": "opt-mxooj8qu02eou"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-6",
+      "type": "theory",
+      "title": "What Mutation Testing Doesn't Find",
+      "body": "# What Mutation Testing Doesn't Find\n\nMutation testing checks whether your tests protect the code that exists. Nothing more. Three kinds of errors stay invisible:\n\n- **Missing code.** A forgotten requirement creates no mutant. Nobody can change what isn't there.\n- **Misunderstood requirements.** If code and test share the same mistake, all mutants die, and the program is wrong anyway.\n- **Everything beyond unit tests.** The method does not measure performance, concurrency, or the interplay of systems.\n\nA high mutation score therefore does not mean error-free. It means: what you built is well guarded."
+    },
+    {
       "id": "ex-mc-blind-spot",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-6",
       "title": "The blind spot",
       "exercise": {
         "id": "ex-mc-blind-spot",
@@ -193,17 +350,68 @@
         "options": [
           {
             "text": "A forgotten requirement, that is, missing code",
-            "correct": true, "stable_id": "opt-mxach1ib0apt8"
+            "correct": true,
+            "stable_id": "opt-mxach1ib0apt8"
           },
           {
-            "text": "A boundary that no test checks", "stable_id": "opt-mxach1ib0aqbu"
+            "text": "A boundary that no test checks",
+            "stable_id": "opt-mxach1ib0aqbu"
           },
           {
-            "text": "An assertion that is too coarse", "stable_id": "opt-mxach1ib0ardl"
+            "text": "An assertion that is too coarse",
+            "stable_id": "opt-mxach1ib0ardl"
           },
           {
-            "text": "A `void` call that can be deleted without any test noticing", "stable_id": "opt-mxach1ib0aszv"
+            "text": "A `void` call that can be deleted without any test noticing",
+            "stable_id": "opt-mxach1ib0aszv"
           }
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-guarded",
+      "type": "exercise",
+      "theory_ref": "theory-6",
+      "title": "What a high score means",
+      "exercise": {
+        "id": "ex-tiles-guarded",
+        "stable_id": "ex-mxach1ib0anh2",
+        "type": "word_tiles",
+        "prompt": "Mutation testing doesn't find every error. Build the sentence that puts a high mutation score in perspective.",
+        "card_ids": [],
+        "tiles": [
+          "A",
+          "high",
+          "mutation",
+          "score",
+          "does",
+          "not",
+          "mean",
+          "error-free."
+        ],
+        "accept_orderings": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            5,
+            4,
+            6,
+            7,
+            8
+          ]
         ]
       }
     },
@@ -248,16 +456,20 @@
         "options": [
           {
             "text": "No: For `age == 18`, the original and the mutant differ, so it is a test gap.",
-            "correct": true, "stable_id": "opt-mxach1ib0avlc"
+            "correct": true,
+            "stable_id": "opt-mxach1ib0avlc"
           },
           {
-            "text": "Yes: Both tests stay green, so the mutant is equivalent.", "stable_id": "opt-mxach1ib0awvj"
+            "text": "Yes: Both tests stay green, so the mutant is equivalent.",
+            "stable_id": "opt-mxach1ib0awvj"
           },
           {
-            "text": "Yes: Every survivor at a boundary is equivalent.", "stable_id": "opt-mxach1ib0axun"
+            "text": "Yes: Every survivor at a boundary is equivalent.",
+            "stable_id": "opt-mxach1ib0axun"
           },
           {
-            "text": "No: The test with 30 shows the difference.", "stable_id": "opt-mxach1ib0ayna"
+            "text": "No: The test with 30 shows the difference.",
+            "stable_id": "opt-mxach1ib0ayna"
           }
         ]
       }

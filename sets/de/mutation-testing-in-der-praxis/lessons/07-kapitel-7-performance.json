@@ -5,7 +5,7 @@
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
-  "estimated_minutes": 15,
+  "estimated_minutes": 19,
   "cards": [
     {
       "id": "inkrementelle-analyse",
@@ -60,63 +60,8 @@
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "Wo die Zeit bleibt",
-      "body": "# Wo die Zeit bleibt und welche Stellschraube was bringt\n\nGemessen wird an `silly-collection`, einer quelloffenen Bibliothek mit Hilfsmethoden für Listen, Maps und Arrays: 28 Quelldateien mit Klassen, 39 Testklassen, 1.347 Mutanten mit `DEFAULTS` und `STRONGER`, der Einstellung des Projekts. Verglichen wird nur auf derselben Maschine, denn dieselbe Konfiguration brauchte auf drei Runnern 82 bis 85, 83 bis 88 und 96 bis 101 Sekunden.\n\nDaraus folgt eine Eigenheit der Tabellen. Jede Messreihe lief auf einer anderen Maschine, also hat jede Tabelle ihren eigenen Bezugswert in der ersten Zeile. Dieselbe Einstellung steht deshalb einmal mit 82, einmal mit 88 und einmal mit 98 Sekunden da. Vergleichbar ist das Verhältnis innerhalb einer Tabelle, nicht die Sekundenzahl zwischen zwei Tabellen.\n\nPIT gliedert jeden Lauf in Phasen. Für den Lauf mit vier Threads sieht die Aufstellung so aus:\n\n```text\n> pre-scan for mutations : < 1 second\n> scan classpath : < 1 second\n> coverage and dependency analysis : 3 seconds\n> build mutation tests : < 1 second\n> run mutation analysis : 1 minutes and 16 seconds\n> Total  : 1 minutes and 20 seconds\n```\n\nKapitel 3 hat die Phasen erklärt und vorhergesagt, dass die letzte dominiert. Hier ist es gemessen: 76 von 80 Sekunden gehen in die Mutationsanalyse. Die Tests einmal laufen zu lassen und die Abdeckung aufzuzeichnen, kostet drei Sekunden.\n\n```text\n>> Ran 3554 tests (2.64 tests per mutation)\n```\n\nGegen jeden Mutanten liefen im Schnitt 2,64 Tests. PIT startet nur die Tests, die die mutierte Zeile ausführen, und hört beim ersten roten auf.\n\n## Threads: weniger Gewinn als erwartet\n\nVier Prozessoren, vier Threads, viermal so schnell: Das ist die Erwartung. Gemessen ist etwas anderes.\n\n| Threads | Sekunden | Gegenüber einem Thread |\n| --- | --- | --- |\n| 1 | 99 (99 bis 103) | Bezugswert |\n| 2 | 81 (79 bis 81) | 18 Prozent schneller |\n| 4 | 82 (82 bis 85) | 17 Prozent schneller |\n| 8 | 88 (87 bis 88) | 11 Prozent schneller |\n\nDer zweite Thread bringt knapp ein Fünftel. Der dritte und vierte bringen nichts mehr. Acht Threads auf vier Prozessoren sind langsamer als zwei.\n\nPIT bündelt die Mutanten je Klasse zu einer Einheit, und jede Einheit läuft in einem eigenen Hilfsprozess, einem Minion wie in Kapitel 4. Der Parameter `mutationUnitSize` teilt große Klassen auf. Gemessen mit vier Threads, auf einer weiteren Maschine:\n\n| Größte Einheit | Einheiten | Sekunden | Gegenüber dem Standard |\n|------------------------------|----------------|------------------------------|------------------------|\n| Standard, eine Einheit je Klasse | 35 | 97 (95 bis 100) | Bezugswert |\n| Höchstens 50 Mutanten | 48 | 113 (112 bis 114) | 1,16-fach |\n| Höchstens 10 Mutanten | 151 | 222 (215 bis 222) | 2,29-fach |\n\nMehr Einheiten machen den Lauf langsamer, nicht schneller. Die Konfiguration der Threads ist eine Zeile. In Gradle:\n\n```groovy\npitest {\n    threads = 2\n}\n```\n\n## Umfang: der größte Hebel\n\nDen Lauf auf ein Paket zu beschränken, ist die wirksamste Maßnahme. Das Paket `list` enthält 10 der 28 Quelldateien.\n\n| Umfang | Mutanten | Sekunden | Gegenüber dem ganzen Projekt |\n|----------------------------|------------------|--------------------------|----------------------------|\n| Ganzes Projekt | 1.347 | 98 (96 bis 101) | Bezugswert |\n| Nur das Paket `list` | 582 | 46 (45 bis 47) | 0,47-fach |\n\nWeniger als die Hälfte der Mutanten, weniger als die Hälfte der Zeit. Die Zeit folgt der Zahl der Mutanten fast geradlinig. In Gradle:\n\n```groovy\npitest {\n    targetClasses = [\"io.github.astrapi69.collection.list.*\"]\n}\n```"
-    },
-    {
-      "id": "ex-cloze-analyse",
-      "type": "exercise",
-      "theory_ref": "theory-1",
-      "title": "Die teure Phase",
-      "exercise": {
-        "id": "ex-cloze-analyse",
-        "stable_id": "ex-mxach1i503uk6",
-        "type": "cloze",
-        "prompt": "Fülle die Lücke.",
-        "card_ids": [],
-        "sentence": "In einem Projekt mit 1.347 Mutanten gehen 95 Prozent der Laufzeit in die ___.",
-        "blanks": [
-          {
-            "accept": [
-              "Mutationsanalyse"
-            ], "stable_id": "blank-mxach1i503v77"
-          }
-        ],
-        "cloze_mode": "select",
-        "distractors": [
-          "Abdeckungsmessung",
-          "Klassensuche",
-          "Erzeugung der Mutanten"
-        ]
-      }
-    },
-    {
-      "id": "ex-mc-threads",
-      "type": "exercise",
-      "theory_ref": "theory-1",
-      "title": "Gewinn durch Threads",
-      "exercise": {
-        "id": "ex-mc-threads",
-        "stable_id": "ex-mxach1i503w2z",
-        "type": "multiple_choice",
-        "prompt": "Auf dem Runner mit vier gemeldeten Prozessoren: Wie viel schneller war der Lauf mit 8 Threads gegenüber einem Thread?",
-        "card_ids": [],
-        "options": [
-          {
-            "text": "11 Prozent schneller",
-            "correct": true, "stable_id": "opt-mxach1i503xas"
-          },
-          {
-            "text": "Viermal so schnell", "stable_id": "opt-mxach1i503ytd"
-          },
-          {
-            "text": "Doppelt so schnell", "stable_id": "opt-mxach1i503zyy"
-          },
-          {
-            "text": "Langsamer als mit einem Thread", "stable_id": "opt-mxach1i5040z5"
-          }
-        ]
-      }
+      "title": "Wo die Zeit bleibt und welche Stellschraube was bringt",
+      "body": "# Wo die Zeit bleibt und welche Stellschraube was bringt\n\nGemessen wird an `silly-collection`, einer quelloffenen Bibliothek mit Hilfsmethoden für Listen, Maps und Arrays: 28 Quelldateien mit Klassen, 39 Testklassen, 1.347 Mutanten mit `DEFAULTS` und `STRONGER`, der Einstellung des Projekts. Verglichen wird nur auf derselben Maschine, denn dieselbe Konfiguration brauchte auf drei Runnern 82 bis 85, 83 bis 88 und 96 bis 101 Sekunden.\n\nDaraus folgt eine Eigenheit der Tabellen. Jede Messreihe lief auf einer anderen Maschine, also hat jede Tabelle ihren eigenen Bezugswert in der ersten Zeile. Dieselbe Einstellung steht deshalb einmal mit 82, einmal mit 88 und einmal mit 98 Sekunden da. Vergleichbar ist das Verhältnis innerhalb einer Tabelle, nicht die Sekundenzahl zwischen zwei Tabellen."
     },
     {
       "id": "ex-tiles-maschine",
@@ -127,7 +72,7 @@
         "id": "ex-tiles-maschine",
         "stable_id": "ex-mxach1i5041e1",
         "type": "word_tiles",
-        "prompt": "Bilde die Regel zum Vergleichen von Laufzeiten.",
+        "prompt": "Dieselbe PIT-Konfiguration brauchte auf drei Runnern unterschiedlich lange. Bilde die Regel zum Vergleichen von Laufzeiten.",
         "card_ids": [],
         "tiles": [
           "Vergleiche",
@@ -139,9 +84,115 @@
       }
     },
     {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Die Phasen eines Laufs",
+      "body": "# Die Phasen eines Laufs\n\nPIT gliedert jeden Lauf in Phasen. Für den Lauf mit vier Threads sieht die Aufstellung so aus:\n\n```text\n> pre-scan for mutations : < 1 second\n> scan classpath : < 1 second\n> coverage and dependency analysis : 3 seconds\n> build mutation tests : < 1 second\n> run mutation analysis : 1 minutes and 16 seconds\n> Total  : 1 minutes and 20 seconds\n```\n\nKapitel 3 hat die Phasen erklärt und vorhergesagt, dass die letzte dominiert. Hier ist es gemessen: 76 von 80 Sekunden gehen in die Mutationsanalyse. Die Tests einmal laufen zu lassen und die Abdeckung aufzuzeichnen, kostet drei Sekunden.\n\n```text\n>> Ran 3554 tests (2.64 tests per mutation)\n```\n\nGegen jeden Mutanten liefen im Schnitt 2,64 Tests. PIT startet nur die Tests, die die mutierte Zeile ausführen, und hört beim ersten roten auf."
+    },
+    {
+      "id": "ex-cloze-analyse",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Die teure Phase",
+      "exercise": {
+        "id": "ex-cloze-analyse",
+        "stable_id": "ex-mxach1i503uk6",
+        "type": "cloze",
+        "prompt": "PIT gliedert jeden Lauf in Phasen, und eine davon braucht fast die ganze Zeit. Fülle die Lücke.",
+        "card_ids": [],
+        "sentence": "In einem Projekt mit 1.347 Mutanten gehen 95 Prozent der Laufzeit in die ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Mutationsanalyse"
+            ],
+            "stable_id": "blank-mxach1i503v77"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Abdeckungsmessung",
+          "Klassensuche",
+          "Erzeugung der Mutanten"
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-tests-je-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Warum nur 2,64 Tests",
+      "exercise": {
+        "id": "ex-mc-tests-je-mutant",
+        "stable_id": "ex-mxooj9rm001id",
+        "type": "multiple_choice",
+        "prompt": "Im Lauf von `silly-collection` liefen 3554 Tests, im Schnitt 2,64 Tests je Mutant. Warum läuft nicht jeder Test gegen jeden Mutanten?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "PIT startet nur die Tests, die die mutierte Zeile ausführen, und hört beim ersten roten auf",
+            "correct": true, "stable_id": "opt-mxooj9rm002d8"
+          },
+          {
+            "text": "PIT wählt zufällig einen Teil der Tests aus", "stable_id": "opt-mxooj9rm003aw"
+          },
+          {
+            "text": "Die übrigen Tests werden vor dem Lauf gelöscht", "stable_id": "opt-mxooj9rm0047v"
+          },
+          {
+            "text": "Die Tests laufen parallel und werden zusammengezählt", "stable_id": "opt-mxooj9rm005ow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "Threads: weniger Gewinn als erwartet",
+      "body": "# Threads: weniger Gewinn als erwartet\n\nVier Prozessoren, vier Threads, viermal so schnell: Das ist die Erwartung. Gemessen ist etwas anderes.\n\n| Threads | Sekunden | Gegenüber einem Thread |\n| --- | --- | --- |\n| 1 | 99 (99 bis 103) | Bezugswert |\n| 2 | 81 (79 bis 81) | 18 Prozent schneller |\n| 4 | 82 (82 bis 85) | 17 Prozent schneller |\n| 8 | 88 (87 bis 88) | 11 Prozent schneller |\n\nDer zweite Thread bringt knapp ein Fünftel. Der dritte und vierte bringen nichts mehr. Acht Threads auf vier Prozessoren sind langsamer als zwei."
+    },
+    {
+      "id": "ex-mc-threads",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Gewinn durch Threads",
+      "exercise": {
+        "id": "ex-mc-threads",
+        "stable_id": "ex-mxach1i503w2z",
+        "type": "multiple_choice",
+        "prompt": "Auf dem Runner mit vier gemeldeten Prozessoren: Wie viel schneller war der Lauf mit 8 Threads gegenüber einem Thread?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "11 Prozent schneller",
+            "correct": true,
+            "stable_id": "opt-mxach1i503xas"
+          },
+          {
+            "text": "Viermal so schnell",
+            "stable_id": "opt-mxach1i503ytd"
+          },
+          {
+            "text": "Doppelt so schnell",
+            "stable_id": "opt-mxach1i503zyy"
+          },
+          {
+            "text": "Langsamer als mit einem Thread",
+            "stable_id": "opt-mxach1i5040z5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "Arbeitseinheiten und Minions",
+      "body": "# Arbeitseinheiten und Minions\n\nPIT bündelt die Mutanten je Klasse zu einer Einheit, und jede Einheit läuft in einem eigenen Hilfsprozess, einem Minion wie in Kapitel 4. Der Parameter `mutationUnitSize` teilt große Klassen auf. Gemessen mit vier Threads, auf einer weiteren Maschine:\n\n| Größte Einheit | Einheiten | Sekunden | Gegenüber dem Standard |\n|------------------------------|----------------|------------------------------|------------------------|\n| Standard, eine Einheit je Klasse | 35 | 97 (95 bis 100) | Bezugswert |\n| Höchstens 50 Mutanten | 48 | 113 (112 bis 114) | 1,16-fach |\n| Höchstens 10 Mutanten | 151 | 222 (215 bis 222) | 2,29-fach |\n\nMehr Einheiten machen den Lauf langsamer, nicht schneller. Die Konfiguration der Threads ist eine Zeile. In Gradle:\n\n```groovy\npitest {\n    threads = 2\n}\n```"
+    },
+    {
       "id": "ex-free-minion",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-4",
       "title": "Ein Begriff",
       "exercise": {
         "id": "ex-free-minion",
@@ -165,21 +216,86 @@
       }
     },
     {
-      "id": "theory-2",
+      "id": "ex-mc-einheiten",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "Kleinere Einheiten",
+      "exercise": {
+        "id": "ex-mc-einheiten",
+        "stable_id": "ex-mxooj9rm006bo",
+        "type": "multiple_choice",
+        "prompt": "Der Parameter `mutationUnitSize` teilt große Klassen in kleinere Einheiten auf. Was bewirken kleinere Einheiten auf der Maschine, auf der das gemessen wurde?",
+        "card_ids": [
+          "minion"
+        ],
+        "options": [
+          {
+            "text": "Der Lauf wird langsamer: bei höchstens 10 Mutanten je Einheit 2,29-fach",
+            "correct": true, "stable_id": "opt-mxooj9rm007ci"
+          },
+          {
+            "text": "Der Lauf wird schneller, weil mehr Minions parallel arbeiten", "stable_id": "opt-mxooj9rm008v3"
+          },
+          {
+            "text": "Die Laufzeit bleibt gleich, nur die Zahl der Einheiten ändert sich", "stable_id": "opt-mxooj9rm0096v"
+          },
+          {
+            "text": "Der Lauf wird genau so viel schneller, wie die Einheiten kleiner werden", "stable_id": "opt-mxooj9rm00avl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
       "type": "theory",
-      "title": "Inkrementelle Analyse",
-      "body": "# Inkrementelle Analyse: nur mit Plugin\n\nDie verlockendste Abkürzung ist, Ergebnisse früherer Läufe wiederzuverwenden. PIT nennt das inkrementelle Analyse und schaltet sie über `withHistory` ein.\n\nWer das mit PIT 1.30 ohne weitere Vorbereitung versucht, bekommt einen Abbruch:\n\n```text\nHistory has been enabled but no history plugin has been installed/activated.\n```\n\nSeit Version 1.23.0 steckt die Analyse in einem eigenen Plugin. Es ist kostenlos, stammt vom Entwickler von PIT und trägt die Koordinaten `org.pitest:pitest-history-plugin`. Die einzige veröffentlichte Version ist 0.0.1 vom Februar 2026. In Gradle sind es zwei Einträge:\n\n```groovy\npitest {\n    withHistory = true\n}\n\ndependencies {\n    pitest \"org.pitest:pitest-history-plugin:0.0.1\"\n}\n```\n\nAm größeren Projekt, mit Gradle, sind drei Läufe nacheinander auf derselben Maschine gemessen:\n\n| Lauf | Analysierte Mutanten | Testläufe | Sekunden | Gegenüber dem ersten Lauf |\n| --- | --- | --- | --- | --- |\n| Erster Lauf, schreibt die Historie | 1.347 | 3.588 | 105 | Bezugswert |\n| Nichts geändert | 0 | 0 | 9 | 0,09-fach |\n| Eine Klasse geändert | 75 | 93 | 14 | 0,13-fach |\n\nNach der Änderung einer Klasse analysiert PIT 75 Mutanten neu und übernimmt 1.274 aus der Historie. Das ist rund ein Zehntel der Zeit. Die Historie muss den Lauf überleben: Auf dem eigenen Rechner bleibt sie liegen, in einer Pipeline startet jeder Lauf auf einer frischen Maschine, und die Datei muss eigens zwischengespeichert werden.\n\nDaraus ergeben sich die Regeln für die Reihenfolge, in der du an der Laufzeit drehst: erst der Umfang, dann die Tests, Threads messen statt annehmen, Operatoren nach Nutzen wählen und nicht nach Zeit. Und eine Regel für alle, die solche Zahlen selbst erheben: Vergleiche nur, was auf derselben Maschine lief, und nenne den mittleren Wert mit der Spanne. Eine einzelne Zahl aus einer Pipeline ist eine Anekdote."
+      "title": "Umfang: der größte Hebel",
+      "body": "# Umfang: der größte Hebel\n\nDen Lauf auf ein Paket zu beschränken, ist die wirksamste Maßnahme. Das Paket `list` enthält 10 der 28 Quelldateien.\n\n| Umfang | Mutanten | Sekunden | Gegenüber dem ganzen Projekt |\n|----------------------------|------------------|--------------------------|----------------------------|\n| Ganzes Projekt | 1.347 | 98 (96 bis 101) | Bezugswert |\n| Nur das Paket `list` | 582 | 46 (45 bis 47) | 0,47-fach |\n\nWeniger als die Hälfte der Mutanten, weniger als die Hälfte der Zeit. Die Zeit folgt der Zahl der Mutanten fast geradlinig. In Gradle:\n\n```groovy\npitest {\n    targetClasses = [\"io.github.astrapi69.collection.list.*\"]\n}\n```"
+    },
+    {
+      "id": "ex-tiles-umfang",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "Weniger Mutanten, weniger Zeit",
+      "exercise": {
+        "id": "ex-tiles-umfang",
+        "stable_id": "ex-mxooj9rm00bbz",
+        "type": "word_tiles",
+        "prompt": "Du beschränkst den PIT-Lauf von `silly-collection` auf das Paket `list`. Bilde den Satz, der das Ergebnis zusammenfasst.",
+        "card_ids": [
+          "zielklassen"
+        ],
+        "tiles": [
+          "Weniger",
+          "als",
+          "die",
+          "Hälfte",
+          "der",
+          "Mutanten,",
+          "weniger",
+          "als",
+          "die",
+          "Hälfte",
+          "der",
+          "Zeit."
+        ]
+      }
+    },
+    {
+      "id": "theory-6",
+      "type": "theory",
+      "title": "Inkrementelle Analyse: nur mit Plugin",
+      "body": "# Inkrementelle Analyse: nur mit Plugin\n\nDie verlockendste Abkürzung ist, Ergebnisse früherer Läufe wiederzuverwenden. PIT nennt das inkrementelle Analyse und schaltet sie über `withHistory` ein.\n\nWer das mit PIT 1.30 ohne weitere Vorbereitung versucht, bekommt einen Abbruch:\n\n```text\nHistory has been enabled but no history plugin has been installed/activated.\n```\n\nSeit Version 1.23.0 steckt die Analyse in einem eigenen Plugin. Es ist kostenlos, stammt vom Entwickler von PIT und trägt die Koordinaten `org.pitest:pitest-history-plugin`. Die einzige veröffentlichte Version ist 0.0.1 vom Februar 2026. In Gradle sind es zwei Einträge:\n\n```groovy\npitest {\n    withHistory = true\n}\n\ndependencies {\n    pitest \"org.pitest:pitest-history-plugin:0.0.1\"\n}\n```"
     },
     {
       "id": "ex-cloze-plugin",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-6",
       "title": "Was die Historie braucht",
       "exercise": {
         "id": "ex-cloze-plugin",
         "stable_id": "ex-mxach1i5043xk",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
+        "prompt": "PIT schaltet die inkrementelle Analyse über `withHistory` ein, doch ohne Vorbereitung bricht der Lauf ab. Fülle die Lücke.",
         "card_ids": [
           "inkrementelle-analyse"
         ],
@@ -188,7 +304,8 @@
           {
             "accept": [
               "Plugin"
-            ], "stable_id": "blank-mxach1i5044aw"
+            ],
+            "stable_id": "blank-mxach1i5044aw"
           }
         ],
         "cloze_mode": "select",
@@ -200,9 +317,15 @@
       }
     },
     {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "Drei Läufe im Vergleich",
+      "body": "# Drei Läufe im Vergleich\n\nAm größeren Projekt, mit Gradle, sind drei Läufe nacheinander auf derselben Maschine gemessen:\n\n| Lauf | Analysierte Mutanten | Testläufe | Sekunden | Gegenüber dem ersten Lauf |\n| --- | --- | --- | --- | --- |\n| Erster Lauf, schreibt die Historie | 1.347 | 3.588 | 105 | Bezugswert |\n| Nichts geändert | 0 | 0 | 9 | 0,09-fach |\n| Eine Klasse geändert | 75 | 93 | 14 | 0,13-fach |\n\nNach der Änderung einer Klasse analysiert PIT 75 Mutanten neu und übernimmt 1.274 aus der Historie. Das ist rund ein Zehntel der Zeit. Die Historie muss den Lauf überleben: Auf dem eigenen Rechner bleibt sie liegen, in einer Pipeline startet jeder Lauf auf einer frischen Maschine, und die Datei muss eigens zwischengespeichert werden."
+    },
+    {
       "id": "ex-mc-historie",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "Nach der Änderung",
       "exercise": {
         "id": "ex-mc-historie",
@@ -215,16 +338,54 @@
         "options": [
           {
             "text": "75",
-            "correct": true, "stable_id": "opt-mxach1i504662"
+            "correct": true,
+            "stable_id": "opt-mxach1i504662"
           },
           {
-            "text": "0", "stable_id": "opt-mxach1i5047ok"
+            "text": "0",
+            "stable_id": "opt-mxach1i5047ok"
           },
           {
-            "text": "1.274", "stable_id": "opt-mxach1i5048v4"
+            "text": "1.274",
+            "stable_id": "opt-mxach1i5048v4"
           },
           {
-            "text": "1.347", "stable_id": "opt-mxach1i5049c2"
+            "text": "1.347",
+            "stable_id": "opt-mxach1i5049c2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-8",
+      "type": "theory",
+      "title": "Die Reihenfolge der Stellschrauben",
+      "body": "# Die Reihenfolge der Stellschrauben\n\nDaraus ergeben sich die Regeln für die Reihenfolge, in der du an der Laufzeit drehst: erst der Umfang, dann die Tests, Threads messen statt annehmen, Operatoren nach Nutzen wählen und nicht nach Zeit. Und eine Regel für alle, die solche Zahlen selbst erheben: Vergleiche nur, was auf derselben Maschine lief, und nenne den mittleren Wert mit der Spanne. Eine einzelne Zahl aus einer Pipeline ist eine Anekdote."
+    },
+    {
+      "id": "ex-mc-reihenfolge",
+      "type": "exercise",
+      "theory_ref": "theory-8",
+      "title": "Womit du anfängst",
+      "exercise": {
+        "id": "ex-mc-reihenfolge",
+        "stable_id": "ex-mxooj9rm00cby",
+        "type": "multiple_choice",
+        "prompt": "Ein Mutationslauf dauert dir zu lange, und du willst an der Laufzeit drehen. Mit welcher Stellschraube beginnst du laut Seite?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Mit dem Umfang, danach folgen die Tests",
+            "correct": true, "stable_id": "opt-mxooj9rm00dy7"
+          },
+          {
+            "text": "Mit möglichst vielen Threads", "stable_id": "opt-mxooj9rm00e89"
+          },
+          {
+            "text": "Mit möglichst kleinen Arbeitseinheiten", "stable_id": "opt-mxooj9rm00fnp"
+          },
+          {
+            "text": "Mit den Operatoren, die am schnellsten laufen", "stable_id": "opt-mxooj9rm00gy7"
           }
         ]
       }
@@ -267,16 +428,20 @@
         "options": [
           {
             "text": "Sie liegt weit unter dem Ist-Stand, sodass 20 Prozentpunkte Schaden unbemerkt bleiben",
-            "correct": true, "stable_id": "opt-mxach1i504cv0"
+            "correct": true,
+            "stable_id": "opt-mxach1i504cv0"
           },
           {
-            "text": "Sie misst die Zeilenabdeckung statt der getöteten Mutanten", "stable_id": "opt-mxach1i504d9z"
+            "text": "Sie misst die Zeilenabdeckung statt der getöteten Mutanten",
+            "stable_id": "opt-mxach1i504d9z"
           },
           {
-            "text": "Eine Schwelle kann den Verlust einer Testklasse grundsätzlich nicht bemerken", "stable_id": "opt-mxach1i504e2u"
+            "text": "Eine Schwelle kann den Verlust einer Testklasse grundsätzlich nicht bemerken",
+            "stable_id": "opt-mxach1i504e2u"
           },
           {
-            "text": "Die Pipeline führt den Mutationslauf gar nicht aus", "stable_id": "opt-mxach1i504f32"
+            "text": "Die Pipeline führt den Mutationslauf gar nicht aus",
+            "stable_id": "opt-mxach1i504f32"
           }
         ]
       }
