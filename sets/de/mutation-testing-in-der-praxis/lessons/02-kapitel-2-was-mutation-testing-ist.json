@@ -5,7 +5,7 @@
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
-  "estimated_minutes": 14,
+  "estimated_minutes": 18,
   "cards": [
     {
       "id": "mutationsoperator",
@@ -84,19 +84,53 @@
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "Die drei Regeln und der Ablauf",
-      "body": "# Wann ein Test einen Mutanten tötet\n\nEin Test tötet einen Mutanten nur, wenn drei Dinge zusammenkommen:\n\n1. Er führt die veränderte Stelle aus.\n2. Die Veränderung führt bei seinen Eingabewerten zu einem anderen Ergebnis.\n3. Seine Assertion ist genau genug, um den Unterschied zu bemerken.\n\nCoverage misst nur den ersten Punkt. Mutation Testing misst alle drei. In der Fachliteratur heißen diese Bedingungen Reachability, Infection und Propagation.\n\n# Der Ablauf in vier Schritten\n\n1. **Ausgangslage prüfen.** Die Tests laufen gegen den unveränderten Code. Sie müssen grün sein, sonst lässt sich nichts messen.\n2. **Mutanten erzeugen.** Das Werkzeug geht den Code durch und erzeugt für jede passende Stelle eine Variante. Jeder Mutant enthält genau eine Änderung.\n3. **Tests gegen jeden Mutanten laufen lassen.** Gute Werkzeuge starten nur die Tests, die die veränderte Zeile überhaupt ausführen. Das spart viel Laufzeit.\n4. **Ergebnis festhalten.** Für jeden Mutanten steht am Ende fest, ob er getötet wurde oder überlebt hat.\n\nGenau eine Änderung pro Mutant ist kein Zufall. Nur so kannst du jeden Überlebenden einer konkreten Stelle und einer konkreten Testlücke zuordnen.\n\nEin Mutant erster Ordnung enthält genau eine Veränderung. So arbeiten PIT und die meisten anderen Werkzeuge.\n\nMutationsoperatoren legen fest, welche Veränderungen entstehen. Was kein Operator verändert, wird nicht geprüft."
+      "title": "Wann ein Test einen Mutanten tötet",
+      "body": "# Wann ein Test einen Mutanten tötet\n\nEin Test tötet einen Mutanten nur, wenn drei Dinge zusammenkommen:\n\n1. Er führt die veränderte Stelle aus.\n2. Die Veränderung führt bei seinen Eingabewerten zu einem anderen Ergebnis.\n3. Seine Assertion ist genau genug, um den Unterschied zu bemerken.\n\nCoverage misst nur den ersten Punkt. Mutation Testing misst alle drei. In der Fachliteratur heißen diese Bedingungen Reachability, Infection und Propagation."
+    },
+    {
+      "id": "ex-mc-drei-bedingungen",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Was Coverage von den drei Bedingungen misst",
+      "exercise": {
+        "id": "ex-mc-drei-bedingungen",
+        "stable_id": "ex-mxooj8qr00bqs",
+        "type": "multiple_choice",
+        "prompt": "Ein Test tötet einen Mutanten nur, wenn drei Bedingungen zusammenkommen. Welche davon misst Coverage?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Nur die erste: Der Test führt die veränderte Stelle aus.",
+            "correct": true, "stable_id": "opt-mxooj8qr00ccz"
+          },
+          {
+            "text": "Nur die dritte: Die Assertion ist genau genug, um den Unterschied zu bemerken.", "stable_id": "opt-mxooj8qr00dwi"
+          },
+          {
+            "text": "Die ersten beiden, aber nicht die Assertion.", "stable_id": "opt-mxooj8qr00e5l"
+          },
+          {
+            "text": "Alle drei.", "stable_id": "opt-mxooj8qr00feb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Der Ablauf in vier Schritten",
+      "body": "# Der Ablauf in vier Schritten\n\n1. **Ausgangslage prüfen.** Die Tests laufen gegen den unveränderten Code. Sie müssen grün sein, sonst lässt sich nichts messen.\n2. **Mutanten erzeugen.** Das Werkzeug geht den Code durch und erzeugt für jede passende Stelle eine Variante. Jeder Mutant enthält genau eine Änderung.\n3. **Tests gegen jeden Mutanten laufen lassen.** Gute Werkzeuge starten nur die Tests, die die veränderte Zeile überhaupt ausführen. Das spart viel Laufzeit.\n4. **Ergebnis festhalten.** Für jeden Mutanten steht am Ende fest, ob er getötet wurde oder überlebt hat.\n\nGenau eine Änderung pro Mutant ist kein Zufall. Nur so kannst du jeden Überlebenden einer konkreten Stelle und einer konkreten Testlücke zuordnen.\n\nEin Mutant erster Ordnung enthält genau eine Veränderung. So arbeiten PIT und die meisten anderen Werkzeuge.\n\nMutationsoperatoren legen fest, welche Veränderungen entstehen. Was kein Operator verändert, wird nicht geprüft."
     },
     {
       "id": "ex-cloze-aenderung",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "Eine Änderung pro Mutant",
       "exercise": {
         "id": "ex-cloze-aenderung",
         "stable_id": "ex-mxach1i1007dz",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
+        "prompt": "Es geht um den Ablauf eines Mutation-Testing-Laufs. Fülle die Lücke.",
         "card_ids": [
           "mutant-erster-ordnung"
         ],
@@ -105,7 +139,8 @@
           {
             "accept": [
               "Änderung"
-            ], "stable_id": "blank-mxach1i1008q0"
+            ],
+            "stable_id": "blank-mxach1i1008q0"
           }
         ],
         "cloze_mode": "select",
@@ -119,7 +154,7 @@
     {
       "id": "ex-free-erste-ordnung",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "Ein Begriff",
       "exercise": {
         "id": "ex-free-erste-ordnung",
@@ -143,51 +178,15 @@
       }
     },
     {
-      "id": "theory-2",
-      "type": "theory",
-      "title": "Ein Lauf und seine Zahlen",
-      "body": "# Die vier Schritte am Beispiel\n\nFür den `DiscountCalculator` aus Kapitel 1 lässt sich der Ablauf vollständig nachvollziehen. Die Zahlen stammen aus einem Lauf mit PIT 1.30.2 am Code mit dem ursprünglichen Fehler.\n\nPIT erzeugt vier Mutanten:\n\n| Nr. | Zeile | Veränderung |\n| --- | --- | --- |\n| 1 | Bedingung | Aus `> 0` wird `>= 0` |\n| 2 | Bedingung | Die Bedingung wird umgekehrt |\n| 3 | Rabatt | Statt des Rabatts wird `null` zurückgegeben |\n| 4 | Kein Rabatt | Statt null Euro wird `null` zurückgegeben |\n\nDas Ergebnis:\n\n| Nr. | Ergebnis | Warum |\n| --- | --- | --- |\n| 1 | Überlebt | Kein Test prüft den Wert 100 |\n| 2 | Getötet | Mit umgekehrter Bedingung bekommt die kleine Bestellung Rabatt und die große keinen |\n| 3 | Getötet | Der Test erwartet 20 Euro und bekommt `null` |\n| 4 | Getötet | Der Test erwartet null Euro und bekommt `null` |\n\nInsgesamt hat PIT dafür fünf Testläufe gebraucht. Naiv gerechnet wären es acht gewesen, vier Mutanten mal zwei Tests. Die Ersparnis entsteht in Schritt 3 und dadurch, dass nach dem ersten roten Test Schluss ist.\n\n# Der Mutation Score\n\nAus den Einzelergebnissen entsteht eine Kennzahl:\n\nMutation Score = (getötete Mutanten ÷ alle Mutanten) × 100 %\n\nEin Rechenbeispiel: Ein Lauf erzeugt 200 Mutanten. 150 werden getötet, 30 überleben, 20 sind nicht abgedeckt. Der Mutation Score beträgt 150 von 200, also 75 Prozent.\n\nPIT nennt den Mutation Score in seinem Bericht „Mutation Coverage“ und weist zusätzlich die Teststärke aus, dort „Test Strength“. Sie betrachtet nur die Mutanten, die von Tests überhaupt erreicht werden: 150 von 180, also rund 83 Prozent.\n\nDerselbe Code und dieselben zwei Tests ergeben je nach Einstellung:\n\n| Einstellung | Mutanten | Getötet | Score |\n| --- | --- | --- | --- |\n| Ohne Angabe | 4 | 3 | 75 Prozent |\n| Gruppe STRONGER | 5 | 4 | 80 Prozent |\n\nDie Tests sind in beiden Läufen dieselben. Sie sind in der zweiten Zeile nicht besser geworden. Es ist lediglich ein Mutant hinzugekommen, der leicht zu töten war, und das hebt den Schnitt.\n\n1. **Vergleiche nur Gleiches.** Zwei Scores sind nur vergleichbar, wenn Werkzeug, Version, Operatoren, Ausschlüsse und Umfang übereinstimmen.\n2. **Beobachte die Richtung, nicht den Stand.** Dass der Score einer Klasse von 60 auf 80 Prozent steigt, sagt mehr als die 80 selbst.\n3. **Lies die Liste, nicht die Zahl.** Ein Projekt mit 90 Prozent kann seine Überlebenden genau in der Abrechnung haben. Ein anderes mit 70 Prozent hat sie in Hilfsklassen. Die Zahl allein verrät nicht, welches besser getestet ist."
-    },
-    {
-      "id": "ex-mc-ueberlebender",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "Wer überlebt?",
-      "exercise": {
-        "id": "ex-mc-ueberlebender",
-        "stable_id": "ex-mxach1i100ao1",
-        "type": "multiple_choice",
-        "prompt": "Im Beispiel überlebt Mutant 1, bei dem aus `> 0` ein `>= 0` wird. Warum?",
-        "card_ids": [
-          "mutationsoperator"
-        ],
-        "options": [
-          {
-            "text": "Kein Test prüft den Wert 100.",
-            "correct": true, "stable_id": "opt-mxach1i100bmu"
-          },
-          {
-            "text": "Kein Test führt die Bedingung aus.", "stable_id": "opt-mxach1i100c0x"
-          },
-          {
-            "text": "Der Test mit 200 Euro wird gegen diesen Mutanten rot.", "stable_id": "opt-mxach1i100d3o"
-          },
-          {
-            "text": "Die Zeile hat keine Abdeckung.", "stable_id": "opt-mxach1i100e15"
-          }
-        ]
-      }
-    },
-    {
       "id": "ex-tiles-operatoren",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "Die Mutationsoperatoren",
       "exercise": {
         "id": "ex-tiles-operatoren",
         "stable_id": "ex-mxach1i100flz",
         "type": "word_tiles",
-        "prompt": "Bilde den Satz über die Mutationsoperatoren aus der Zusammenfassung des Kapitels.",
+        "prompt": "Ein Satz erklärt, welche Rolle die Mutationsoperatoren im Ablauf spielen. Bilde diesen Satz.",
         "card_ids": [
           "mutationsoperator"
         ],
@@ -202,9 +201,83 @@
       }
     },
     {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "Die vier Schritte am Beispiel",
+      "body": "# Die vier Schritte am Beispiel\n\nFür den `DiscountCalculator` aus Kapitel 1 lässt sich der Ablauf vollständig nachvollziehen. Die Zahlen stammen aus einem Lauf mit PIT 1.30.2 am Code mit dem ursprünglichen Fehler.\n\nPIT erzeugt vier Mutanten:\n\n| Nr. | Zeile | Veränderung |\n| --- | --- | --- |\n| 1 | Bedingung | Aus `> 0` wird `>= 0` |\n| 2 | Bedingung | Die Bedingung wird umgekehrt |\n| 3 | Rabatt | Statt des Rabatts wird `null` zurückgegeben |\n| 4 | Kein Rabatt | Statt null Euro wird `null` zurückgegeben |\n\nDas Ergebnis:\n\n| Nr. | Ergebnis | Warum |\n| --- | --- | --- |\n| 1 | Überlebt | Kein Test prüft den Wert 100 |\n| 2 | Getötet | Mit umgekehrter Bedingung bekommt die kleine Bestellung Rabatt und die große keinen |\n| 3 | Getötet | Der Test erwartet 20 Euro und bekommt `null` |\n| 4 | Getötet | Der Test erwartet null Euro und bekommt `null` |\n\nInsgesamt hat PIT dafür fünf Testläufe gebraucht. Naiv gerechnet wären es acht gewesen, vier Mutanten mal zwei Tests. Die Ersparnis entsteht in Schritt 3 und dadurch, dass nach dem ersten roten Test Schluss ist."
+    },
+    {
+      "id": "ex-mc-ueberlebender",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Wer überlebt?",
+      "exercise": {
+        "id": "ex-mc-ueberlebender",
+        "stable_id": "ex-mxach1i100ao1",
+        "type": "multiple_choice",
+        "prompt": "Im Beispiel überlebt Mutant 1, bei dem aus `> 0` ein `>= 0` wird. Warum?",
+        "card_ids": [
+          "mutationsoperator"
+        ],
+        "options": [
+          {
+            "text": "Kein Test prüft den Wert 100.",
+            "correct": true,
+            "stable_id": "opt-mxach1i100bmu"
+          },
+          {
+            "text": "Kein Test führt die Bedingung aus.",
+            "stable_id": "opt-mxach1i100c0x"
+          },
+          {
+            "text": "Der Test mit 200 Euro wird gegen diesen Mutanten rot.",
+            "stable_id": "opt-mxach1i100d3o"
+          },
+          {
+            "text": "Die Zeile hat keine Abdeckung.",
+            "stable_id": "opt-mxach1i100e15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-fuenf-testlaeufe",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Fünf Testläufe statt acht",
+      "exercise": {
+        "id": "ex-mc-fuenf-testlaeufe",
+        "stable_id": "ex-mxooj8qr00g72",
+        "type": "multiple_choice",
+        "prompt": "PIT erzeugt für den `DiscountCalculator` vier Mutanten und hat zwei Tests. Warum braucht es nur fünf Testläufe statt acht?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Es startet nur Tests, die die veränderte Zeile ausführen, und hört nach dem ersten roten Test auf.",
+            "correct": true, "stable_id": "opt-mxooj8qr00hj9"
+          },
+          {
+            "text": "Es lässt den überlebenden Mutanten aus.", "stable_id": "opt-mxooj8qr00iz7"
+          },
+          {
+            "text": "Es führt die Tests nur einmal aus und prüft alle Mutanten gleichzeitig.", "stable_id": "opt-mxooj8qr00jc1"
+          },
+          {
+            "text": "Es lässt bei jedem Mutanten zufällig einen Test weg.", "stable_id": "opt-mxooj8qr00knj"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "Der Mutation Score",
+      "body": "# Der Mutation Score\n\nAus den Einzelergebnissen entsteht eine Kennzahl:\n\nMutation Score = (getötete Mutanten ÷ alle Mutanten) × 100 %\n\nEin Rechenbeispiel: Ein Lauf erzeugt 200 Mutanten. 150 werden getötet, 30 überleben, 20 sind nicht abgedeckt. Der Mutation Score beträgt 150 von 200, also 75 Prozent.\n\nPIT nennt den Mutation Score in seinem Bericht „Mutation Coverage“ und weist zusätzlich die Teststärke aus, dort „Test Strength“. Sie betrachtet nur die Mutanten, die von Tests überhaupt erreicht werden: 150 von 180, also rund 83 Prozent."
+    },
+    {
       "id": "ex-mc-score",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-4",
       "title": "Der Score im Rechenbeispiel",
       "exercise": {
         "id": "ex-mc-score",
@@ -218,16 +291,83 @@
         "options": [
           {
             "text": "75 Prozent, also 150 von 200",
-            "correct": true, "stable_id": "opt-mxach1i100h1q"
+            "correct": true,
+            "stable_id": "opt-mxach1i100h1q"
           },
           {
-            "text": "Rund 83 Prozent, also 150 von 180", "stable_id": "opt-mxach1i100i27"
+            "text": "Rund 83 Prozent, also 150 von 180",
+            "stable_id": "opt-mxach1i100i27"
           },
           {
-            "text": "80 Prozent", "stable_id": "opt-mxach1i100jw4"
+            "text": "80 Prozent",
+            "stable_id": "opt-mxach1i100jw4"
           },
           {
-            "text": "67 Prozent", "stable_id": "opt-mxach1i100ky4"
+            "text": "67 Prozent",
+            "stable_id": "opt-mxach1i100ky4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-cloze-score-formel",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "Die Formel des Mutation Score",
+      "exercise": {
+        "id": "ex-cloze-score-formel",
+        "stable_id": "ex-mxooj8qr00lo9",
+        "type": "cloze",
+        "prompt": "Aus den Einzelergebnissen eines Laufs entsteht eine Kennzahl. Fülle die Lücke in ihrer Beschreibung.",
+        "card_ids": [
+          "mutation-coverage"
+        ],
+        "sentence": "Der Mutation Score ist der Anteil der ___ Mutanten an allen Mutanten.",
+        "blanks": [
+          {
+            "accept": [
+              "getöteten"
+            ], "stable_id": "blank-mxooj8qr00mvj"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "überlebenden",
+          "nicht abgedeckten",
+          "äquivalenten"
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "Derselbe Code, ein anderer Score",
+      "body": "# Derselbe Code, ein anderer Score\n\nDerselbe Code und dieselben zwei Tests ergeben je nach Einstellung:\n\n| Einstellung | Mutanten | Getötet | Score |\n| --- | --- | --- | --- |\n| Ohne Angabe | 4 | 3 | 75 Prozent |\n| Gruppe STRONGER | 5 | 4 | 80 Prozent |\n\nDie Tests sind in beiden Läufen dieselben. Sie sind in der zweiten Zeile nicht besser geworden. Es ist lediglich ein Mutant hinzugekommen, der leicht zu töten war, und das hebt den Schnitt.\n\n1. **Vergleiche nur Gleiches.** Zwei Scores sind nur vergleichbar, wenn Werkzeug, Version, Operatoren, Ausschlüsse und Umfang übereinstimmen.\n2. **Beobachte die Richtung, nicht den Stand.** Dass der Score einer Klasse von 60 auf 80 Prozent steigt, sagt mehr als die 80 selbst.\n3. **Lies die Liste, nicht die Zahl.** Ein Projekt mit 90 Prozent kann seine Überlebenden genau in der Abrechnung haben. Ein anderes mit 70 Prozent hat sie in Hilfsklassen. Die Zahl allein verrät nicht, welches besser getestet ist."
+    },
+    {
+      "id": "ex-mc-score-stronger",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "80 statt 75 Prozent",
+      "exercise": {
+        "id": "ex-mc-score-stronger",
+        "stable_id": "ex-mxooj8qr00nt4",
+        "type": "multiple_choice",
+        "prompt": "Der `DiscountCalculator` und seine zwei Tests ergeben ohne Angabe von Operatoren 75 Prozent und mit der Operatorgruppe `STRONGER` 80 Prozent. Warum?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Es ist ein Mutant hinzugekommen, der leicht zu töten war. Die Tests sind nicht besser geworden.",
+            "correct": true, "stable_id": "opt-mxooj8qr00o9d"
+          },
+          {
+            "text": "Die Tests sind mit `STRONGER` besser geworden.", "stable_id": "opt-mxooj8qr00pg1"
+          },
+          {
+            "text": "STRONGER lässt einen schwer zu tötenden Mutanten aus.", "stable_id": "opt-mxooj8qr00qod"
+          },
+          {
+            "text": "PIT hat die Assertions der Tests verschärft.", "stable_id": "opt-mxooj8qr00rb5"
           }
         ]
       }
@@ -274,16 +414,20 @@
         "options": [
           {
             "text": "Die dritte: Die Assertion ist zu grob, um den Unterschied zu bemerken.",
-            "correct": true, "stable_id": "opt-mxach1i100nno"
+            "correct": true,
+            "stable_id": "opt-mxach1i100nno"
           },
           {
-            "text": "Die erste: Der Test führt die veränderte Stelle nicht aus.", "stable_id": "opt-mxach1i100otb"
+            "text": "Die erste: Der Test führt die veränderte Stelle nicht aus.",
+            "stable_id": "opt-mxach1i100otb"
           },
           {
-            "text": "Die zweite: Die Veränderung führt zu keinem anderen Ergebnis.", "stable_id": "opt-mxach1i100psp"
+            "text": "Die zweite: Die Veränderung führt zu keinem anderen Ergebnis.",
+            "stable_id": "opt-mxach1i100psp"
           },
           {
-            "text": "Keine: Der Mutant ist äquivalent.", "stable_id": "opt-mxach1i100qu6"
+            "text": "Keine: Der Mutant ist äquivalent.",
+            "stable_id": "opt-mxach1i100qu6"
           }
         ]
       }

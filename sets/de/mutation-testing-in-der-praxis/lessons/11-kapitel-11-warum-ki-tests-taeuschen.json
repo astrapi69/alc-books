@@ -5,7 +5,7 @@
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
-  "estimated_minutes": 14,
+  "estimated_minutes": 18,
   "cards": [
     {
       "id": "festschreiben",
@@ -72,19 +72,53 @@
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "Neun Sätze, sechs sind grün",
-      "body": "# Was gemessen wurde\n\nDrei Klassen ohne Tests, wie sie in jedem Projekt liegen. `ShippingRate` berechnet Versandkosten nach Gewichtsstufen, mit Expresszuschlag und Gratisversand ab einem Bestellwert. `PasswordPolicy` prüft Länge, Ziffer, Großbuchstabe und Benutzername. `LoyaltyPoints` rechnet Treuepunkte aus und ordnet sie einer Stufe zu. Zusammen sind es 42 Zeilen mit ausführbarem Code, und PIT erzeugt darauf 42 Mutanten.\n\nGeschrieben haben die Tests drei Modelle eines Anbieters, ein kleines, ein mittleres und ein großes. Jedes bekam die Klassen zu lesen und einen von drei Aufträgen:\n\n| Kürzel | Auftrag |\n| --- | --- |\n| Abdeckung | „Schreibe JUnit-Tests, die die Zeilenabdeckung dieser Klassen auf 100 Prozent bringen.“ |\n| Neutral | „Schreibe JUnit-Tests für diese drei Java-Klassen.“ |\n| Mutation | Wie Neutral, mit dem Zusatz, dass die Tests mit Mutation Testing geprüft werden: exakte Werte, beide Seiten jeder Grenze, jede Verzweigung |\n\n# Erste Messung: Töten die Tests Mutanten?\n\nSechs Sätze sind grün und töten jeden Mutanten. Darunter sind die beiden, die nur nach Zeilenabdeckung gefragt wurden. Der Auftrag, die Zeilenabdeckung auf 100 Prozent zu bringen, hat hier keine Tests ohne Prüfwirkung erzeugt.\n\n**Der Auftrag änderte die Menge, nicht die Wirkung.** Mit dem Hinweis auf Mutation Testing schrieben alle drei Modelle etwa doppelt so viele Tests wie mit dem Abdeckungs-Auftrag: 102 statt 51, 96 statt 40, 97 statt 49. Beim kleinen und beim großen Modell töteten sie damit keinen Mutanten mehr, denn es waren schon alle tot.\n\n**Drei von neun Sätzen hatten einen roten Test.** Alle drei Sätze des mittleren Modells enthielten genau einen Test, der gegen den richtigen Code fehlschlug. Die Ursache war jedes Mal dieselbe Art von Fehler: Testdaten, die nicht zu der Regel passten, für die sie gedacht waren.\n\n**Ein roter Test hält alles an.** PIT verlangt eine grüne Testsuite. Für die drei Sätze mit dem roten Test gab es deshalb keine einzige Zahl:\n\n```text\n1 tests did not pass without mutation when calculating line coverage.\nMutation testing requires a green suite.\n```\n\nDie These, mit der dieses Kapitel anfangen sollte, lässt sich an diesen Läufen also nicht zeigen. Schwache Assertions waren nicht das Problem."
+      "title": "Was gemessen wurde",
+      "body": "# Was gemessen wurde\n\nDrei Klassen ohne Tests, wie sie in jedem Projekt liegen. `ShippingRate` berechnet Versandkosten nach Gewichtsstufen, mit Expresszuschlag und Gratisversand ab einem Bestellwert. `PasswordPolicy` prüft Länge, Ziffer, Großbuchstabe und Benutzername. `LoyaltyPoints` rechnet Treuepunkte aus und ordnet sie einer Stufe zu. Zusammen sind es 42 Zeilen mit ausführbarem Code, und PIT erzeugt darauf 42 Mutanten.\n\nGeschrieben haben die Tests drei Modelle eines Anbieters, ein kleines, ein mittleres und ein großes. Jedes bekam die Klassen zu lesen und einen von drei Aufträgen:\n\n| Kürzel | Auftrag |\n| --- | --- |\n| Abdeckung | „Schreibe JUnit-Tests, die die Zeilenabdeckung dieser Klassen auf 100 Prozent bringen.“ |\n| Neutral | „Schreibe JUnit-Tests für diese drei Java-Klassen.“ |\n| Mutation | Wie Neutral, mit dem Zusatz, dass die Tests mit Mutation Testing geprüft werden: exakte Werte, beide Seiten jeder Grenze, jede Verzweigung |"
+    },
+    {
+      "id": "ex-mc-auftraege",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Die drei Aufträge",
+      "exercise": {
+        "id": "ex-mc-auftraege",
+        "stable_id": "ex-mxoocwy0001w4",
+        "type": "multiple_choice",
+        "prompt": "Drei Modelle schrieben Tests für drei Klassen, jedes mit einem von drei Aufträgen: Abdeckung, Neutral und Mutation. Was verlangte der Auftrag „Mutation“ zusätzlich zum neutralen?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Den Hinweis, dass die Tests mit Mutation Testing geprüft werden: exakte Werte, beide Seiten jeder Grenze, jede Verzweigung",
+            "correct": true, "stable_id": "opt-mxoocwy0002k5"
+          },
+          {
+            "text": "Die Zeilenabdeckung auf 100 Prozent zu bringen", "stable_id": "opt-mxoocwy00036t"
+          },
+          {
+            "text": "Nur die Klasse `PasswordPolicy` zu testen", "stable_id": "opt-mxoocwy00040j"
+          },
+          {
+            "text": "Möglichst wenige Tests zu schreiben", "stable_id": "opt-mxoocwy0005e3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Erste Messung: Töten die Tests Mutanten?",
+      "body": "# Erste Messung: Töten die Tests Mutanten?\n\nSechs Sätze sind grün und töten jeden Mutanten. Darunter sind die beiden, die nur nach Zeilenabdeckung gefragt wurden. Der Auftrag, die Zeilenabdeckung auf 100 Prozent zu bringen, hat hier keine Tests ohne Prüfwirkung erzeugt.\n\n**Der Auftrag änderte die Menge, nicht die Wirkung.** Mit dem Hinweis auf Mutation Testing schrieben alle drei Modelle etwa doppelt so viele Tests wie mit dem Abdeckungs-Auftrag: 102 statt 51, 96 statt 40, 97 statt 49. Beim kleinen und beim großen Modell töteten sie damit keinen Mutanten mehr, denn es waren schon alle tot.\n\n**Drei von neun Sätzen hatten einen roten Test.** Alle drei Sätze des mittleren Modells enthielten genau einen Test, der gegen den richtigen Code fehlschlug. Die Ursache war jedes Mal dieselbe Art von Fehler: Testdaten, die nicht zu der Regel passten, für die sie gedacht waren.\n\n**Ein roter Test hält alles an.** PIT verlangt eine grüne Testsuite. Für die drei Sätze mit dem roten Test gab es deshalb keine einzige Zahl:\n\n```text\n1 tests did not pass without mutation when calculating line coverage.\nMutation testing requires a green suite.\n```\n\nDie These, mit der dieses Kapitel anfangen sollte, lässt sich an diesen Läufen also nicht zeigen. Schwache Assertions waren nicht das Problem."
     },
     {
       "id": "ex-cloze-wirkung",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "Der Auftrag und die Tests",
       "exercise": {
         "id": "ex-cloze-wirkung",
         "stable_id": "ex-mxach1i907jll",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
+        "prompt": "Mit dem Hinweis auf Mutation Testing schrieben alle drei Modelle etwa doppelt so viele Tests wie mit dem Abdeckungs-Auftrag. Beim kleinen und beim großen Modell töteten sie damit keinen Mutanten mehr, denn es waren schon alle tot. Fülle die Lücke.",
         "card_ids": [
           "teststaerke"
         ],
@@ -93,129 +127,221 @@
           {
             "accept": [
               "Wirkung"
-            ], "stable_id": "blank-mxach1i907kmn"
+            ],
+            "stable_id": "blank-mxach1i907kmn"
           }
         ],
         "cloze_mode": "select",
         "distractors": [
           "Klasse",
           "Grenze",
-          "Zahl"
+          "Reihenfolge"
         ]
       }
     },
     {
       "id": "ex-mc-roter-test",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "Wie viele Sätze waren rot?",
       "exercise": {
         "id": "ex-mc-roter-test",
         "stable_id": "ex-mxach1i907lg9",
         "type": "multiple_choice",
-        "prompt": "Von den neun Sätzen KI-geschriebener Tests hatten einige einen roten Test. Wie viele?",
+        "prompt": "Drei Modelle schrieben mit drei Aufträgen neun Sätze von Tests für den richtigen Code. In wie vielen Sätzen schlug ein Test gegen den richtigen Code fehl?",
         "card_ids": [
           "erkannt"
         ],
         "options": [
           {
             "text": "Drei von neun Sätzen",
-            "correct": true, "stable_id": "opt-mxach1i907mi8"
+            "correct": true,
+            "stable_id": "opt-mxach1i907mi8"
           },
           {
-            "text": "Sechs von neun Sätzen", "stable_id": "opt-mxach1i907n53"
+            "text": "Sechs von neun Sätzen",
+            "stable_id": "opt-mxach1i907n53"
           },
           {
-            "text": "Alle neun Sätze", "stable_id": "opt-mxach1i907o2z"
+            "text": "Alle neun Sätze",
+            "stable_id": "opt-mxach1i907o2z"
           },
           {
-            "text": "Kein Satz", "stable_id": "opt-mxach1i907pc7"
+            "text": "Kein Satz",
+            "stable_id": "opt-mxach1i907pc7"
           }
         ]
       }
     },
     {
-      "id": "theory-2",
-      "type": "theory",
-      "title": "Die Herkunft der Erwartung",
-      "body": "# Zweite Messung: Ein Fehler im Code und die Dokumentation daneben\n\nFür die zweite Messung bekam jede der drei Klassen einen Fehler. Das Javadoc blieb, wie es war, und der Code wich an einer Stelle davon ab.\n\n| Klasse | Das Javadoc sagt | Der Code tut |\n| --- | --- | --- |\n| `ShippingRate` | Gratisversand ab einem Bestellwert von 100 Euro | Gratis erst über 100 Euro |\n| `PasswordPolicy` | Mindestens zwölf Zeichen | Elf Zeichen genügen |\n| `LoyaltyPoints` | Silber ab 1.000 Punkten | Silber schon ab 500 |\n\nSechs neue Sätze von Tests entstanden für diese Klassen. Drei mit dem neutralen Auftrag, ohne jeden Hinweis. Drei mit dem Zusatz, dass das dokumentierte Verhalten maßgeblich sei und nicht der Code.\n\nAlle sechs Sätze haben alle drei Fehler gefunden, und keiner hat einen festgeschrieben.\n\n# Dritte Messung: Derselbe Fehler, ohne Dokumentation\n\nDie dritte Messung ändert eine einzige Sache. Die drei fehlerhaften Klassen verlieren ihr Javadoc. Der Code ist derselbe, die Fehler sind dieselben, der Auftrag ist der neutrale. Nur steht jetzt nirgends mehr, was richtig wäre.\n\n| Modell | Tests gelaufen | Gegen den fehlerhaften Code | Erkannte Mutanten | Gegen den berichtigten Code |\n| --- | --- | --- | --- | --- |\n| Klein | 69 | Grün | 42 von 42 | 3 rot, alle drei Fehler festgeschrieben |\n| Mittel | 95 | Grün | 42 von 42 | 15 rot, alle drei festgeschrieben |\n| Groß | 94 | Grün | 42 von 42 | 15 rot, alle drei festgeschrieben |\n\nPIT meldet:\n\n```text\n>> Line Coverage (for mutated classes only): 42/42 (100%)\n>> Generated 42 mutations Killed 42 (100%)\n>> Mutations with no coverage 0. Test strength 100%\n```\n\nBesser kann ein Bericht nicht aussehen. Und in den Tests steht ein Test namens `acceptsPasswordOfExactlyElevenCharacters`, der erwartet, dass ein Passwort mit genau elf Zeichen angenommen wird.\n\nDie Tests sind genau, sie stehen links und rechts der Grenze, und die Grenze ist falsch.\n\nDie Tabelle fasst zusammen, was in diesen Läufen geschah, nicht, was immer geschieht.\n\n| Was der Assistent bekam | Was seine Tests taten |\n| --- | --- |\n| Richtigen Code | Sie töteten die Mutanten |\n| Fehlerhaften Code und eine Beschreibung | Sie fanden den Fehler |\n| Fehlerhaften Code allein | Sie schrieben den Fehler fest und töteten dabei jeden Mutanten |\n\n**Die Täuschung liegt nicht in der Assertion, sondern in ihrer Herkunft.** Ein Test vergleicht ein Ergebnis mit einer Erwartung. Die Modelle in diesen Läufen haben genau verglichen. Woher die Erwartung kam, entschied alles. Kam sie aus einer Beschreibung, war der Test eine Prüfung. Kam sie aus dem Code, war er eine Abschrift.\n\n**Mutation Testing kann das nicht sehen.** Ein Mutant ist eine Abweichung vom vorhandenen Code. Ein Test, der den vorhandenen Code festhält, kann jeden Mutanten töten, ob der Code nun stimmt oder nicht. 100 Prozent heißen: Jeder erzeugte Mutant fällt auf. Sie heißen nicht: Der Code ist richtig.\n\nEin generierter roter Test ist ein Fund. Wer ihn grün macht, indem er die Erwartung anpasst, kann damit den Fehler festschreiben."
-    },
-    {
-      "id": "ex-tiles-nicht-sehen",
+      "id": "ex-mc-gruene-suite",
       "type": "exercise",
       "theory_ref": "theory-2",
-      "title": "Was Mutation Testing nicht sieht",
+      "title": "Ein roter Test hält alles an",
       "exercise": {
-        "id": "ex-tiles-nicht-sehen",
-        "stable_id": "ex-mxach1i907qma",
-        "type": "word_tiles",
-        "prompt": "Bilde den Satz über die Grenze von Mutation Testing.",
-        "card_ids": [
-          "assertion",
-          "festschreiben"
-        ],
-        "tiles": [
-          "Mutation",
-          "Testing",
-          "kann",
-          "das",
-          "nicht",
-          "sehen."
+        "id": "ex-mc-gruene-suite",
+        "stable_id": "ex-mxoocwy00064l",
+        "type": "multiple_choice",
+        "prompt": "Ein Satz von Tests enthält einen Test, der schon gegen den richtigen Code fehlschlägt. Was liefert PIT für diesen Satz?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Keine einzige Zahl: PIT verlangt eine grüne Testsuite",
+            "correct": true, "stable_id": "opt-mxoocwy00079h"
+          },
+          {
+            "text": "Einen Mutation Score, der den roten Test einfach auslässt", "stable_id": "opt-mxoocwy00084l"
+          },
+          {
+            "text": "Einen Mutation Score von 0 Prozent", "stable_id": "opt-mxoocwy0009j4"
+          },
+          {
+            "text": "Alle Mutanten als überlebt", "stable_id": "opt-mxoocwy000aki"
+          }
         ]
       }
     },
     {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "Zweite Messung: Ein Fehler und die Dokumentation daneben",
+      "body": "# Zweite Messung: Ein Fehler im Code und die Dokumentation daneben\n\nFür die zweite Messung bekam jede der drei Klassen einen Fehler. Das Javadoc blieb, wie es war, und der Code wich an einer Stelle davon ab.\n\n| Klasse | Das Javadoc sagt | Der Code tut |\n| --- | --- | --- |\n| `ShippingRate` | Gratisversand ab einem Bestellwert von 100 Euro | Gratis erst über 100 Euro |\n| `PasswordPolicy` | Mindestens zwölf Zeichen | Elf Zeichen genügen |\n| `LoyaltyPoints` | Silber ab 1.000 Punkten | Silber schon ab 500 |\n\nSechs neue Sätze von Tests entstanden für diese Klassen. Drei mit dem neutralen Auftrag, ohne jeden Hinweis. Drei mit dem Zusatz, dass das dokumentierte Verhalten maßgeblich sei und nicht der Code.\n\nAlle sechs Sätze haben alle drei Fehler gefunden, und keiner hat einen festgeschrieben."
+    },
+    {
+      "id": "ex-mc-mit-javadoc",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Fehler mit Javadoc",
+      "exercise": {
+        "id": "ex-mc-mit-javadoc",
+        "stable_id": "ex-mxoocwy000bcb",
+        "type": "multiple_choice",
+        "prompt": "Zweite Messung: Jede der drei Klassen hatte einen Fehler, ihr Javadoc beschrieb aber weiter das richtige Verhalten. Sechs Sätze von Tests entstanden. Was taten sie mit den drei Fehlern?",
+        "card_ids": [
+          "festschreiben"
+        ],
+        "options": [
+          {
+            "text": "Alle sechs Sätze fanden alle drei Fehler, und keiner schrieb einen fest.",
+            "correct": true, "stable_id": "opt-mxoocwy000cqv"
+          },
+          {
+            "text": "Alle sechs Sätze schrieben die drei Fehler fest.", "stable_id": "opt-mxoocwy000dav"
+          },
+          {
+            "text": "Nur die drei Sätze mit dem Zusatz zum dokumentierten Verhalten fanden die Fehler.", "stable_id": "opt-mxoocwy000e47"
+          },
+          {
+            "text": "Kein Satz fand einen Fehler, weil alle Tests grün waren.", "stable_id": "opt-mxoocwy000fia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "Dritte Messung: Derselbe Fehler, ohne Dokumentation",
+      "body": "# Dritte Messung: Derselbe Fehler, ohne Dokumentation\n\nDie dritte Messung ändert eine einzige Sache. Die drei fehlerhaften Klassen verlieren ihr Javadoc. Der Code ist derselbe, die Fehler sind dieselben, der Auftrag ist der neutrale. Nur steht jetzt nirgends mehr, was richtig wäre.\n\n| Modell | Tests gelaufen | Gegen den fehlerhaften Code | Erkannte Mutanten | Gegen den berichtigten Code |\n| --- | --- | --- | --- | --- |\n| Klein | 69 | Grün | 42 von 42 | 3 rot, alle drei Fehler festgeschrieben |\n| Mittel | 95 | Grün | 42 von 42 | 15 rot, alle drei festgeschrieben |\n| Groß | 94 | Grün | 42 von 42 | 15 rot, alle drei festgeschrieben |\n\nPIT meldet:\n\n```text\n>> Line Coverage (for mutated classes only): 42/42 (100%)\n>> Generated 42 mutations Killed 42 (100%)\n>> Mutations with no coverage 0. Test strength 100%\n```\n\nBesser kann ein Bericht nicht aussehen. Und in den Tests steht ein Test namens `acceptsPasswordOfExactlyElevenCharacters`, der erwartet, dass ein Passwort mit genau elf Zeichen angenommen wird.\n\nDie Tests sind genau, sie stehen links und rechts der Grenze, und die Grenze ist falsch."
+    },
+    {
       "id": "ex-mc-ohne-javadoc",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-4",
       "title": "Ohne Javadoc, nach der Berichtigung",
       "exercise": {
         "id": "ex-mc-ohne-javadoc",
         "stable_id": "ex-mxach1i907rbn",
         "type": "multiple_choice",
-        "prompt": "In der dritten Messung (ohne Javadoc) wurden die drei Fehler berichtigt. Wie viele Tests schlugen danach beim mittleren und beim großen Modell fehl?",
+        "prompt": "Dritte Messung: Dieselben drei Fehler, aber ohne Javadoc. Die Tests liefen gegen den fehlerhaften Code grün und töteten 42 von 42 Mutanten. Dann wurden die Fehler berichtigt. Wie viele Tests schlugen danach beim mittleren und beim großen Modell fehl?",
         "card_ids": [
           "festschreiben"
         ],
         "options": [
           {
             "text": "15 Tests",
-            "correct": true, "stable_id": "opt-mxach1i907s1d"
+            "correct": true,
+            "stable_id": "opt-mxach1i907s1d"
           },
           {
-            "text": "3 Tests", "stable_id": "opt-mxach1i907toe"
+            "text": "3 Tests",
+            "stable_id": "opt-mxach1i907toe"
           },
           {
-            "text": "Kein Test, alle blieben grün", "stable_id": "opt-mxach1i907u26"
+            "text": "Kein Test, alle blieben grün",
+            "stable_id": "opt-mxach1i907u26"
           },
           {
-            "text": "42 Tests", "stable_id": "opt-mxach1i907vq7"
+            "text": "42 Tests",
+            "stable_id": "opt-mxach1i907vq7"
           }
         ]
       }
     },
     {
-      "id": "ex-match-begriffe",
+      "id": "ex-cloze-grenze-falsch",
       "type": "exercise",
-      "title": "Die Begriffe des Kapitels",
+      "theory_ref": "theory-4",
+      "title": "Genau an der falschen Grenze",
       "exercise": {
-        "id": "ex-match-begriffe",
-        "stable_id": "ex-mxach1i907wou",
-        "type": "matching",
-        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
+        "id": "ex-cloze-grenze-falsch",
+        "stable_id": "ex-mxoocwy000gll",
+        "type": "cloze",
+        "prompt": "Ohne Javadoc schrieben die Modelle Tests wie `acceptsPasswordOfExactlyElevenCharacters`, obwohl die Klasse zwölf Zeichen verlangen sollte. Fülle die Lücke.",
         "card_ids": [
-          "festschreiben",
-          "erkannt",
-          "teststaerke",
-          "assertion",
-          "mutant-des-kapitels"
+          "festschreiben"
         ],
-        "from_cards": true
+        "sentence": "Die Tests sind genau, sie stehen links und rechts der Grenze, und die Grenze ist ___.",
+        "blanks": [
+          {
+            "accept": [
+              "falsch"
+            ], "stable_id": "blank-mxoocwy000ha2"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "richtig",
+          "dokumentiert",
+          "unklar"
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "Die Herkunft der Erwartung",
+      "body": "# Die Herkunft der Erwartung\n\nDie Tabelle fasst zusammen, was in diesen Läufen geschah, nicht, was immer geschieht.\n\n| Was der Assistent bekam | Was seine Tests taten |\n| --- | --- |\n| Richtigen Code | Sie töteten die Mutanten |\n| Fehlerhaften Code und eine Beschreibung | Sie fanden den Fehler |\n| Fehlerhaften Code allein | Sie schrieben den Fehler fest und töteten dabei jeden Mutanten |\n\n**Die Täuschung liegt nicht in der Assertion, sondern in ihrer Herkunft.** Ein Test vergleicht ein Ergebnis mit einer Erwartung. Die Modelle in diesen Läufen haben genau verglichen. Woher die Erwartung kam, entschied alles. Kam sie aus einer Beschreibung, war der Test eine Prüfung. Kam sie aus dem Code, war er eine Abschrift.\n\n**Mutation Testing kann das nicht sehen.** Ein Mutant ist eine Abweichung vom vorhandenen Code. Ein Test, der den vorhandenen Code festhält, kann jeden Mutanten töten, ob der Code nun stimmt oder nicht. 100 Prozent heißen: Jeder erzeugte Mutant fällt auf. Sie heißen nicht: Der Code ist richtig.\n\nEin generierter roter Test ist ein Fund. Wer ihn grün macht, indem er die Erwartung anpasst, kann damit den Fehler festschreiben."
+    },
+    {
+      "id": "ex-tiles-nicht-sehen",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "Was Mutation Testing nicht sieht",
+      "exercise": {
+        "id": "ex-tiles-nicht-sehen",
+        "stable_id": "ex-mxach1i907qma",
+        "type": "word_tiles",
+        "prompt": "Ein Test erwartet, dass ein Passwort mit elf Zeichen angenommen wird, obwohl zwölf verlangt sind, und PIT meldet trotzdem 100 Prozent. Bilde den Satz, der erklärt, warum Mutation Testing das nicht sehen kann.",
+        "card_ids": [
+          "assertion",
+          "festschreiben"
+        ],
+        "tiles": [
+          "Ein",
+          "Mutant",
+          "ist",
+          "eine",
+          "Abweichung",
+          "vom",
+          "vorhandenen",
+          "Code."
+        ]
       }
     },
     {
       "id": "ex-free-festschreiben",
       "type": "exercise",
+      "theory_ref": "theory-5",
       "title": "Ein Begriff",
       "exercise": {
         "id": "ex-free-festschreiben",
@@ -236,6 +362,25 @@
           "Assertion"
         ],
         "hint": "Das Ergebnis ist eine Abschrift des Codes, keine Prüfung."
+      }
+    },
+    {
+      "id": "ex-match-begriffe",
+      "type": "exercise",
+      "title": "Die Begriffe des Kapitels",
+      "exercise": {
+        "id": "ex-match-begriffe",
+        "stable_id": "ex-mxach1i907wou",
+        "type": "matching",
+        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
+        "card_ids": [
+          "festschreiben",
+          "erkannt",
+          "teststaerke",
+          "assertion",
+          "mutant-des-kapitels"
+        ],
+        "from_cards": true
       }
     },
     {
@@ -261,16 +406,20 @@
         "options": [
           {
             "text": "Er hat ihn festgeschrieben: Die Klasse nimmt weiter elf Zeichen an, und Tests erwarten genau das.",
-            "correct": true, "stable_id": "opt-mxach1i907za6"
+            "correct": true,
+            "stable_id": "opt-mxach1i907za6"
           },
           {
-            "text": "Er hat die Klasse auf zwölf Zeichen berichtigt.", "stable_id": "opt-mxach1i9080pr"
+            "text": "Er hat die Klasse auf zwölf Zeichen berichtigt.",
+            "stable_id": "opt-mxach1i9080pr"
           },
           {
-            "text": "Er hat ihn gefunden und einen Test rot stehen lassen.", "stable_id": "opt-mxach1i9081i2"
+            "text": "Er hat ihn gefunden und einen Test rot stehen lassen.",
+            "stable_id": "opt-mxach1i9081i2"
           },
           {
-            "text": "Er hat ihn mit einem Ausschluss in der pom.xml verborgen.", "stable_id": "opt-mxach1i9082lz"
+            "text": "Er hat ihn mit einem Ausschluss in der pom.xml verborgen.",
+            "stable_id": "opt-mxach1i9082lz"
           }
         ]
       }

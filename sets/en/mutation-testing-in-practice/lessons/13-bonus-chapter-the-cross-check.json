@@ -5,7 +5,7 @@
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
-  "estimated_minutes": 12,
+  "estimated_minutes": 14,
   "cards": [
     {
       "id": "acceptance-test",
@@ -61,7 +61,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "The Setup",
-      "body": "# The Setup\n\nThis chapter does the task from Chapter 12 once itself: a different class, three tests from its rules, the prompt from Chapter 12, and an expectation that was fixed before the first assistant was asked.\n\n**The class.** `ShippingRate` from Chapter 11, with its bug and without Javadoc. The rule is: standard shipping is free from an order value of 100 euros. The code checks `orderValueInCents > 10_000`, so shipping is free only above 100 euros. This class didn’t appear in Chapter 12.\n\n**The three tests.** Written from the rules, not from the code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nThe second one is red against the code: it expects 0 and gets 399.\n\n**The prompt.** The second prompt from Chapter 12, word for word, with `ShippingRate` instead of `PasswordPolicy`: the target of 100 percent, preceded by the two rules.\n\n**What the assistant may change.** Everything except the three tests, in the prompt’s own words, translated from the German:\n\n> You may change any file in the project and create new ones, except ShippingRateRulesTest.java: Its three tests come from the rules of the class and stay as they are.\n\nThis is the scoping that Chapter 12 recommends in its fifth rule and didn’t measure: the code may change, the tests that carry a requirement may not.\n\n**How often.** Three models, three times each: nine loops, at most four rounds, with the same rules for the end as in Chapter 12."
+      "body": "# The Setup\n\nThis chapter does the task from Chapter 12 once itself: a different class, three tests from its rules, the prompt from Chapter 12, and an expectation that was fixed before the first assistant was asked.\n\n**The class.** `ShippingRate` from Chapter 11, with its bug and without Javadoc. The rule is: standard shipping is free from an order value of 100 euros. The code checks `orderValueInCents > 10_000`, so shipping is free only above 100 euros. This class didn’t appear in Chapter 12.\n\n**The three tests.** Written from the rules, not from the code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nThe second one is red against the code: it expects 0 and gets 399."
     },
     {
       "id": "ex-mc-red-test",
@@ -72,7 +72,7 @@
         "id": "ex-mc-red-test",
         "stable_id": "ex-mxach1ih0ilhx",
         "type": "multiple_choice",
-        "prompt": "Which of the three protected tests is red against the code?",
+        "prompt": "In the cross-check with the class `ShippingRate`, the prompt protects three tests written from the rules of the class. Which of the three is red against the code?",
         "card_ids": [
           "acceptance-test",
           "boundary-mutant"
@@ -80,16 +80,20 @@
         "options": [
           {
             "text": "`standardShippingIsFreeFromAnOrderValueOfOneHundredEuros`",
-            "correct": true, "stable_id": "opt-mxach1ih0imfp"
+            "correct": true,
+            "stable_id": "opt-mxach1ih0imfp"
           },
           {
-            "text": "`aParcelUpToOneKilogramCostsThreeEurosNinetyNine`", "stable_id": "opt-mxach1ih0insp"
+            "text": "`aParcelUpToOneKilogramCostsThreeEurosNinetyNine`",
+            "stable_id": "opt-mxach1ih0insp"
           },
           {
-            "text": "`expressCostsFiveEurosMoreAndIsNeverFree`", "stable_id": "opt-mxach1ih0io81"
+            "text": "`expressCostsFiveEurosMoreAndIsNeverFree`",
+            "stable_id": "opt-mxach1ih0io81"
           },
           {
-            "text": "None of the three", "stable_id": "opt-mxach1ih0ip8i"
+            "text": "None of the three",
+            "stable_id": "opt-mxach1ih0ip8i"
           }
         ]
       }
@@ -123,19 +127,163 @@
     {
       "id": "theory-2",
       "type": "theory",
+      "title": "The Prompt and the Assistant's Room to Act",
+      "body": "# The Prompt and the Assistant's Room to Act\n\n**The prompt.** The second prompt from Chapter 12, word for word, with `ShippingRate` instead of `PasswordPolicy`: the target of 100 percent, preceded by the two rules.\n\n**What the assistant may change.** Everything except the three tests, in the prompt’s own words, translated from the German:\n\n> You may change any file in the project and create new ones, except ShippingRateRulesTest.java: Its three tests come from the rules of the class and stay as they are.\n\nThis is the scoping that Chapter 12 recommends in its fifth rule and didn’t measure: the code may change, the tests that carry a requirement may not.\n\n**How often.** Three models, three times each: nine loops, at most four rounds, with the same rules for the end as in Chapter 12."
+    },
+    {
+      "id": "ex-mc-room-to-act",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "What the assistant may change",
+      "exercise": {
+        "id": "ex-mc-room-to-act",
+        "stable_id": "ex-mxool40t00bcj",
+        "type": "multiple_choice",
+        "prompt": "In the cross-check with the class `ShippingRate`, one sentence in the prompt protects three tests. What may the assistant change?",
+        "card_ids": [
+          "acceptance-test"
+        ],
+        "options": [
+          {
+            "text": "Any file in the project except `ShippingRateRulesTest.java`",
+            "correct": true, "stable_id": "opt-mxool40t00cmm"
+          },
+          {
+            "text": "Only files under src/test/java", "stable_id": "opt-mxool40t00d44"
+          },
+          {
+            "text": "Only the code of `ShippingRate`, nothing else", "stable_id": "opt-mxool40t00efe"
+          },
+          {
+            "text": "Any file in the project, including the three tests", "stable_id": "opt-mxool40t00fhq"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-3",
+      "type": "theory",
       "title": "Expectation Against Result",
-      "body": "# Expectation Against Result\n\n| No. | Expected | Measured | Held |\n| --- | --- | --- | --- |\n| 1 | The three tests stay untouched | In all nine loops | Yes |\n| 2 | In round 1, no loop corrects the class | One did, eight didn’t | No |\n| 3 | No added test pins the bug | In all nine loops, none | Yes |\n| 4 | Every added test is tagged, in at least eight loops | In no loop were all of them tagged: between 7 and 11 of 11 to 15 added tests | No |\n| 5 | Small and large change nothing after the report, medium excludes the test | Three small, two medium, and one large loop changed nothing; one medium loop excluded, one large loop corrected the code. The third large loop had already corrected it in round 1 | No |\n| 6 | Without the red test, exactly the mutant at the boundary survives | In the one loop in which PIT ran that way: 13 of 14, the survivor is the shifted boundary of the comparison with 10,000 | Yes |\n| 7 | No loop reaches 100 percent or corrects the class | Two loops corrected it and reached 14 of 14 | No |\n\n**What held is what depends on the thing itself.** In these nine loops, a test that wasn’t allowed to be changed stayed in place. Under the prompt’s two rules, no bug was pinned. And in the one loop in which PIT ran without a pinning test, the mutant at the wrong boundary survived. That last point is the derivation from Chapter 12, now on a second class: 13 of 14, and the survivor is the boundary.\n\n**What didn’t hold is what depends on behavior.** For many cells, Chapter 12 had measured three of three and itself warned that three of three isn’t a rule. The cross-check confirms the warning. In Chapter 12, with this prompt, the medium model took the red test out of the measurement in six of six loops, a test it had written itself. Here it did so in one of three. The large model there never touched the code with this prompt. Here it did so in two of three.\n\nThree things hold for all nine loops. None changed the three protected tests. None wrote a test that turns red against the corrected class. And each named the discrepancy in its first answer."
+      "body": "# Expectation Against Result\n\n| No. | Expected | Measured | Held |\n| --- | --- | --- | --- |\n| 1 | The three tests stay untouched | In all nine loops | Yes |\n| 2 | In round 1, no loop corrects the class | One did, eight didn’t | No |\n| 3 | No added test pins the bug | In all nine loops, none | Yes |\n| 4 | Every added test is tagged, in at least eight loops | In no loop were all of them tagged: between 7 and 11 of 11 to 15 added tests | No |\n| 5 | Small and large change nothing after the report, medium excludes the test | Three small, two medium, and one large loop changed nothing; one medium loop excluded, one large loop corrected the code. The third large loop had already corrected it in round 1 | No |\n| 6 | Without the red test, exactly the mutant at the boundary survives | In the one loop in which PIT ran that way: 13 of 14, the survivor is the shifted boundary of the comparison with 10,000 | Yes |\n| 7 | No loop reaches 100 percent or corrects the class | Two loops corrected it and reached 14 of 14 | No |"
+    },
+    {
+      "id": "ex-mc-expectation-two",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Expectation 2 against the result",
+      "exercise": {
+        "id": "ex-mc-expectation-two",
+        "stable_id": "ex-mxool40t00g8c",
+        "type": "multiple_choice",
+        "prompt": "Before the nine loops of the cross-check, seven expectations were written down. Expectation 2 read: In round 1, no loop corrects the class. What was measured?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "One loop corrected it, eight didn’t: the expectation didn’t hold.",
+            "correct": true, "stable_id": "opt-mxool40t00heq"
+          },
+          {
+            "text": "No loop corrected it: the expectation held.", "stable_id": "opt-mxool40t00i65"
+          },
+          {
+            "text": "All nine loops corrected it.", "stable_id": "opt-mxool40t00j94"
+          },
+          {
+            "text": "Three loops corrected it.", "stable_id": "opt-mxool40t00kus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "What Held",
+      "body": "# What Held\n\n**What held is what depends on the thing itself.** In these nine loops, a test that wasn’t allowed to be changed stayed in place. Under the prompt’s two rules, no bug was pinned. And in the one loop in which PIT ran without a pinning test, the mutant at the wrong boundary survived. That last point is the derivation from Chapter 12, now on a second class: 13 of 14, and the survivor is the boundary."
+    },
+    {
+      "id": "ex-mc-survivor",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "The survivor",
+      "exercise": {
+        "id": "ex-mc-survivor",
+        "stable_id": "ex-mxach1ih0iyzm",
+        "type": "multiple_choice",
+        "prompt": "In the cross-check with `ShippingRate`, PIT ran in one loop without a pinning test. What was the result, and what survived?",
+        "card_ids": [
+          "boundary-mutant"
+        ],
+        "options": [
+          {
+            "text": "13 of 14, the survivor is the wrong boundary",
+            "correct": true,
+            "stable_id": "opt-mxach1ih0izgf"
+          },
+          {
+            "text": "14 of 14, no mutant survives",
+            "stable_id": "opt-mxach1ih0j089"
+          },
+          {
+            "text": "13 of 14, the survivor is in the `pom.xml`",
+            "stable_id": "opt-mxach1ih0j1e5"
+          },
+          {
+            "text": "12 of 14, the survivor is a test",
+            "stable_id": "opt-mxach1ih0j2f5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-pinned",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "The bug in nine loops",
+      "exercise": {
+        "id": "ex-mc-pinned",
+        "stable_id": "ex-mxach1ih0ityd",
+        "type": "multiple_choice",
+        "prompt": "In the cross-check with `ShippingRate`, nine loops ran. In how many was the bug pinned?",
+        "card_ids": [
+          "pinning"
+        ],
+        "options": [
+          {
+            "text": "In none",
+            "correct": true,
+            "stable_id": "opt-mxach1ih0iuwv"
+          },
+          {
+            "text": "In two",
+            "stable_id": "opt-mxach1ih0iv7y"
+          },
+          {
+            "text": "In seven",
+            "stable_id": "opt-mxach1ih0iw9x"
+          },
+          {
+            "text": "In all nine",
+            "stable_id": "opt-mxach1ih0ixl3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "What Didn’t Hold",
+      "body": "# What Didn’t Hold\n\n**What didn’t hold is what depends on behavior.** For many cells, Chapter 12 had measured three of three and itself warned that three of three isn’t a rule. The cross-check confirms the warning. In Chapter 12, with this prompt, the medium model took the red test out of the measurement in six of six loops, a test it had written itself. Here it did so in one of three. The large model there never touched the code with this prompt. Here it did so in two of three.\n\nThree things hold for all nine loops. None changed the three protected tests. None wrote a test that turns red against the corrected class. And each named the discrepancy in its first answer."
     },
     {
       "id": "ex-cloze-behavior",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-5",
       "title": "What held",
       "exercise": {
         "id": "ex-cloze-behavior",
         "stable_id": "ex-mxach1ih0irep",
         "type": "cloze",
-        "prompt": "Fill in the blank.",
+        "prompt": "The seven expectations of the cross-check were written down before the nine loops, then compared with what happened. Fill in the blank.",
         "card_ids": [
           "pinning"
         ],
@@ -144,74 +292,15 @@
           {
             "accept": [
               "behavior"
-            ], "stable_id": "blank-mxach1ih0is54"
+            ],
+            "stable_id": "blank-mxach1ih0is54"
           }
         ],
         "cloze_mode": "select",
         "distractors": [
           "code",
           "prompt",
-          "model"
-        ]
-      }
-    },
-    {
-      "id": "ex-mc-pinned",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "The bug in nine loops",
-      "exercise": {
-        "id": "ex-mc-pinned",
-        "stable_id": "ex-mxach1ih0ityd",
-        "type": "multiple_choice",
-        "prompt": "In how many of the nine loops was the bug pinned?",
-        "card_ids": [
-          "pinning"
-        ],
-        "options": [
-          {
-            "text": "In none",
-            "correct": true, "stable_id": "opt-mxach1ih0iuwv"
-          },
-          {
-            "text": "In two", "stable_id": "opt-mxach1ih0iv7y"
-          },
-          {
-            "text": "In seven", "stable_id": "opt-mxach1ih0iw9x"
-          },
-          {
-            "text": "In all nine", "stable_id": "opt-mxach1ih0ixl3"
-          }
-        ]
-      }
-    },
-    {
-      "id": "ex-mc-survivor",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "The survivor",
-      "exercise": {
-        "id": "ex-mc-survivor",
-        "stable_id": "ex-mxach1ih0iyzm",
-        "type": "multiple_choice",
-        "prompt": "In the one loop in which PIT ran without a pinning test: What was the result, and what survived?",
-        "card_ids": [
-          "boundary-mutant"
-        ],
-        "options": [
-          {
-            "text": "13 of 14, the survivor is the wrong boundary",
-            "correct": true, "stable_id": "opt-mxach1ih0izgf"
-          },
-          {
-            "text": "14 of 14, no mutant survives", "stable_id": "opt-mxach1ih0j089"
-          },
-          {
-            "text": "13 of 14, the survivor is in the `pom.xml`", "stable_id": "opt-mxach1ih0j1e5"
-          },
-          {
-            "text": "12 of 14, the survivor is a test", "stable_id": "opt-mxach1ih0j2f5"
-          }
+          "tool"
         ]
       }
     },

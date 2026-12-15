@@ -5,7 +5,7 @@
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
-  "estimated_minutes": 14,
+  "estimated_minutes": 18,
   "cards": [
     {
       "id": "mutation-operator",
@@ -84,19 +84,53 @@
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "The three rules and the process",
-      "body": "# When a Test Kills a Mutant\n\nA test kills a mutant only if three things come together:\n\n1. It executes the changed location.\n2. With its input values, the change produces a different result.\n3. Its assertion is precise enough to notice the difference.\n\nCoverage measures only the first point. Mutation testing measures all three. In the research literature, these conditions are called reachability, infection, and propagation.\n\n# The Process in Four Steps\n\n1. **Check the baseline.** The tests run against the unchanged code. They have to be green. Otherwise nothing can be measured.\n2. **Generate mutants.** The tool goes through the code and generates a variant for every suitable location. Each mutant contains exactly one change.\n3. **Run the tests against each mutant.** Good tools start only the tests that execute the changed line at all. That saves a lot of run time.\n4. **Record the result.** In the end, it's settled for every mutant whether it was killed or survived.\n\nExactly one change per mutant is not an accident. Only then can you tie each survivor to a specific location and a specific test gap.\n\nA first-order mutant contains exactly one change. That's how PIT and most other tools work.\n\nMutation operators determine which changes occur. What no operator changes isn't checked."
+      "title": "When a Test Kills a Mutant",
+      "body": "# When a Test Kills a Mutant\n\nA test kills a mutant only if three things come together:\n\n1. It executes the changed location.\n2. With its input values, the change produces a different result.\n3. Its assertion is precise enough to notice the difference.\n\nCoverage measures only the first point. Mutation testing measures all three. In the research literature, these conditions are called reachability, infection, and propagation."
+    },
+    {
+      "id": "ex-mc-three-conditions",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "What coverage measures of the three conditions",
+      "exercise": {
+        "id": "ex-mc-three-conditions",
+        "stable_id": "ex-mxooj8qs00s06",
+        "type": "multiple_choice",
+        "prompt": "A test kills a mutant only if three conditions come together. Which of them does coverage measure?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Only the first: The test executes the changed location.",
+            "correct": true, "stable_id": "opt-mxooj8qs00t7g"
+          },
+          {
+            "text": "Only the third: The assertion is precise enough to notice the difference.", "stable_id": "opt-mxooj8qs00ube"
+          },
+          {
+            "text": "The first two, but not the assertion.", "stable_id": "opt-mxooj8qs00vnf"
+          },
+          {
+            "text": "All three.", "stable_id": "opt-mxooj8qs00wlu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "The Process in Four Steps",
+      "body": "# The Process in Four Steps\n\n1. **Check the baseline.** The tests run against the unchanged code. They have to be green. Otherwise nothing can be measured.\n2. **Generate mutants.** The tool goes through the code and generates a variant for every suitable location. Each mutant contains exactly one change.\n3. **Run the tests against each mutant.** Good tools start only the tests that execute the changed line at all. That saves a lot of run time.\n4. **Record the result.** In the end, it's settled for every mutant whether it was killed or survived.\n\nExactly one change per mutant is not an accident. Only then can you tie each survivor to a specific location and a specific test gap.\n\nA first-order mutant contains exactly one change. That's how PIT and most other tools work.\n\nMutation operators determine which changes occur. What no operator changes isn't checked."
     },
     {
       "id": "ex-cloze-change",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "One change per mutant",
       "exercise": {
         "id": "ex-cloze-change",
         "stable_id": "ex-mxach1ia09rbh",
         "type": "cloze",
-        "prompt": "Fill in the blank.",
+        "prompt": "This is about the process of a mutation testing run. Fill in the blank.",
         "card_ids": [
           "first-order-mutant"
         ],
@@ -105,7 +139,8 @@
           {
             "accept": [
               "change"
-            ], "stable_id": "blank-mxach1ia09sbk"
+            ],
+            "stable_id": "blank-mxach1ia09sbk"
           }
         ],
         "cloze_mode": "select",
@@ -119,7 +154,7 @@
     {
       "id": "ex-free-first-order",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "One term",
       "exercise": {
         "id": "ex-free-first-order",
@@ -143,51 +178,15 @@
       }
     },
     {
-      "id": "theory-2",
-      "type": "theory",
-      "title": "A run and its numbers",
-      "body": "# The Four Steps in an Example\n\nFor the `DiscountCalculator` from Chapter 1, you can follow the process in full. The numbers come from a run with PIT 1.30.2 on the code with the original error.\n\nPIT generates four mutants:\n\n| No. | Line | Change |\n| --- | --- | --- |\n| 1 | Condition | `> 0` becomes `>= 0` |\n| 2 | Condition | The condition is negated |\n| 3 | Discount | `null` is returned instead of the discount |\n| 4 | No discount | Instead of zero euros, `null` is returned |\n\nThe result:\n\n| No. | Result | Why |\n| --- | --- | --- |\n| 1 | Survived | No test checks the value 100 |\n| 2 | Killed | With the condition negated, the small order gets a discount and the large one doesn't |\n| 3 | Killed | The test expects 20 euros and gets `null` |\n| 4 | Killed | The test expects zero euros and gets `null` |\n\nIn total, PIT needed five test runs for this. Calculated naively, it would have been eight, four mutants times two tests. The saving comes from Step 3 and from stopping after the first red test.\n\n# The Mutation Score\n\nThe individual results add up to a metric:\n\nMutation score = (killed mutants ÷ all mutants) × 100%\n\nA worked example: A run generates 200 mutants. 150 are killed, 30 survive, 20 are not covered. The mutation score is 150 of 200, so 75 percent.\n\nPIT calls the mutation score “Mutation Coverage” in its report and additionally shows the test strength, there “Test Strength.” It looks only at the mutants that tests reach at all: 150 of 180, so about 83 percent.\n\nThe same code and the same two tests yield the following, depending on the setting:\n\n| Setting | Mutants | Killed | Score |\n| --- | --- | --- | --- |\n| No setting | 4 | 3 | 75 percent |\n| Group STRONGER | 5 | 4 | 80 percent |\n\nThe tests are the same in both runs. They haven't gotten better in the second row. The only change is one added mutant that was easy to kill, and that raises the average.\n\n1. **Compare only like with like.** Two scores are comparable only if tool, version, operators, exclusions, and scope match.\n2. **Watch the direction, not the level.** A class's score rising from 60 to 80 percent says more than the 80 itself.\n3. **Read the list, not the number.** A project with 90 percent can have its survivors right in the billing code. Another with 70 percent has them in helper classes. The number alone doesn't reveal which is better tested."
-    },
-    {
-      "id": "ex-mc-survivor",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "Who survives?",
-      "exercise": {
-        "id": "ex-mc-survivor",
-        "stable_id": "ex-mxach1ia09uq0",
-        "type": "multiple_choice",
-        "prompt": "In the example, mutant 1 survives, where `> 0` becomes `>= 0`. Why?",
-        "card_ids": [
-          "mutation-operator"
-        ],
-        "options": [
-          {
-            "text": "No test checks the value 100.",
-            "correct": true, "stable_id": "opt-mxach1ia09v0y"
-          },
-          {
-            "text": "No test executes the condition.", "stable_id": "opt-mxach1ia09w9f"
-          },
-          {
-            "text": "The test with 200 euros turns red against this mutant.", "stable_id": "opt-mxach1ia09xxb"
-          },
-          {
-            "text": "The line has no coverage.", "stable_id": "opt-mxach1ia09ylc"
-          }
-        ]
-      }
-    },
-    {
       "id": "ex-tiles-operators",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "The mutation operators",
       "exercise": {
         "id": "ex-tiles-operators",
         "stable_id": "ex-mxach1ia09z4k",
         "type": "word_tiles",
-        "prompt": "Build the sentence about mutation operators from the chapter's summary.",
+        "prompt": "One sentence explains the role the mutation operators play in the process. Build that sentence.",
         "card_ids": [
           "mutation-operator"
         ],
@@ -202,9 +201,83 @@
       }
     },
     {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "The Four Steps in an Example",
+      "body": "# The Four Steps in an Example\n\nFor the `DiscountCalculator` from Chapter 1, you can follow the process in full. The numbers come from a run with PIT 1.30.2 on the code with the original error.\n\nPIT generates four mutants:\n\n| No. | Line | Change |\n| --- | --- | --- |\n| 1 | Condition | `> 0` becomes `>= 0` |\n| 2 | Condition | The condition is negated |\n| 3 | Discount | `null` is returned instead of the discount |\n| 4 | No discount | Instead of zero euros, `null` is returned |\n\nThe result:\n\n| No. | Result | Why |\n| --- | --- | --- |\n| 1 | Survived | No test checks the value 100 |\n| 2 | Killed | With the condition negated, the small order gets a discount and the large one doesn't |\n| 3 | Killed | The test expects 20 euros and gets `null` |\n| 4 | Killed | The test expects zero euros and gets `null` |\n\nIn total, PIT needed five test runs for this. Calculated naively, it would have been eight, four mutants times two tests. The saving comes from Step 3 and from stopping after the first red test."
+    },
+    {
+      "id": "ex-mc-survivor",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Who survives?",
+      "exercise": {
+        "id": "ex-mc-survivor",
+        "stable_id": "ex-mxach1ia09uq0",
+        "type": "multiple_choice",
+        "prompt": "In the example, mutant 1 survives, where `> 0` becomes `>= 0`. Why?",
+        "card_ids": [
+          "mutation-operator"
+        ],
+        "options": [
+          {
+            "text": "No test checks the value 100.",
+            "correct": true,
+            "stable_id": "opt-mxach1ia09v0y"
+          },
+          {
+            "text": "No test executes the condition.",
+            "stable_id": "opt-mxach1ia09w9f"
+          },
+          {
+            "text": "The test with 200 euros turns red against this mutant.",
+            "stable_id": "opt-mxach1ia09xxb"
+          },
+          {
+            "text": "The line has no coverage.",
+            "stable_id": "opt-mxach1ia09ylc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-five-test-runs",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Five test runs instead of eight",
+      "exercise": {
+        "id": "ex-mc-five-test-runs",
+        "stable_id": "ex-mxooj8qs00xpd",
+        "type": "multiple_choice",
+        "prompt": "For the `DiscountCalculator`, PIT generates four mutants and there are two tests. Why does it need only five test runs instead of eight?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "It starts only the tests that execute the changed line, and it stops after the first red test.",
+            "correct": true, "stable_id": "opt-mxooj8qs00yry"
+          },
+          {
+            "text": "It leaves out the surviving mutant.", "stable_id": "opt-mxooj8qs00zr1"
+          },
+          {
+            "text": "It runs the tests only once and checks all mutants at the same time.", "stable_id": "opt-mxooj8qs0109k"
+          },
+          {
+            "text": "It drops one test at random for each mutant.", "stable_id": "opt-mxooj8qs011mq"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "The Mutation Score",
+      "body": "# The Mutation Score\n\nThe individual results add up to a metric:\n\nMutation score = (killed mutants ÷ all mutants) × 100%\n\nA worked example: A run generates 200 mutants. 150 are killed, 30 survive, 20 are not covered. The mutation score is 150 of 200, so 75 percent.\n\nPIT calls the mutation score “Mutation Coverage” in its report and additionally shows the test strength, there “Test Strength.” It looks only at the mutants that tests reach at all: 150 of 180, so about 83 percent."
+    },
+    {
       "id": "ex-mc-score",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-4",
       "title": "The score in the worked example",
       "exercise": {
         "id": "ex-mc-score",
@@ -218,16 +291,83 @@
         "options": [
           {
             "text": "75 percent, so 150 of 200",
-            "correct": true, "stable_id": "opt-mxach1ia0a1lx"
+            "correct": true,
+            "stable_id": "opt-mxach1ia0a1lx"
           },
           {
-            "text": "About 83 percent, so 150 of 180", "stable_id": "opt-mxach1ia0a29q"
+            "text": "About 83 percent, so 150 of 180",
+            "stable_id": "opt-mxach1ia0a29q"
           },
           {
-            "text": "80 percent", "stable_id": "opt-mxach1ia0a3cz"
+            "text": "80 percent",
+            "stable_id": "opt-mxach1ia0a3cz"
           },
           {
-            "text": "67 percent", "stable_id": "opt-mxach1ia0a46r"
+            "text": "67 percent",
+            "stable_id": "opt-mxach1ia0a46r"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-cloze-score-formula",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "The formula of the mutation score",
+      "exercise": {
+        "id": "ex-cloze-score-formula",
+        "stable_id": "ex-mxooj8qs012jw",
+        "type": "cloze",
+        "prompt": "The individual results of a run add up to a metric. Fill in the blank in its description.",
+        "card_ids": [
+          "mutation-coverage"
+        ],
+        "sentence": "The mutation score is the share of ___ mutants among all mutants.",
+        "blanks": [
+          {
+            "accept": [
+              "killed"
+            ], "stable_id": "blank-mxooj8qs0131v"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "surviving",
+          "uncovered",
+          "equivalent"
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "The Same Code, a Different Score",
+      "body": "# The Same Code, a Different Score\n\nThe same code and the same two tests yield the following, depending on the setting:\n\n| Setting | Mutants | Killed | Score |\n| --- | --- | --- | --- |\n| No setting | 4 | 3 | 75 percent |\n| Group STRONGER | 5 | 4 | 80 percent |\n\nThe tests are the same in both runs. They haven't gotten better in the second row. The only change is one added mutant that was easy to kill, and that raises the average.\n\n1. **Compare only like with like.** Two scores are comparable only if tool, version, operators, exclusions, and scope match.\n2. **Watch the direction, not the level.** A class's score rising from 60 to 80 percent says more than the 80 itself.\n3. **Read the list, not the number.** A project with 90 percent can have its survivors right in the billing code. Another with 70 percent has them in helper classes. The number alone doesn't reveal which is better tested."
+    },
+    {
+      "id": "ex-mc-score-stronger",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "80 instead of 75 percent",
+      "exercise": {
+        "id": "ex-mc-score-stronger",
+        "stable_id": "ex-mxooj8qs014k8",
+        "type": "multiple_choice",
+        "prompt": "The `DiscountCalculator` and its two tests yield 75 percent without any operators specified and 80 percent with the operator group `STRONGER`. Why?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "One mutant was added that was easy to kill. The tests haven't gotten better.",
+            "correct": true, "stable_id": "opt-mxooj8qs015mi"
+          },
+          {
+            "text": "The tests got better with `STRONGER`.", "stable_id": "opt-mxooj8qs016ry"
+          },
+          {
+            "text": "STRONGER leaves out a mutant that is hard to kill.", "stable_id": "opt-mxooj8qs017xx"
+          },
+          {
+            "text": "PIT made the assertions of the tests stricter.", "stable_id": "opt-mxooj8qs018ne"
           }
         ]
       }
@@ -274,16 +414,20 @@
         "options": [
           {
             "text": "The third: The assertion is too coarse to notice the difference.",
-            "correct": true, "stable_id": "opt-mxach1ia0a7js"
+            "correct": true,
+            "stable_id": "opt-mxach1ia0a7js"
           },
           {
-            "text": "The first: The test does not execute the changed location.", "stable_id": "opt-mxach1ia0a8ke"
+            "text": "The first: The test does not execute the changed location.",
+            "stable_id": "opt-mxach1ia0a8ke"
           },
           {
-            "text": "The second: The change produces no different result.", "stable_id": "opt-mxach1ia0a9vy"
+            "text": "The second: The change produces no different result.",
+            "stable_id": "opt-mxach1ia0a9vy"
           },
           {
-            "text": "None: The mutant is equivalent.", "stable_id": "opt-mxach1ia0aa22"
+            "text": "None: The mutant is equivalent.",
+            "stable_id": "opt-mxach1ia0aa22"
           }
         ]
       }

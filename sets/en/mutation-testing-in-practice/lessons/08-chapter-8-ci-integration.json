@@ -5,7 +5,7 @@
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
-  "estimated_minutes": 14,
+  "estimated_minutes": 30,
   "cards": [
     {
       "id": "threshold",
@@ -84,19 +84,53 @@
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "The Pipeline and Four Thresholds",
-      "body": "# The Run in the Pipeline\n\nThe simplest pipeline consists of three steps: run the tests, run PIT, keep the report. This is what the core looks like in the companion project, in GitHub Actions and slightly shortened here:\n\n```yaml\njobs:\n  pit:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-java@v6\n        with:\n          distribution: temurin\n          java-version: \"21\"\n          cache: maven\n      - name: Unit tests\n        run: mvn -B -ntp test\n      - name: Mutation testing with PIT\n        run: >-\n          mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage\n          -DoutputFormats=HTML,XML\n      - name: Upload PIT report\n        if: always()\n        uses: actions/upload-artifact@v7\n        with:\n          name: pit-report\n          path: target/pit-reports\n```\n\nThree details matter more than they look.\n\n**The tests run beforehand as a step of their own.** PIT requires a green test suite. If a test fails, it aborts before the first mutant is created. A separate step before it shows you right away whether the problem is a red test or a mutant.\n\n**The report is always kept.** The `if: always()` makes sure the report is uploaded even when a threshold fails the build. PIT writes the report before it checks the threshold. The red run is exactly the one whose report you want to read.\n\n**Add XML.** The HTML report is for you, the XML file for everything that happens automatically after the run. The ratchet further down reads it.\n\nThe run starts on every pull request and on every push to the main branch. Whether that makes sense on every push depends on the run time. Chapter 7 measured it for a project with 1,347 mutants: a little over a minute. At ten times the size, you would limit the full run to the main branch and check only what changed in the pull request.\n\n## Four Thresholds, Two Kinds of Damage\n\nFor Maven, PIT knows four thresholds that fail the build.\n\n| Parameter | The build fails when |\n| --- | --- |\n| `mutationThreshold` | the share of detected mutants is below the value |\n| `testStrengthThreshold` | the test strength is below the value, that is, the share among the mutants with coverage |\n| `coverageThreshold` | the line coverage is below the value |\n| `maxSurviving` | more mutants remain undetected than the value allows |\n\nWhich of them works as a guard? The companion project played through two typical kinds of damage. In the first, a test class disappears. In the second, the test class stays, but the test with the good values is deleted, and what remains is the one with the quantity 1 from Chapter 6.\n\n| Threshold | Test class deleted | Test weakened |\n| --- | --- | --- |\n| State after the damage | 13 of 15 detected, test strength 100, lines 20 of 22 | 14 of 15 detected, test strength 93, lines 22 of 22 |\n| `mutationThreshold` 80 | Green | Green |\n| `mutationThreshold` 95 | Red | Red |\n| `testStrengthThreshold` 95 | Green | Red |\n| `coverageThreshold` 100 | Red | Green |\n| `maxSurviving` 0 | Red | Red |\n\nThe table has three lessons.\n\n**Test strength doesn't notice deleted tests.** It counts only mutants that a test reaches. If the test disappears, the mutants disappear from the calculation, and the test strength stays at 100 percent. As the only threshold, it is unsuitable.\n\n**Line coverage doesn't notice weakened tests.** This is the coverage lie from Chapter 1, this time as a pipeline rule. The weak test executes the line, so the coverage is complete.\n\n**Only two rules notice both:** a `mutationThreshold` just below the current level, and `maxSurviving`. The messages are unambiguous:\n\n```text\nMutation score of 87 is below threshold of 95\nHad 2 surviving mutants, but only 0 survivors allowed\n```\n\n`maxSurviving` also counts mutants without coverage. The name says “surviving,” but what is meant is “not detected.”\n\nWhich of the two to use depends on the project. `maxSurviving` is the sharper rule because it counts in absolute numbers: a single new survivor turns the build red, no matter how large the project is. With a percentage threshold, a single mutant in a large project disappears in the rounding. In return, you have to adjust `maxSurviving` as soon as you have accepted a survivor as equivalent."
+      "title": "The Run in the Pipeline",
+      "body": "# The Run in the Pipeline\n\nThe simplest pipeline consists of three steps: run the tests, run PIT, keep the report. This is what the core looks like in the companion project, in GitHub Actions and slightly shortened here:\n\n```yaml\njobs:\n  pit:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-java@v6\n        with:\n          distribution: temurin\n          java-version: \"21\"\n          cache: maven\n      - name: Unit tests\n        run: mvn -B -ntp test\n      - name: Mutation testing with PIT\n        run: >-\n          mvn -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage\n          -DoutputFormats=HTML,XML\n      - name: Upload PIT report\n        if: always()\n        uses: actions/upload-artifact@v7\n        with:\n          name: pit-report\n          path: target/pit-reports\n```"
+    },
+    {
+      "id": "ex-mc-three-steps",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "The simplest pipeline",
+      "exercise": {
+        "id": "ex-mc-three-steps",
+        "stable_id": "ex-mxoolnlu01pn8",
+        "type": "multiple_choice",
+        "prompt": "A team wants to add PIT to its pipeline in GitHub Actions. What three steps does the simplest pipeline consist of?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Run the tests, run PIT, keep the report",
+            "correct": true, "stable_id": "opt-mxoolnlu01q6n"
+          },
+          {
+            "text": "Run PIT, switch off the tests, delete the threshold", "stable_id": "opt-mxoolnlu01roq"
+          },
+          {
+            "text": "Format the code, run PIT, build a release", "stable_id": "opt-mxoolnlu01s0y"
+          },
+          {
+            "text": "Run only PIT, without tests and without a report", "stable_id": "opt-mxoolnlu01tf7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Three Details of the Pipeline",
+      "body": "# Three Details of the Pipeline\n\nThree details matter more than they look.\n\n**The tests run beforehand as a step of their own.** PIT requires a green test suite. If a test fails, it aborts before the first mutant is created. A separate step before it shows you right away whether the problem is a red test or a mutant.\n\n**The report is always kept.** The `if: always()` makes sure the report is uploaded even when a threshold fails the build. PIT writes the report before it checks the threshold. The red run is exactly the one whose report you want to read.\n\n**Add XML.** The HTML report is for you, the XML file for everything that happens automatically after the run. The ratchet further down reads it.\n\nThe run starts on every pull request and on every push to the main branch. Whether that makes sense on every push depends on the run time. Chapter 7 measured it for a project with 1,347 mutants: a little over a minute. At ten times the size, you would limit the full run to the main branch and check only what changed in the pull request."
     },
     {
       "id": "ex-cloze-report",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "The report and the threshold",
       "exercise": {
         "id": "ex-cloze-report",
         "stable_id": "ex-mxach1ie0e63h",
         "type": "cloze",
-        "prompt": "Fill in the blank.",
+        "prompt": "In the pipeline, the report is uploaded with `if: always()` even when the build fails. Fill in the blank.",
         "card_ids": [
           "threshold"
         ],
@@ -105,7 +139,8 @@
           {
             "accept": [
               "threshold"
-            ], "stable_id": "blank-mxach1ie0e7ik"
+            ],
+            "stable_id": "blank-mxach1ie0e7ik"
           }
         ],
         "cloze_mode": "select",
@@ -117,9 +152,86 @@
       }
     },
     {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "Four Thresholds, Two Kinds of Damage",
+      "body": "# Four Thresholds, Two Kinds of Damage\n\nFor Maven, PIT knows four thresholds that fail the build.\n\n| Parameter | The build fails when |\n| --- | --- |\n| `mutationThreshold` | the share of detected mutants is below the value |\n| `testStrengthThreshold` | the test strength is below the value, that is, the share among the mutants with coverage |\n| `coverageThreshold` | the line coverage is below the value |\n| `maxSurviving` | more mutants remain undetected than the value allows |"
+    },
+    {
+      "id": "ex-mc-parameter",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Which parameter?",
+      "exercise": {
+        "id": "ex-mc-parameter",
+        "stable_id": "ex-mxoolnlu01u5a",
+        "type": "multiple_choice",
+        "prompt": "A team wants the build to fail as soon as the test strength falls below a value. Which PIT parameter for Maven does it set?",
+        "card_ids": [
+          "threshold",
+          "test-strength"
+        ],
+        "options": [
+          {
+            "text": "`testStrengthThreshold`",
+            "correct": true, "stable_id": "opt-mxoolnlu01v82"
+          },
+          {
+            "text": "`mutationThreshold`", "stable_id": "opt-mxoolnlu01w7d"
+          },
+          {
+            "text": "`coverageThreshold`", "stable_id": "opt-mxoolnlu01xsb"
+          },
+          {
+            "text": "`maxSurviving`", "stable_id": "opt-mxoolnlu01ybe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "Two Kinds of Damage in the Companion Project",
+      "body": "# Two Kinds of Damage in the Companion Project\n\nWhich of them works as a guard? The companion project played through two typical kinds of damage. In the first, a test class disappears. In the second, the test class stays, but the test with the good values is deleted, and what remains is the one with the quantity 1 from Chapter 6.\n\n| Threshold | Test class deleted | Test weakened |\n| --- | --- | --- |\n| State after the damage | 13 of 15 detected, test strength 100, lines 20 of 22 | 14 of 15 detected, test strength 93, lines 22 of 22 |\n| `mutationThreshold` 80 | Green | Green |\n| `mutationThreshold` 95 | Red | Red |\n| `testStrengthThreshold` 95 | Green | Red |\n| `coverageThreshold` 100 | Red | Green |\n| `maxSurviving` 0 | Red | Red |"
+    },
+    {
+      "id": "ex-mc-damage-state",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "The state after the damage",
+      "exercise": {
+        "id": "ex-mc-damage-state",
+        "stable_id": "ex-mxoolnlu01zvt",
+        "type": "multiple_choice",
+        "prompt": "In the companion project, a whole test class disappears in one kind of damage. In what state is the project afterward?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "13 of 15 detected, test strength 100, lines 20 of 22",
+            "correct": true, "stable_id": "opt-mxoolnlu020bt"
+          },
+          {
+            "text": "14 of 15 detected, test strength 93, lines 22 of 22", "stable_id": "opt-mxoolnlu0218f"
+          },
+          {
+            "text": "13 of 15 detected, test strength 93, lines 22 of 22", "stable_id": "opt-mxoolnlu022m5"
+          },
+          {
+            "text": "14 of 15 detected, test strength 100, lines 20 of 22", "stable_id": "opt-mxoolnlu023f5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "What the Damage Shows",
+      "body": "# What the Damage Shows\n\nThe table has three lessons.\n\n**Test strength doesn't notice deleted tests.** It counts only mutants that a test reaches. If the test disappears, the mutants disappear from the calculation, and the test strength stays at 100 percent. As the only threshold, it is unsuitable.\n\n**Line coverage doesn't notice weakened tests.** This is the coverage lie from Chapter 1, this time as a pipeline rule. The weak test executes the line, so the coverage is complete."
+    },
+    {
       "id": "ex-mc-test-strength",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-5",
       "title": "A test class disappears",
       "exercise": {
         "id": "ex-mc-test-strength",
@@ -133,16 +245,20 @@
         "options": [
           {
             "text": "`testStrengthThreshold` 95",
-            "correct": true, "stable_id": "opt-mxach1ie0e9os"
+            "correct": true,
+            "stable_id": "opt-mxach1ie0e9os"
           },
           {
-            "text": "`mutationThreshold` 95", "stable_id": "opt-mxach1ie0eauo"
+            "text": "`mutationThreshold` 95",
+            "stable_id": "opt-mxach1ie0eauo"
           },
           {
-            "text": "`coverageThreshold` 100", "stable_id": "opt-mxach1ie0ebue"
+            "text": "`coverageThreshold` 100",
+            "stable_id": "opt-mxach1ie0ebue"
           },
           {
-            "text": "`maxSurviving` 0", "stable_id": "opt-mxach1ie0ecuc"
+            "text": "`maxSurviving` 0",
+            "stable_id": "opt-mxach1ie0ecuc"
           }
         ]
       }
@@ -150,7 +266,7 @@
     {
       "id": "ex-mc-line-coverage",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-5",
       "title": "A test gets weaker",
       "exercise": {
         "id": "ex-mc-line-coverage",
@@ -163,30 +279,70 @@
         "options": [
           {
             "text": "`coverageThreshold` 100",
-            "correct": true, "stable_id": "opt-mxach1ie0eeug"
+            "correct": true,
+            "stable_id": "opt-mxach1ie0eeug"
           },
           {
-            "text": "`mutationThreshold` 95", "stable_id": "opt-mxach1ie0efe4"
+            "text": "`mutationThreshold` 95",
+            "stable_id": "opt-mxach1ie0efe4"
           },
           {
-            "text": "`testStrengthThreshold` 95", "stable_id": "opt-mxach1ie0egsa"
+            "text": "`testStrengthThreshold` 95",
+            "stable_id": "opt-mxach1ie0egsa"
           },
           {
-            "text": "`maxSurviving` 0", "stable_id": "opt-mxach1ie0ehr3"
+            "text": "`maxSurviving` 0",
+            "stable_id": "opt-mxach1ie0ehr3"
           }
         ]
       }
     },
     {
-      "id": "theory-2",
+      "id": "theory-6",
       "type": "theory",
-      "title": "The Ratchet and Changed Code",
-      "body": "# The Ratchet\n\nBoth rules compare with a fixed number. Someone has to maintain the number, and it doesn't say which mutant newly survives. The alternative compares with a list: the mutants that were detected at the last accepted state. The rule is then: what was detected before has to stay detected. The principle is called a ratchet because it moves in only one direction.\n\nIn the companion project, the list is a file `mutation-baseline.txt` in the repository. It contains one line per detected mutant, for example these two:\n\n```text\n...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\n...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\n```\n\nAfter the run, a script of about 120 lines reads the XML report and compares it with the file. If the test class `PriceCalculatorTest` is missing, it reports:\n\n```text\nreport: 13 of 15 mutants detected (87%)\nmutation-baseline.txt: 15 detected mutants\nno longer detected: ...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\nno longer detected: ...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 2 no longer detected, 0 gone from the report, 0 new and detected\n```\n\nWith the weakened test, it is one line, that of the Math mutant. In both cases, the step ends with an error.\n\nThat is the difference from the threshold. The threshold says “87 is less than 95.” The ratchet says which two mutants were still dying yesterday.\n\nThe cross-check is part of the picture. If new code arrives with a good test, three new mutants appear, all detected. Even then, the check fails:\n\n```text\nreport: 18 of 18 mutants detected (100%)\nmutation-baseline.txt: 15 detected mutants\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer addition with subtraction\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer multiplication with division\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 0 no longer detected, 0 gone from the report, 3 new and detected\n```\n\nThat is intentional. The check demands that the file match the run. The pull request rewrites the file, the three lines show up as additions in the diff, and the check is green. The same holds in the other direction: whoever deletes a test and updates the file has removed lines in the diff. The file doesn't make the loss impossible. It makes it visible, and right where someone is looking anyway.\n\nYou have to decide three things for this.\n\n1. **Where the baseline lives.** In the companion project, it lives in the repository, as a text file with the detected mutants and not as a whole report. The alternative is an artifact: the run on the main branch keeps its XML file, and the run in the pull request downloads it. The file in the repository needs no connection between two runs, and every change to it shows in the diff. So that nobody has to start PIT locally, the run prints the rewritten file after a failed check and keeps it as an artifact.\n2. **Whether an addition also fails the check.** In the companion project, yes. The milder variant fails only on losses and merely lists new mutants. Then the file goes stale, and new code is protected only once someone updates it by hand.\n3. **What a mutant is recognized by.** The script takes class, method, operator, and description, but not the line number. Otherwise, every mutant in moved code would look new. A renamed method therefore appears twice: the check reports its old lines as gone, its new ones, where detected, as an addition.\n\nOne limit remains. The file contains only detected mutants. New code without a test produces mutants that were never detected, and the ratchet says nothing about them. That stays a matter for the threshold. The ratchet doesn't replace it, it complements it.\n\n## Checking Only Changed Code\n\nChapter 3 announced it: the most effective way to get mutation testing into a pipeline is to mutate only what changed. PIT used to have its own Maven goal for this. Since version 1.18.0, it no longer exists. The Maven plugin of 1.30.2 knows four goals: `mutationCoverage`, `report`, and two for aggregated reports. PIT's developer offers the Git integration in the commercial Arcmutate.\n\nTwo free ways remain, and both are measured.\n\n### The Changed Classes as the Target\n\nGit knows which files have changed, and `targetClasses` takes a list of classes. All that's missing in between is a translation from paths to class names. In the companion project, a script of twenty lines does that:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nmvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\"\n```\n\nMeasured on a change that adds a method to one class:\n\n| Run | Mutants | Seconds |\n| --- | --- | --- |\n| Whole project | 18 | 11 |\n| Only the changed class | 5 | 5 |\n\nWith 18 mutants, the gain is small because Maven's startup dominates the run. The ratio of mutants shows what matters. Chapter 7 measured that the time follows the number of mutants.\n\nThis approach has a gap, and it is a fundamental one. The mutants of the changed classes are checked. Whoever changes or deletes only a test changes no production class, and the run has nothing to do. The damage from the solution above would go unnoticed. That is why this approach always needs a full run on the main branch.\n\n### The History in the Cache\n\nThe second way is the incremental analysis from Chapter 7. PIT remembers in a file what it has already checked and, on the next run, analyzes only what has changed. In a pipeline, every run starts on a fresh machine. So the file has to be kept between runs. GitHub Actions has a cache for that.\n\nOne of the projects this book measures on, the library `silly-collection`, does it this way. The excerpt leaves out the pinning of the action to a fixed commit:\n\n```yaml\n- name: PIT history of this pull request\n  if: ${{ github.event_name == 'pull_request' }}\n  uses: actions/cache@v6\n  with:\n    path: build/pitHistory.txt\n    key: pit-history-pr-${{ github.event.pull_request.number }}-${{ github.sha }}\n    restore-keys: |\n      pit-history-pr-${{ github.event.pull_request.number }}-\n```\n\nMeasured on 1,347 mutants: the first run of a pull request took 80 seconds. The repetition took all mutants from the history and needed 8.\n\nTwo decisions are packed into these few lines.\n\n**The history belongs to the pull request.** The key contains its number. A pull request reads only what it wrote itself. Its first run is therefore always a full one.\n\n**The main branch never reads a history.** The condition limits the step to pull requests. The number a release depends on always comes from a full run. A faulty history can make a pull request look too good, but never a release.\n\n### What the History Overlooks\n\nThe question remains whether the history notices when someone damages the tests. The companion project measured this, with Maven and, for this experiment, extended by five small classes and their tests. A first run writes the history: 27 of 28 mutants detected. Then, per row, exactly one change follows, and after it two runs on the same machine, a full one and one that reads the history. If the two reports differ, the history has taken over a result that is no longer correct.\n\n| The one change | Full run | Run with history |\n| --- | --- | --- |\n| None | 27 of 28 detected | 27, same |\n| A test class deleted | 25 | 25, same |\n| One test deleted from a test class | 26 | 26, same |\n| New test class that kills a survivor | 28 | 28, same |\n| The assertion lives in a helper class, and only that one gets weaker | 25 | 27, two mutants killed wrongly |\n| A called class returns a different boundary value | 26 | 27, one killed wrongly |\n| The test class deleted whose tests triggered two timeouts | 22 | 24, both timeouts taken over |\n| Only one test deleted from this test class | 24 | 25, one timeout taken over |\n\nThe table has three lessons.\n\n**The history notices what happens to the test class itself, except for earlier timeouts.** A deleted test class, a deleted test, a new test class: in these three cases, the run with history matched the full one mutant for mutant. The mutants concerned had been killed in the first run or had survived.\n\n**Around the next corner, it is blind.** In the fifth row of the table, the test calls a helper class that does the comparing for it. If only the helper class gets weaker, the test class stays identical byte for byte, and the history takes over “killed.” The same happens when it is not the mutated class that changes but a class that it calls. The source code explains it: PIT detects a change by a hash over the class, its superclass, and its outer class. What a class calls doesn't go in. PIT's documentation doesn't hide this. It calls the incremental analysis experimental and the assumption about dependencies “currently unproven.”\n\n**An earlier timeout stays put.** If a mutant ran into the time limit in the first run, the history takes over the result as long as the mutated class is unchanged. It doesn't look at the tests in doing so. In the experiment, two mutants still counted as detected although their test class was deleted and the full run reported them with no coverage at all.\n\nAll discrepancies go in the same direction: the run with history looks better than the full one. A pull request can thus look greener than it is. That is why the two decisions from above count double. The history is a shortcut for the pull request, and the full run on the main branch remains the yardstick.\n\n## In Brief\n\n- A threshold far below the current level doesn't protect against decay. Set it just below.\n- Test strength doesn't notice deleted tests, line coverage doesn't notice weakened ones. `mutationThreshold` and `maxSurviving` notice both.\n- A ratchet compares with the previous state, here a file in the repository, and names the mutants that no longer die.\n- Checking only changed code works for free via `targetClasses` from the Git diff or via the history in the cache. The full run on the main branch remains necessary.\n- The history notices changes to the test class itself if the mutant had been killed or had survived before. It overlooks a weakened helper class, a changed called class, and an earlier timeout.\n- PIT requires a green test suite. A flaky test also stops the mutation run."
+      "title": "Two Rules That Notice Both",
+      "body": "# Two Rules That Notice Both\n\n**Only two rules notice both:** a `mutationThreshold` just below the current level, and `maxSurviving`. The messages are unambiguous:\n\n```text\nMutation score of 87 is below threshold of 95\nHad 2 surviving mutants, but only 0 survivors allowed\n```\n\n`maxSurviving` also counts mutants without coverage. The name says “surviving,” but what is meant is “not detected.”\n\nWhich of the two to use depends on the project. `maxSurviving` is the sharper rule because it counts in absolute numbers: a single new survivor turns the build red, no matter how large the project is. With a percentage threshold, a single mutant in a large project disappears in the rounding. In return, you have to adjust `maxSurviving` as soon as you have accepted a survivor as equivalent."
+    },
+    {
+      "id": "ex-mc-max-surviving-counts",
+      "type": "exercise",
+      "theory_ref": "theory-6",
+      "title": "What maxSurviving counts",
+      "exercise": {
+        "id": "ex-mc-max-surviving-counts",
+        "stable_id": "ex-mxoolnlu0246n",
+        "type": "multiple_choice",
+        "prompt": "The threshold `maxSurviving` has “surviving” in its name. What else does it count besides the surviving mutants?",
+        "card_ids": [
+          "threshold"
+        ],
+        "options": [
+          {
+            "text": "Also mutants without coverage: what is meant is “not detected”",
+            "correct": true, "stable_id": "opt-mxoolnlu025mk"
+          },
+          {
+            "text": "Only mutants that a test reaches", "stable_id": "opt-mxoolnlu0263e"
+          },
+          {
+            "text": "The lines that no test executes", "stable_id": "opt-mxoolnlu02742"
+          },
+          {
+            "text": "Only mutants that newly arise in a pull request", "stable_id": "opt-mxoolnlu028n6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "The Ratchet",
+      "body": "# The Ratchet\n\nBoth rules compare with a fixed number. Someone has to maintain the number, and it doesn't say which mutant newly survives. The alternative compares with a list: the mutants that were detected at the last accepted state. The rule is then: what was detected before has to stay detected. The principle is called a ratchet because it moves in only one direction.\n\nIn the companion project, the list is a file `mutation-baseline.txt` in the repository. It contains one line per detected mutant, for example these two:\n\n```text\n...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\n...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\n```"
     },
     {
       "id": "ex-free-ratchet",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "The rule with the list",
       "exercise": {
         "id": "ex-free-ratchet",
@@ -211,24 +367,23 @@
     {
       "id": "ex-tiles-ratchet",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "The name of the ratchet",
       "exercise": {
         "id": "ex-tiles-ratchet",
         "stable_id": "ex-mxach1ie0ejqe",
         "type": "word_tiles",
-        "prompt": "Build the sentence that explains where the ratchet gets its name.",
+        "prompt": "The ratchet is a rule of the pipeline that compares with a list of detected mutants. Build the sentence that explains where it gets its name.",
         "card_ids": [
           "ratchet",
           "baseline-file"
         ],
         "tiles": [
           "The",
-          "principle",
-          "is",
-          "called",
-          "a",
           "ratchet",
+          "is",
+          "so",
+          "called",
           "because",
           "it",
           "moves",
@@ -238,44 +393,434 @@
           "direction."
         ],
         "accept_orderings": [
-          [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9, 11, 12]
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            8,
+            10,
+            11
+          ]
         ]
       }
     },
     {
-      "id": "ex-cloze-main-branch",
+      "id": "theory-8",
+      "type": "theory",
+      "title": "What the Ratchet Reports",
+      "body": "# What the Ratchet Reports\n\nAfter the run, a script of about 120 lines reads the XML report and compares it with the file. If the test class `PriceCalculatorTest` is missing, it reports:\n\n```text\nreport: 13 of 15 mutants detected (87%)\nmutation-baseline.txt: 15 detected mutants\nno longer detected: ...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\nno longer detected: ...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 2 no longer detected, 0 gone from the report, 0 new and detected\n```\n\nWith the weakened test, it is one line, that of the Math mutant. In both cases, the step ends with an error.\n\nThat is the difference from the threshold. The threshold says “87 is less than 95.” The ratchet says which two mutants were still dying yesterday."
+    },
+    {
+      "id": "ex-tiles-report",
       "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "The yardstick",
+      "theory_ref": "theory-8",
+      "title": "What the ratchet reports",
       "exercise": {
-        "id": "ex-cloze-main-branch",
-        "stable_id": "ex-mxach1ie0ekkz",
-        "type": "cloze",
-        "prompt": "Fill in the blank.",
+        "id": "ex-tiles-report",
+        "stable_id": "ex-mxoolnlu029s3",
+        "type": "word_tiles",
+        "prompt": "A threshold only says “87 is less than 95.” Build the sentence that says what the ratchet reports instead when a test class is missing.",
         "card_ids": [
-          "incremental-analysis"
+          "ratchet"
         ],
-        "sentence": "The history is a shortcut for the pull request, and the full run on the ___ remains the yardstick.",
+        "tiles": [
+          "The",
+          "ratchet",
+          "says",
+          "which",
+          "two",
+          "mutants",
+          "were",
+          "still",
+          "dying",
+          "yesterday."
+        ]
+      }
+    },
+    {
+      "id": "theory-9",
+      "type": "theory",
+      "title": "The Cross-Check",
+      "body": "# The Cross-Check\n\nThe cross-check is part of the picture. If new code arrives with a good test, three new mutants appear, all detected. Even then, the check fails:\n\n```text\nreport: 18 of 18 mutants detected (100%)\nmutation-baseline.txt: 15 detected mutants\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer addition with subtraction\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer multiplication with division\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 0 no longer detected, 0 gone from the report, 3 new and detected\n```\n\nThat is intentional. The check demands that the file match the run. The pull request rewrites the file, the three lines show up as additions in the diff, and the check is green. The same holds in the other direction: whoever deletes a test and updates the file has removed lines in the diff. The file doesn't make the loss impossible. It makes it visible, and right where someone is looking anyway."
+    },
+    {
+      "id": "ex-mc-cross-check",
+      "type": "exercise",
+      "theory_ref": "theory-9",
+      "title": "New code, good tests",
+      "exercise": {
+        "id": "ex-mc-cross-check",
+        "stable_id": "ex-mxoolnlu02afd",
+        "type": "multiple_choice",
+        "prompt": "New code arrives with a good test: three new mutants appear, all detected, and the baseline file doesn't know them yet. What does the ratchet check in the companion project do?",
+        "card_ids": [
+          "ratchet",
+          "baseline-file"
+        ],
+        "options": [
+          {
+            "text": "It fails, because the file has to match the run; the pull request rewrites it",
+            "correct": true, "stable_id": "opt-mxoolnlu02b6z"
+          },
+          {
+            "text": "It is green, because all new mutants are detected", "stable_id": "opt-mxoolnlu02cwc"
+          },
+          {
+            "text": "It is green, because the score is at 100 percent", "stable_id": "opt-mxoolnlu02d58"
+          },
+          {
+            "text": "It fails, because the new code is tested too little", "stable_id": "opt-mxoolnlu02e9c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-10",
+      "type": "theory",
+      "title": "Three Decisions",
+      "body": "# Three Decisions\n\nYou have to decide three things for this.\n\n1. **Where the baseline lives.** In the companion project, it lives in the repository, as a text file with the detected mutants and not as a whole report. The alternative is an artifact: the run on the main branch keeps its XML file, and the run in the pull request downloads it. The file in the repository needs no connection between two runs, and every change to it shows in the diff. So that nobody has to start PIT locally, the run prints the rewritten file after a failed check and keeps it as an artifact.\n2. **Whether an addition also fails the check.** In the companion project, yes. The milder variant fails only on losses and merely lists new mutants. Then the file goes stale, and new code is protected only once someone updates it by hand.\n3. **What a mutant is recognized by.** The script takes class, method, operator, and description, but not the line number. Otherwise, every mutant in moved code would look new. A renamed method therefore appears twice: the check reports its old lines as gone, its new ones, where detected, as an addition."
+    },
+    {
+      "id": "ex-cloze-line-number",
+      "type": "exercise",
+      "theory_ref": "theory-10",
+      "title": "What a mutant is recognized by",
+      "exercise": {
+        "id": "ex-cloze-line-number",
+        "stable_id": "ex-mxoolnlu02fps",
+        "type": "cloze",
+        "prompt": "The ratchet recognizes a mutant in a later run even when the code has moved. Fill in the blank.",
+        "card_ids": [
+          "ratchet"
+        ],
+        "sentence": "The script takes class, method, operator, and description, but not the ___.",
         "blanks": [
           {
             "accept": [
-              "main branch"
-            ], "stable_id": "blank-mxach1ie0el28"
+              "line number"
+            ], "stable_id": "blank-mxoolnlu02g59"
           }
         ],
         "cloze_mode": "select",
         "distractors": [
-          "developer machine",
-          "cache",
-          "server"
+          "test class",
+          "run time",
+          "history"
         ]
       }
     },
     {
+      "id": "theory-11",
+      "type": "theory",
+      "title": "A Limit of the Ratchet",
+      "body": "# A Limit of the Ratchet\n\nOne limit remains. The file contains only detected mutants. New code without a test produces mutants that were never detected, and the ratchet says nothing about them. That stays a matter for the threshold. The ratchet doesn't replace it, it complements it."
+    },
+    {
+      "id": "ex-free-threshold-stays",
+      "type": "exercise",
+      "theory_ref": "theory-11",
+      "title": "What stays next to the ratchet",
+      "exercise": {
+        "id": "ex-free-threshold-stays",
+        "stable_id": "ex-mxoolnlu02hyf",
+        "type": "free_text",
+        "prompt": "The ratchet knows only detected mutants and says nothing about new code without a test. Which rule is still needed next to it?",
+        "card_ids": [
+          "threshold"
+        ],
+        "accept": [
+          "threshold",
+          "the threshold",
+          "a threshold",
+          "threshold value",
+          "a threshold value",
+          "mutationThreshold",
+          "maxSurviving"
+        ],
+        "distractors": [
+          "baseline file",
+          "test strength"
+        ],
+        "hint": "It compares with a number, not with a list."
+      }
+    },
+    {
+      "id": "theory-12",
+      "type": "theory",
+      "title": "Checking Only Changed Code",
+      "body": "# Checking Only Changed Code\n\nChapter 3 announced it: the most effective way to get mutation testing into a pipeline is to mutate only what changed. PIT used to have its own Maven goal for this. Since version 1.18.0, it no longer exists. The Maven plugin of 1.30.2 knows four goals: `mutationCoverage`, `report`, and two for aggregated reports. PIT's developer offers the Git integration in the commercial Arcmutate.\n\nTwo free ways remain, and both are measured."
+    },
+    {
+      "id": "ex-cloze-arcmutate",
+      "type": "exercise",
+      "theory_ref": "theory-12",
+      "title": "The Git integration",
+      "exercise": {
+        "id": "ex-cloze-arcmutate",
+        "stable_id": "ex-mxoolnlu02int",
+        "type": "cloze",
+        "prompt": "PIT used to have its own Maven goal for mutating only changed code. Since version 1.18.0, it no longer exists. Fill in the blank.",
+        "card_ids": [],
+        "sentence": "PIT's developer offers the Git integration in the commercial ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Arcmutate"
+            ], "stable_id": "blank-mxoolnlu02jds"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Maven plugin",
+          "companion project",
+          "GitHub Actions"
+        ]
+      }
+    },
+    {
+      "id": "theory-13",
+      "type": "theory",
+      "title": "The Changed Classes as the Target",
+      "body": "# The Changed Classes as the Target\n\nGit knows which files have changed, and `targetClasses` takes a list of classes. All that's missing in between is a translation from paths to class names. In the companion project, a script of twenty lines does that:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nmvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\"\n```\n\nMeasured on a change that adds a method to one class:\n\n| Run | Mutants | Seconds |\n| --- | --- | --- |\n| Whole project | 18 | 11 |\n| Only the changed class | 5 | 5 |\n\nWith 18 mutants, the gain is small because Maven's startup dominates the run. The ratio of mutants shows what matters. Chapter 7 measured that the time follows the number of mutants."
+    },
+    {
+      "id": "ex-mc-small-gain",
+      "type": "exercise",
+      "theory_ref": "theory-13",
+      "title": "Why the gain is small",
+      "exercise": {
+        "id": "ex-mc-small-gain",
+        "stable_id": "ex-mxoolnlu02kbq",
+        "type": "multiple_choice",
+        "prompt": "A change adds a method to one class. The run with the changed classes as the target mutates 5 instead of 18 mutants and takes 5 instead of 11 seconds. Why is the gain small with 18 mutants?",
+        "card_ids": [
+          "target-classes"
+        ],
+        "options": [
+          {
+            "text": "Because Maven's startup dominates the run",
+            "correct": true, "stable_id": "opt-mxoolnlu02lfr"
+          },
+          {
+            "text": "Because `targetClasses` is ignored with so few classes", "stable_id": "opt-mxoolnlu02moy"
+          },
+          {
+            "text": "Because Git knows the changed files only after the run", "stable_id": "opt-mxoolnlu02n9r"
+          },
+          {
+            "text": "Because PIT checks the mutants of the changed class several times", "stable_id": "opt-mxoolnlu02ogx"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-14",
+      "type": "theory",
+      "title": "The Gap in the Class List",
+      "body": "# The Gap in the Class List\n\nThis approach has a gap, and it is a fundamental one. The mutants of the changed classes are checked. Whoever changes or deletes only a test changes no production class, and the run has nothing to do. The damage from the solution above would go unnoticed. That is why this approach always needs a full run on the main branch."
+    },
+    {
+      "id": "ex-mc-gap",
+      "type": "exercise",
+      "theory_ref": "theory-14",
+      "title": "The gap of the class list",
+      "exercise": {
+        "id": "ex-mc-gap",
+        "stable_id": "ex-mxoolnlu02pkr",
+        "type": "multiple_choice",
+        "prompt": "Someone deletes only a test and changes no production class. What does the run that takes the changed classes from the Git diff as its target find?",
+        "card_ids": [
+          "target-classes"
+        ],
+        "options": [
+          {
+            "text": "Nothing: it has nothing to do, and the damage goes unnoticed",
+            "correct": true, "stable_id": "opt-mxoolnlu02qoa"
+          },
+          {
+            "text": "The deleted test, because `targetClasses` detects it", "stable_id": "opt-mxoolnlu02ryp"
+          },
+          {
+            "text": "All mutants of the project, because the list is empty", "stable_id": "opt-mxoolnlu02sw3"
+          },
+          {
+            "text": "Only the mutants that had survived before", "stable_id": "opt-mxoolnlu02t6v"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-15",
+      "type": "theory",
+      "title": "The History in the Cache",
+      "body": "# The History in the Cache\n\nThe second way is the incremental analysis from Chapter 7. PIT remembers in a file what it has already checked and, on the next run, analyzes only what has changed. In a pipeline, every run starts on a fresh machine. So the file has to be kept between runs. GitHub Actions has a cache for that.\n\nOne of the projects this book measures on, the library `silly-collection`, does it this way. The excerpt leaves out the pinning of the action to a fixed commit:\n\n```yaml\n- name: PIT history of this pull request\n  if: ${{ github.event_name == 'pull_request' }}\n  uses: actions/cache@v6\n  with:\n    path: build/pitHistory.txt\n    key: pit-history-pr-${{ github.event.pull_request.number }}-${{ github.sha }}\n    restore-keys: |\n      pit-history-pr-${{ github.event.pull_request.number }}-\n```\n\nMeasured on 1,347 mutants: the first run of a pull request took 80 seconds. The repetition took all mutants from the history and needed 8."
+    },
+    {
+      "id": "ex-cloze-machine",
+      "type": "exercise",
+      "theory_ref": "theory-15",
+      "title": "A fresh machine",
+      "exercise": {
+        "id": "ex-cloze-machine",
+        "stable_id": "ex-mxoolnlu02uqw",
+        "type": "cloze",
+        "prompt": "PIT remembers in a history file what it has already checked. In a pipeline, this file has to be kept between runs. Fill in the blank.",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "sentence": "In a pipeline, every run starts on a fresh ___.",
+        "blanks": [
+          {
+            "accept": [
+              "machine"
+            ], "stable_id": "blank-mxoolnlu02vt8"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "file",
+          "history",
+          "class"
+        ]
+      }
+    },
+    {
+      "id": "theory-16",
+      "type": "theory",
+      "title": "Two Decisions in the Cache",
+      "body": "# Two Decisions in the Cache\n\nTwo decisions are packed into these few lines.\n\n**The history belongs to the pull request.** The key contains its number. A pull request reads only what it wrote itself. Its first run is therefore always a full one.\n\n**The main branch never reads a history.** The condition limits the step to pull requests. The number a release depends on always comes from a full run. A faulty history can make a pull request look too good, but never a release."
+    },
+    {
+      "id": "ex-mc-key",
+      "type": "exercise",
+      "theory_ref": "theory-16",
+      "title": "The key of the cache",
+      "exercise": {
+        "id": "ex-mc-key",
+        "stable_id": "ex-mxoolnlu02wma",
+        "type": "multiple_choice",
+        "prompt": "In the cache step of `silly-collection`, the key contains the number of the pull request. Why?",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "options": [
+          {
+            "text": "Because the history belongs to the pull request: it reads only what it wrote itself",
+            "correct": true, "stable_id": "opt-mxoolnlu02x1y"
+          },
+          {
+            "text": "So that every pull request takes over the history of the others", "stable_id": "opt-mxoolnlu02yqq"
+          },
+          {
+            "text": "So that the main branch can read the history", "stable_id": "opt-mxoolnlu02zlu"
+          },
+          {
+            "text": "So that the first run of a pull request doesn't have to be a full one", "stable_id": "opt-mxoolnlu0304u"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-17",
+      "type": "theory",
+      "title": "What the History Overlooks",
+      "body": "# What the History Overlooks\n\nThe question remains whether the history notices when someone damages the tests. The companion project measured this, with Maven and, for this experiment, extended by five small classes and their tests. A first run writes the history: 27 of 28 mutants detected. Then, per row, exactly one change follows, and after it two runs on the same machine, a full one and one that reads the history. If the two reports differ, the history has taken over a result that is no longer correct.\n\n| The one change | Full run | Run with history |\n| --- | --- | --- |\n| None | 27 of 28 detected | 27, same |\n| A test class deleted | 25 | 25, same |\n| One test deleted from a test class | 26 | 26, same |\n| New test class that kills a survivor | 28 | 28, same |\n| The assertion lives in a helper class, and only that one gets weaker | 25 | 27, two mutants killed wrongly |\n| A called class returns a different boundary value | 26 | 27, one killed wrongly |\n| The test class deleted whose tests triggered two timeouts | 22 | 24, both timeouts taken over |\n| Only one test deleted from this test class | 24 | 25, one timeout taken over |"
+    },
+    {
+      "id": "ex-mc-deviation",
+      "type": "exercise",
+      "theory_ref": "theory-17",
+      "title": "What a deviation means",
+      "exercise": {
+        "id": "ex-mc-deviation",
+        "stable_id": "ex-mxoolnlu031ut",
+        "type": "multiple_choice",
+        "prompt": "In the experiment with the history, a full run and a run that reads the history follow each change. The two reports differ. What does that mean?",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "options": [
+          {
+            "text": "The history has taken over a result that is no longer correct",
+            "correct": true, "stable_id": "opt-mxoolnlu0328i"
+          },
+          {
+            "text": "The full run created mutants wrongly", "stable_id": "opt-mxoolnlu033vo"
+          },
+          {
+            "text": "The run with history found additional mutants", "stable_id": "opt-mxoolnlu034l3"
+          },
+          {
+            "text": "The tests were red in both runs", "stable_id": "opt-mxoolnlu0357q"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-18",
+      "type": "theory",
+      "title": "What Happens to the Test Class",
+      "body": "# What Happens to the Test Class\n\nThe table has three lessons.\n\n**The history notices what happens to the test class itself, except for earlier timeouts.** A deleted test class, a deleted test, a new test class: in these three cases, the run with history matched the full one mutant for mutant. The mutants concerned had been killed in the first run or had survived."
+    },
+    {
+      "id": "ex-cloze-timeouts",
+      "type": "exercise",
+      "theory_ref": "theory-18",
+      "title": "What the history notices",
+      "exercise": {
+        "id": "ex-cloze-timeouts",
+        "stable_id": "ex-mxoolnlu036w6",
+        "type": "cloze",
+        "prompt": "In the experiment, a first run was followed each time by exactly one change, then by a full run and one that reads the history, and the two reports were compared. Fill in the blank.",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "sentence": "The history notices what happens to the test class itself, except for earlier ___.",
+        "blanks": [
+          {
+            "accept": [
+              "timeouts"
+            ], "stable_id": "blank-mxoolnlu0374g"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "survivors",
+          "helper classes",
+          "test classes"
+        ]
+      }
+    },
+    {
+      "id": "theory-19",
+      "type": "theory",
+      "title": "Around the Next Corner, the History Is Blind",
+      "body": "# Around the Next Corner, the History Is Blind\n\n**Around the next corner, it is blind.** In the fifth row of the table, the test calls a helper class that does the comparing for it. If only the helper class gets weaker, the test class stays identical byte for byte, and the history takes over “killed.” The same happens when it is not the mutated class that changes but a class that it calls. The source code explains it: PIT detects a change by a hash over the class, its superclass, and its outer class. What a class calls doesn't go in. PIT's documentation doesn't hide this. It calls the incremental analysis experimental and the assumption about dependencies “currently unproven.”"
+    },
+    {
       "id": "ex-mc-history",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-19",
       "title": "What the history overlooks",
       "exercise": {
         "id": "ex-mc-history",
@@ -288,16 +833,92 @@
         "options": [
           {
             "text": "Only the helper class that holds the assertion gets weaker.",
-            "correct": true, "stable_id": "opt-mxach1ie0ens4"
+            "correct": true,
+            "stable_id": "opt-mxach1ie0ens4"
           },
           {
-            "text": "A test class is deleted, and its mutants had been killed or had survived in the first run.", "stable_id": "opt-mxach1ie0eowv"
+            "text": "A test class is deleted, and its mutants had been killed or had survived in the first run.",
+            "stable_id": "opt-mxach1ie0eowv"
           },
           {
-            "text": "A single test is deleted from a test class, and its mutants had been killed or had survived in the first run.", "stable_id": "opt-mxach1ie0eprj"
+            "text": "A single test is deleted from a test class, and its mutants had been killed or had survived in the first run.",
+            "stable_id": "opt-mxach1ie0eprj"
           },
           {
-            "text": "A new test class kills a survivor.", "stable_id": "opt-mxach1ie0eqsz"
+            "text": "A new test class kills a survivor.",
+            "stable_id": "opt-mxach1ie0eqsz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-20",
+      "type": "theory",
+      "title": "An Earlier Timeout Stays Put",
+      "body": "# An Earlier Timeout Stays Put\n\n**An earlier timeout stays put.** If a mutant ran into the time limit in the first run, the history takes over the result as long as the mutated class is unchanged. It doesn't look at the tests in doing so. In the experiment, two mutants still counted as detected although their test class was deleted and the full run reported them with no coverage at all.\n\nAll discrepancies go in the same direction: the run with history looks better than the full one. A pull request can thus look greener than it is. That is why the two decisions from above count double. The history is a shortcut for the pull request, and the full run on the main branch remains the yardstick."
+    },
+    {
+      "id": "ex-cloze-main-branch",
+      "type": "exercise",
+      "theory_ref": "theory-20",
+      "title": "The yardstick",
+      "exercise": {
+        "id": "ex-cloze-main-branch",
+        "stable_id": "ex-mxach1ie0ekkz",
+        "type": "cloze",
+        "prompt": "The history in the cache makes the run of a pull request faster, but it can make it look better than it is. Fill in the blank.",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "sentence": "The history is a shortcut for the pull request, and the full run on the ___ remains the yardstick.",
+        "blanks": [
+          {
+            "accept": [
+              "main branch"
+            ],
+            "stable_id": "blank-mxach1ie0el28"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "developer machine",
+          "cache",
+          "server"
+        ]
+      }
+    },
+    {
+      "id": "theory-21",
+      "type": "theory",
+      "title": "In Brief",
+      "body": "# In Brief\n\n- A threshold far below the current level doesn't protect against decay. Set it just below.\n- Test strength doesn't notice deleted tests, line coverage doesn't notice weakened ones. `mutationThreshold` and `maxSurviving` notice both.\n- A ratchet compares with the previous state, here a file in the repository, and names the mutants that no longer die.\n- Checking only changed code works for free via `targetClasses` from the Git diff or via the history in the cache. The full run on the main branch remains necessary.\n- The history notices changes to the test class itself if the mutant had been killed or had survived before. It overlooks a weakened helper class, a changed called class, and an earlier timeout.\n- PIT requires a green test suite. A flaky test also stops the mutation run."
+    },
+    {
+      "id": "ex-mc-brief",
+      "type": "exercise",
+      "theory_ref": "theory-21",
+      "title": "Threshold and current level",
+      "exercise": {
+        "id": "ex-mc-brief",
+        "stable_id": "ex-mxoolnlu038zy",
+        "type": "multiple_choice",
+        "prompt": "A team sets a threshold for the mutation run. Which statement sums up the chapter on this?",
+        "card_ids": [
+          "threshold"
+        ],
+        "options": [
+          {
+            "text": "A threshold far below the current level doesn't protect against decay: set it just below",
+            "correct": true, "stable_id": "opt-mxoolnlu039lx"
+          },
+          {
+            "text": "A threshold far below the current level is the safest", "stable_id": "opt-mxoolnlu03atx"
+          },
+          {
+            "text": "Test strength notices deleted tests, line coverage notices weakened ones", "stable_id": "opt-mxoolnlu03bu7"
+          },
+          {
+            "text": "Checking only changed code replaces the full run on the main branch", "stable_id": "opt-mxoolnlu03cm3"
           }
         ]
       }
@@ -345,16 +966,20 @@
         "options": [
           {
             "text": "The ratchet: it holds the state as a list and asks whether anything has been lost.",
-            "correct": true, "stable_id": "opt-mxach1ie0etqi"
+            "correct": true,
+            "stable_id": "opt-mxach1ie0etqi"
           },
           {
-            "text": "A `mutationThreshold` of 80: it shows the team where to go.", "stable_id": "opt-mxach1ie0eugm"
+            "text": "A `mutationThreshold` of 80: it shows the team where to go.",
+            "stable_id": "opt-mxach1ie0eugm"
           },
           {
-            "text": "A `mutationThreshold` just below 41: it notices every swap of two mutants.", "stable_id": "opt-mxach1ie0ev52"
+            "text": "A `mutationThreshold` just below 41: it notices every swap of two mutants.",
+            "stable_id": "opt-mxach1ie0ev52"
           },
           {
-            "text": "A `testStrengthThreshold`: it also notices deleted tests.", "stable_id": "opt-mxach1ie0ew19"
+            "text": "A `testStrengthThreshold`: it also notices deleted tests.",
+            "stable_id": "opt-mxach1ie0ew19"
           }
         ]
       }

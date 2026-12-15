@@ -5,7 +5,7 @@
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
-  "estimated_minutes": 12,
+  "estimated_minutes": 16,
   "cards": [
     {
       "id": "ausschluss",
@@ -73,18 +73,54 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Der HTML-Bericht",
-      "body": "# Der HTML-Bericht\n\nDie Konsole sagt dir, wie viele Mutanten überlebt haben. Der HTML-Bericht sagt dir, wo. Du findest ihn unter `target/pit-reports/index.html`.\n\nDie erste Seite beantwortet die Frage, wo sich das Hinschauen lohnt. Für das Beispielprojekt sah sie vor und nach der Korrektur so aus, gemessen mit der Gruppe `STRONGER`:\n\n| Stand | Line Coverage | Mutation Coverage | Test Strength |\n| --- | --- | --- | --- |\n| Vor der Korrektur | 6/6, 100 Prozent | 4/5, 80 Prozent | 4/5, 80 Prozent |\n| Nach der Korrektur | 6/6, 100 Prozent | 5/5, 100 Prozent | 5/5, 100 Prozent |\n\nDie Spalte Line Coverage bewegt sich nicht. Das ist das ganze erste Kapitel in einer Tabelle.\n\nIn der Klassenansicht ist jede Zeile eingefärbt:\n\n| Farbe | Bedeutung |\n| --- | --- |\n| Hellgrün | Die Zeile wird von Tests ausgeführt |\n| Dunkelgrün | Die Mutanten dieser Zeile wurden getötet |\n| Hellrosa | Die Zeile wird von keinem Test ausgeführt |\n| Dunkelrosa | Mindestens ein Mutant dieser Zeile hat überlebt |\n\nDunkelrosa ist die Farbe, nach der du suchst. Sie markiert Code, den deine Tests ausführen, ohne ihn zu prüfen.\n\nUnter dem Quelltext listet PIT jeden Mutanten einzeln auf, mit Zeilennummer, Beschreibung und Ergebnis. So sieht die Liste für das Beispielprojekt vor der Korrektur aus, abgelesen vom echten Bericht mit der Gruppe `STRONGER`:\n\n```text\n11  1. removed conditional - replaced comparison check with true → KILLED\n    2. changed conditional boundary → SURVIVED\n    3. removed conditional - replaced comparison check with false → KILLED\n12  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n14  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n```"
+      "body": "# Der HTML-Bericht\n\nDie Konsole sagt dir, wie viele Mutanten überlebt haben. Der HTML-Bericht sagt dir, wo. Du findest ihn unter `target/pit-reports/index.html`.\n\nDie erste Seite beantwortet die Frage, wo sich das Hinschauen lohnt. Für das Beispielprojekt sah sie vor und nach der Korrektur so aus, gemessen mit der Gruppe `STRONGER`:\n\n| Stand | Line Coverage | Mutation Coverage | Test Strength |\n| --- | --- | --- | --- |\n| Vor der Korrektur | 6/6, 100 Prozent | 4/5, 80 Prozent | 4/5, 80 Prozent |\n| Nach der Korrektur | 6/6, 100 Prozent | 5/5, 100 Prozent | 5/5, 100 Prozent |\n\nDie Spalte Line Coverage bewegt sich nicht. Das ist das ganze erste Kapitel in einer Tabelle."
+    },
+    {
+      "id": "ex-mc-spalte",
+      "type": "exercise",
+      "theory_ref": "theory-1",
+      "title": "Die Spalte, die sich nicht bewegt",
+      "exercise": {
+        "id": "ex-mc-spalte",
+        "stable_id": "ex-mxooje2s0015n",
+        "type": "multiple_choice",
+        "prompt": "Im Beispielprojekt zeigt die erste Seite des PIT-Berichts drei Spalten, einmal vor und einmal nach der Korrektur der Grenze bei 100 Euro. Welche Spalte ändert sich durch die Korrektur nicht?",
+        "card_ids": [
+          "mutation-coverage"
+        ],
+        "options": [
+          {
+            "text": "Line Coverage: sie steht vorher und nachher bei 100 Prozent",
+            "correct": true, "stable_id": "opt-mxooje2s002p2"
+          },
+          {
+            "text": "Mutation Coverage", "stable_id": "opt-mxooje2s003a2"
+          },
+          {
+            "text": "Test Strength", "stable_id": "opt-mxooje2s004r5"
+          },
+          {
+            "text": "Alle drei Spalten ändern sich", "stable_id": "opt-mxooje2s005jj"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Die Farben in der Klassenansicht",
+      "body": "# Die Farben in der Klassenansicht\n\nIn der Klassenansicht ist jede Zeile eingefärbt:\n\n| Farbe | Bedeutung |\n| --- | --- |\n| Hellgrün | Die Zeile wird von Tests ausgeführt |\n| Dunkelgrün | Die Mutanten dieser Zeile wurden getötet |\n| Hellrosa | Die Zeile wird von keinem Test ausgeführt |\n| Dunkelrosa | Mindestens ein Mutant dieser Zeile hat überlebt |\n\nDunkelrosa ist die Farbe, nach der du suchst. Sie markiert Code, den deine Tests ausführen, ohne ihn zu prüfen."
     },
     {
       "id": "ex-cloze-dunkelrosa",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "Die Farbe Dunkelrosa",
       "exercise": {
         "id": "ex-cloze-dunkelrosa",
         "stable_id": "ex-mxach1i3029ua",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
+        "prompt": "In der Klassenansicht des PIT-Berichts ist jede Zeile eingefärbt, und Dunkelrosa ist die Farbe, nach der du suchst. Fülle die Lücke.",
         "card_ids": [
           "teststaerke"
         ],
@@ -93,7 +129,8 @@
           {
             "accept": [
               "ausführen"
-            ], "stable_id": "blank-mxach1i302aub"
+            ],
+            "stable_id": "blank-mxach1i302aub"
           }
         ],
         "cloze_mode": "select",
@@ -107,7 +144,7 @@
     {
       "id": "ex-mc-farben",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-2",
       "title": "Die Farben im Bericht",
       "exercise": {
         "id": "ex-mc-farben",
@@ -120,30 +157,139 @@
         "options": [
           {
             "text": "Dunkelrosa",
-            "correct": true, "stable_id": "opt-mxach1i302c2r"
+            "correct": true,
+            "stable_id": "opt-mxach1i302c2r"
           },
           {
-            "text": "Hellrosa", "stable_id": "opt-mxach1i302dkf"
+            "text": "Hellrosa",
+            "stable_id": "opt-mxach1i302dkf"
           },
           {
-            "text": "Dunkelgrün", "stable_id": "opt-mxach1i302e9y"
+            "text": "Dunkelgrün",
+            "stable_id": "opt-mxach1i302e9y"
           },
           {
-            "text": "Hellgrün", "stable_id": "opt-mxach1i302fa6"
+            "text": "Hellgrün",
+            "stable_id": "opt-mxach1i302fa6"
           }
         ]
       }
     },
     {
-      "id": "theory-2",
+      "id": "theory-3",
+      "type": "theory",
+      "title": "Die Liste der Mutanten",
+      "body": "# Die Liste der Mutanten\n\nUnter dem Quelltext listet PIT jeden Mutanten einzeln auf, mit Zeilennummer, Beschreibung und Ergebnis. So sieht die Liste für das Beispielprojekt vor der Korrektur aus, abgelesen vom echten Bericht mit der Gruppe `STRONGER`:\n\n```text\n11  1. removed conditional - replaced comparison check with true → KILLED\n    2. changed conditional boundary → SURVIVED\n    3. removed conditional - replaced comparison check with false → KILLED\n12  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n14  1. replaced return value with null for io/github/astrapi69/mutantenjagd/DiscountCalculator::discountFor → KILLED\n```"
+    },
+    {
+      "id": "ex-mc-liste",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Welcher Mutant überlebt?",
+      "exercise": {
+        "id": "ex-mc-liste",
+        "stable_id": "ex-mxooje2s006tc",
+        "type": "multiple_choice",
+        "prompt": "Unter dem Quelltext listet PIT jeden Mutanten des Beispielprojekts vor der Korrektur auf. Welcher Eintrag der Liste hat überlebt?",
+        "card_ids": [
+          "grenzwert-mutant"
+        ],
+        "options": [
+          {
+            "text": "Zeile 11: „changed conditional boundary“",
+            "correct": true, "stable_id": "opt-mxooje2s007po"
+          },
+          {
+            "text": "Zeile 11: „removed conditional - replaced comparison check with true“", "stable_id": "opt-mxooje2s008jn"
+          },
+          {
+            "text": "Zeile 12: „replaced return value with null“ für `discountFor`", "stable_id": "opt-mxooje2s0096u"
+          },
+          {
+            "text": "Zeile 14: „replaced return value with null“ für `discountFor`", "stable_id": "opt-mxooje2s00a0d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
       "type": "theory",
       "title": "Vom Überlebenden zum Test",
-      "body": "# Vom Überlebenden zum Test\n\nEin Überlebender ist eine Aufgabe. So arbeitest du sie in fünf Schritten ab, hier am Mutanten aus dem ersten Lauf.\n\n1. **Finde die Zeile.** Im Bericht ist die Bedingung dunkelrosa markiert.\n2. **Lies die Beschreibung.** „changed conditional boundary“ heißt: Aus `> 0` wurde `>= 0`.\n3. **Suche den trennenden Eingabewert.** Bei welchem Wert verhalten sich Original und Mutant verschieden? Bei einem Grenzwert-Mutanten ist das immer die Grenze selbst. Hier also 100 Euro.\n4. **Entscheide, was richtig ist.** Das ist der Schritt, den die meisten überspringen. Was soll bei genau 100 Euro passieren?\n5. **Schreibe den Test und wiederhole den Lauf.**\n\nDie Anforderung lautet „Rabatt ab 100 Euro“. Bei 100 Euro muss es also 10 Euro Rabatt geben. Der Test dafür:\n\n```java\n@ParameterizedTest\n@CsvSource({\n    \"99.99,  0\",\n    \"100,    10.00\",\n    \"100.01, 10.001\",\n    \"200,    20.00\"\n})\nvoid appliesDiscountFromThreshold(BigDecimal orderValue, BigDecimal expected) {\n    assertEquals(0, expected.compareTo(calculator.discountFor(orderValue)));\n}\n```\n\nDieser Test wird rot. Nicht gegen den Mutanten, sondern gegen deinen eigenen Code.\n\nNicht jeder Überlebende verlangt dieselbe Reaktion. Mit den Fragen aus Schritt 3 und 4 sortierst du jeden in eine von fünf Gruppen.\n\n| Art | Woran du sie erkennst | Was du tust |\n| --- | --- | --- |\n| Fehlender Testfall | Es gibt einen trennenden Eingabewert, aber kein Test benutzt ihn | Testfall ergänzen |\n| Schwache Assertion | Ein Test erreicht den Fall, prüft das Ergebnis aber zu grob | Assertion schärfen |\n| Echter Fehler | Der neue Test wird gegen das Original rot | Code korrigieren |\n| Äquivalenter Mutant | Es gibt keinen trennenden Eingabewert | Code vereinfachen oder begründet ausschließen |\n| Belangloser Mutant | Die Stelle ist kein fachliches Verhalten, etwa eine Textausgabe für Entwickler | Über `excludedMethods` oder `excludedClasses` ausschließen |\n\nDie dritte Zeile ist die wertvollste. Die fünfte Zeile ist die gefährlichste. Ausschlüsse sind bequem, und wer zu schnell ausschließt, schminkt seinen Bericht. Schließe nur aus, was du einem Kollegen in einem Satz begründen kannst.\n\nFür Ausschlüsse gelten drei Regeln:\n\n1. **Jeder Ausschluss braucht einen Grund**, und der Grund steht als Kommentar in der Konfiguration.\n2. **Ausschlüsse beschreiben eine Art von Code**, nicht eine unbequeme Stelle. „Alle `toString`-Methoden“ ist ein Ausschluss. „Die Klasse, deren Tests wir nicht hinbekommen“ ist keiner.\n3. **Wer ausschließt, um eine Zahl zu erreichen, betrügt sich selbst.** Das ist dasselbe Muster wie bei der Coverage in Kapitel 1.\n\n```xml\n<excludedMethods>\n    <param>toString</param>\n    <param>hashCode</param>\n</excludedMethods>\n```\n\nAllen Fällen ist eines gemeinsam. Das Werkzeug liefert den Hinweis, die Entscheidung triffst du. Ein Überlebender, den niemand beurteilt, ist nur eine Zeile in einem Bericht."
+      "body": "# Vom Überlebenden zum Test\n\nEin Überlebender ist eine Aufgabe. So arbeitest du sie in fünf Schritten ab, hier am Mutanten aus dem ersten Lauf.\n\n1. **Finde die Zeile.** Im Bericht ist die Bedingung dunkelrosa markiert.\n2. **Lies die Beschreibung.** „changed conditional boundary“ heißt: Aus `> 0` wurde `>= 0`.\n3. **Suche den trennenden Eingabewert.** Bei welchem Wert verhalten sich Original und Mutant verschieden? Bei einem Grenzwert-Mutanten ist das immer die Grenze selbst. Hier also 100 Euro.\n4. **Entscheide, was richtig ist.** Das ist der Schritt, den die meisten überspringen. Was soll bei genau 100 Euro passieren?\n5. **Schreibe den Test und wiederhole den Lauf.**"
+    },
+    {
+      "id": "ex-cloze-trennender-wert",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "Der trennende Eingabewert",
+      "exercise": {
+        "id": "ex-cloze-trennender-wert",
+        "stable_id": "ex-mxooje2s00b2v",
+        "type": "cloze",
+        "prompt": "Bei einem Überlebenden suchst du den Eingabewert, bei dem sich Original und Mutant verschieden verhalten. Fülle die Lücke.",
+        "card_ids": [
+          "grenzwert-mutant"
+        ],
+        "sentence": "Bei einem Grenzwert-Mutanten ist der trennende Eingabewert immer die ___ selbst.",
+        "blanks": [
+          {
+            "accept": [
+              "Grenze"
+            ], "stable_id": "blank-mxooje2s00cz6"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Zeile",
+          "Beschreibung",
+          "Anforderung"
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "Der Test für die Grenze",
+      "body": "# Der Test für die Grenze\n\nDie Anforderung lautet „Rabatt ab 100 Euro“. Bei 100 Euro muss es also 10 Euro Rabatt geben. Der Test dafür:\n\n```java\n@ParameterizedTest\n@CsvSource({\n    \"99.99,  0\",\n    \"100,    10.00\",\n    \"100.01, 10.001\",\n    \"200,    20.00\"\n})\nvoid appliesDiscountFromThreshold(BigDecimal orderValue, BigDecimal expected) {\n    assertEquals(0, expected.compareTo(calculator.discountFor(orderValue)));\n}\n```\n\nDieser Test wird rot. Nicht gegen den Mutanten, sondern gegen deinen eigenen Code."
+    },
+    {
+      "id": "ex-mc-anforderung",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "Was bei 100 Euro gilt",
+      "exercise": {
+        "id": "ex-mc-anforderung",
+        "stable_id": "ex-mxooje2s00dkp",
+        "type": "multiple_choice",
+        "prompt": "Im Code des `DiscountCalculator` steht noch ein `>`, wo ein `>=` stehen müsste. Die Anforderung lautet „Rabatt ab 100 Euro“. Was muss der Test für eine Bestellung von genau 100 Euro erwarten?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "10 Euro Rabatt, und er wird rot gegen den eigenen Code, nicht gegen den Mutanten",
+            "correct": true, "stable_id": "opt-mxooje2s00en2"
+          },
+          {
+            "text": "Keinen Rabatt, weil 100 Euro nicht über der Grenze liegen", "stable_id": "opt-mxooje2s00frm"
+          },
+          {
+            "text": "10 Euro Rabatt, und er wird sofort grün", "stable_id": "opt-mxooje2s00gx8"
+          },
+          {
+            "text": "Das entscheidet der Mutant, nicht die Anforderung", "stable_id": "opt-mxooje2s00hy9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-6",
+      "type": "theory",
+      "title": "Fünf Arten von Überlebenden",
+      "body": "# Fünf Arten von Überlebenden\n\nNicht jeder Überlebende verlangt dieselbe Reaktion. Mit den Fragen aus Schritt 3 und 4 sortierst du jeden in eine von fünf Gruppen.\n\n| Art | Woran du sie erkennst | Was du tust |\n| --- | --- | --- |\n| Fehlender Testfall | Es gibt einen trennenden Eingabewert, aber kein Test benutzt ihn | Testfall ergänzen |\n| Schwache Assertion | Ein Test erreicht den Fall, prüft das Ergebnis aber zu grob | Assertion schärfen |\n| Echter Fehler | Der neue Test wird gegen das Original rot | Code korrigieren |\n| Äquivalenter Mutant | Es gibt keinen trennenden Eingabewert | Code vereinfachen oder begründet ausschließen |\n| Belangloser Mutant | Die Stelle ist kein fachliches Verhalten, etwa eine Textausgabe für Entwickler | Über `excludedMethods` oder `excludedClasses` ausschließen |\n\nDie dritte Zeile ist die wertvollste. Die fünfte Zeile ist die gefährlichste. Ausschlüsse sind bequem, und wer zu schnell ausschließt, schminkt seinen Bericht. Schließe nur aus, was du einem Kollegen in einem Satz begründen kannst."
     },
     {
       "id": "ex-mc-art",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-6",
       "title": "Welche Art von Überlebendem?",
       "exercise": {
         "id": "ex-mc-art",
@@ -156,30 +302,40 @@
         "options": [
           {
             "text": "Echter Fehler",
-            "correct": true, "stable_id": "opt-mxach1i302hro"
+            "correct": true,
+            "stable_id": "opt-mxach1i302hro"
           },
           {
-            "text": "Äquivalenter Mutant", "stable_id": "opt-mxacpib600134"
+            "text": "Äquivalenter Mutant",
+            "stable_id": "opt-mxacpib600134"
           },
           {
-            "text": "Schwache Assertion", "stable_id": "opt-mxach1i302jz2"
+            "text": "Schwache Assertion",
+            "stable_id": "opt-mxach1i302jz2"
           },
           {
-            "text": "Belangloser Mutant", "stable_id": "opt-mxach1i302kfo"
+            "text": "Belangloser Mutant",
+            "stable_id": "opt-mxach1i302kfo"
           }
         ]
       }
     },
     {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "Drei Regeln für Ausschlüsse",
+      "body": "# Drei Regeln für Ausschlüsse\n\nFür Ausschlüsse gelten drei Regeln:\n\n1. **Jeder Ausschluss braucht einen Grund**, und der Grund steht als Kommentar in der Konfiguration.\n2. **Ausschlüsse beschreiben eine Art von Code**, nicht eine unbequeme Stelle. „Alle `toString`-Methoden“ ist ein Ausschluss. „Die Klasse, deren Tests wir nicht hinbekommen“ ist keiner.\n3. **Wer ausschließt, um eine Zahl zu erreichen, betrügt sich selbst.** Das ist dasselbe Muster wie bei der Coverage in Kapitel 1.\n\n```xml\n<excludedMethods>\n    <param>toString</param>\n    <param>hashCode</param>\n</excludedMethods>\n```\n\nAllen Fällen ist eines gemeinsam. Das Werkzeug liefert den Hinweis, die Entscheidung triffst du. Ein Überlebender, den niemand beurteilt, ist nur eine Zeile in einem Bericht."
+    },
+    {
       "id": "ex-tiles-grund",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "Der Grund",
       "exercise": {
         "id": "ex-tiles-grund",
         "stable_id": "ex-mxach1i302lz2",
         "type": "word_tiles",
-        "prompt": "Bilde den Satz, der sagt, was ein Ausschluss braucht.",
+        "prompt": "Ein Ausschluss nimmt Code über `excludedMethods` oder `excludedClasses` von der Mutation aus, und dafür gilt eine Regel. Bilde den Satz, der sagt, was ein Ausschluss braucht.",
         "card_ids": [
           "ausschluss"
         ],
@@ -194,7 +350,7 @@
     {
       "id": "ex-free-ausschluss",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "Ein Begriff",
       "exercise": {
         "id": "ex-free-ausschluss",
@@ -258,16 +414,20 @@
         "options": [
           {
             "text": "`100, 10.00`",
-            "correct": true, "stable_id": "opt-mxach1i302pd8"
+            "correct": true,
+            "stable_id": "opt-mxach1i302pd8"
           },
           {
-            "text": "`99.99, 0`", "stable_id": "opt-mxach1i302qcr"
+            "text": "`99.99, 0`",
+            "stable_id": "opt-mxach1i302qcr"
           },
           {
-            "text": "`100.01, 10.001`", "stable_id": "opt-mxach1i302rnb"
+            "text": "`100.01, 10.001`",
+            "stable_id": "opt-mxach1i302rnb"
           },
           {
-            "text": "`200, 20.00`", "stable_id": "opt-mxach1i302s0c"
+            "text": "`200, 20.00`",
+            "stable_id": "opt-mxach1i302s0c"
           }
         ]
       }

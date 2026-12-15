@@ -5,7 +5,7 @@
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
-  "estimated_minutes": 12,
+  "estimated_minutes": 13,
   "cards": [
     {
       "id": "coverage",
@@ -14,7 +14,10 @@
       "back": "Anteil des Codes, den Tests ausführen",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["kapitel-1", "begriffe"]
+      "tags": [
+        "kapitel-1",
+        "begriffe"
+      ]
     },
     {
       "id": "assertion",
@@ -23,7 +26,10 @@
       "back": "Die Prüfung in einem Test, die ein Ergebnis mit einer Erwartung vergleicht",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["kapitel-1", "begriffe"]
+      "tags": [
+        "kapitel-1",
+        "begriffe"
+      ]
     },
     {
       "id": "mutant",
@@ -32,7 +38,10 @@
       "back": "Eine Kopie des Programms mit genau einer kleinen Veränderung",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["kapitel-1", "begriffe"]
+      "tags": [
+        "kapitel-1",
+        "begriffe"
+      ]
     },
     {
       "id": "getoetet",
@@ -41,7 +50,10 @@
       "back": "Mindestens ein Test wird gegen den Mutanten rot",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["kapitel-1", "begriffe"]
+      "tags": [
+        "kapitel-1",
+        "begriffe"
+      ]
     },
     {
       "id": "ueberlebt",
@@ -50,7 +62,10 @@
       "back": "Alle Tests bleiben gegen den Mutanten grün",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["kapitel-1", "begriffe"]
+      "tags": [
+        "kapitel-1",
+        "begriffe"
+      ]
     },
     {
       "id": "mutation-score",
@@ -59,14 +74,17 @@
       "back": "Anteil der getöteten Mutanten an allen erzeugten",
       "media_type": "text",
       "difficulty": 2,
-      "tags": ["kapitel-1", "begriffe"]
+      "tags": [
+        "kapitel-1",
+        "begriffe"
+      ]
     }
   ],
   "steps": [
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "Grün ist keine Garantie",
+      "title": "Was Coverage misst",
       "body": "# Was Coverage misst\n\nCoverage misst, welcher Code beim Testlauf **ausgeführt** wurde. Ob ein Test das Ergebnis prüft, misst sie nicht.\n\nDas Beispiel des Kapitels ist ein `DiscountCalculator`. Versprochen sind 10 Prozent Rabatt „ab 100 Euro“. Im Code steht ein `>`, wo ein `>=` stehen müsste, und Kunden mit genau 100 Euro bekommen keinen Rabatt. Zwei saubere Tests mit echten Assertions prüfen 50 und 200 Euro. Für genau diese Klasse und diese zwei Tests meldet PIT:\n\n```text\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> Generated 4 mutations Killed 3 (75%)\n```\n\nAlle Zeilen sind abgedeckt, und trotzdem überlebt einer von vier Mutanten: der mit dem verschobenen Grenzwert, der aus dem `>` ein `>=` macht. Bei 50 und 200 Euro verhalten sich beide Vergleiche gleich. Der Unterschied liegt genau bei 100 Euro, und dort prüft kein Test."
     },
     {
@@ -78,12 +96,25 @@
         "id": "ex-cloze-misst",
         "stable_id": "ex-mxac06nh007md",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
-        "card_ids": ["coverage"],
+        "prompt": "Der Satz sagt, was Coverage über deinen Testlauf aussagt. Fülle die Lücke.",
+        "card_ids": [
+          "coverage"
+        ],
         "sentence": "Coverage misst, welcher Code beim Testlauf ___ wurde. Ob ein Test das Ergebnis prüft, misst sie nicht.",
-        "blanks": [{ "accept": ["ausgeführt"], "stable_id": "blank-mxac06nh008mw" }],
+        "blanks": [
+          {
+            "accept": [
+              "ausgeführt"
+            ],
+            "stable_id": "blank-mxac06nh008mw"
+          }
+        ],
         "cloze_mode": "select",
-        "distractors": ["geprüft", "geändert", "geschrieben"]
+        "distractors": [
+          "geprüft",
+          "geändert",
+          "geschrieben"
+        ]
       }
     },
     {
@@ -96,78 +127,29 @@
         "stable_id": "ex-mxac06nh0090r",
         "type": "multiple_choice",
         "prompt": "PIT meldet für den `DiscountCalculator` 6 von 6 Zeilen abgedeckt und 3 von 4 Mutanten getötet. Was folgt daraus?",
-        "card_ids": ["ueberlebt", "mutation-score"],
+        "card_ids": [
+          "ueberlebt",
+          "mutation-score"
+        ],
         "options": [
-          { "text": "Ein Mutant hat überlebt: Kein Test unterscheidet ihn vom Original.", "correct": true, "stable_id": "opt-mxac06nh00az2" },
-          { "text": "Eine Zeile wurde von keinem Test ausgeführt.", "stable_id": "opt-mxac06nh00b6u" },
-          { "text": "Einer der beiden Tests ist fehlgeschlagen.", "stable_id": "opt-mxac06nh00cnx" },
-          { "text": "PIT konnte einen der vier Mutanten nicht erzeugen.", "stable_id": "opt-mxac06nh00dxt" }
+          {
+            "text": "Ein Mutant hat überlebt: Kein Test unterscheidet ihn vom Original.",
+            "correct": true,
+            "stable_id": "opt-mxac06nh00az2"
+          },
+          {
+            "text": "Eine Zeile wurde von keinem Test ausgeführt.",
+            "stable_id": "opt-mxac06nh00b6u"
+          },
+          {
+            "text": "Einer der beiden Tests ist fehlgeschlagen.",
+            "stable_id": "opt-mxac06nh00cnx"
+          },
+          {
+            "text": "PIT konnte einen der vier Mutanten nicht erzeugen.",
+            "stable_id": "opt-mxac06nh00dxt"
+          }
         ]
-      }
-    },
-    {
-      "id": "theory-2",
-      "type": "theory",
-      "title": "Feiner messen hilft nicht",
-      "body": "# Vier Stufen, dieselbe Frage\n\n| Stufe | Frage |\n| --- | --- |\n| Zeilenabdeckung | Wurde jede Zeile ausgeführt? |\n| Zweigabdeckung | Wurde jede Verzweigung in beide Richtungen durchlaufen? |\n| Bedingungsabdeckung | War jede Teilbedingung einmal wahr und einmal falsch? |\n| Pfadabdeckung | Wurde jede Kombination von Verzweigungen durchlaufen? |\n\nDas Beispiel besteht alle vier Stufen, und der Fehler bleibt trotzdem unsichtbar. Strengere Coverage-Maße zerlegen das Programm feiner, stellen aber dieselbe Frage: Welche Teile sind gelaufen? Keines fragt, ob das Ergebnis geprüft wurde.\n\nCoverage bleibt nützlich, als Untergrenze und als Voraussetzung für Mutation Testing: Code, den kein Test ausführt, kann auch kein Test schützen.\n\nMutation Testing dreht die Frage um: **Würde ein Test rot, wenn dieser Code falsch wäre?**"
-    },
-    {
-      "id": "ex-cloze-frage",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "Strengere Maße",
-      "exercise": {
-        "id": "ex-cloze-frage",
-        "stable_id": "ex-mxac06nh00e5a",
-        "type": "cloze",
-        "prompt": "Fülle die Lücke.",
-        "card_ids": ["coverage"],
-        "sentence": "Strengere Coverage-Maße zerlegen das Programm feiner, stellen aber dieselbe ___.",
-        "blanks": [{ "accept": ["Frage"], "stable_id": "blank-mxac06nh00f86" }],
-        "cloze_mode": "select",
-        "distractors": ["Antwort", "Bedingung", "Zahl"]
-      }
-    },
-    {
-      "id": "ex-tiles-umkehr",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "Die umgedrehte Frage",
-      "exercise": {
-        "id": "ex-tiles-umkehr",
-        "stable_id": "ex-mxac06nh00gla",
-        "type": "word_tiles",
-        "prompt": "Bilde die Frage, die Mutation Testing an deine Tests stellt.",
-        "card_ids": ["mutant", "getoetet"],
-        "tiles": ["Würde", "ein", "Test", "rot,", "wenn", "dieser", "Code", "falsch", "wäre?"]
-      }
-    },
-    {
-      "id": "ex-match-begriffe",
-      "type": "exercise",
-      "title": "Die Begriffe des Kapitels",
-      "exercise": {
-        "id": "ex-match-begriffe",
-        "stable_id": "ex-mxac06nh00hjv",
-        "type": "matching",
-        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
-        "card_ids": ["coverage", "assertion", "mutant", "getoetet", "ueberlebt", "mutation-score"],
-        "from_cards": true
-      }
-    },
-    {
-      "id": "ex-free-mutant",
-      "type": "exercise",
-      "title": "Ein Begriff",
-      "exercise": {
-        "id": "ex-free-mutant",
-        "stable_id": "ex-mxac06nh00ie0",
-        "type": "free_text",
-        "prompt": "Wie heißt eine Kopie des Programms mit genau einer kleinen Veränderung?",
-        "card_ids": ["mutant"],
-        "accept": ["Mutant", "ein Mutant", "der Mutant"],
-        "distractors": ["Assertion", "Mutation Score"],
-        "hint": "PIT erzeugt Hunderte davon, jeden mit einer einzigen Änderung."
       }
     },
     {
@@ -180,13 +162,165 @@
         "stable_id": "ex-mxac06nh00j8p",
         "type": "multiple_choice",
         "prompt": "Welcher Test hätte den Fehler `>` statt `>=` im `DiscountCalculator` gefunden?",
-        "card_ids": ["getoetet"],
+        "card_ids": [
+          "getoetet"
+        ],
         "options": [
-          { "text": "Ein Test mit genau 100 Euro, der 10 Euro Rabatt erwartet", "correct": true, "stable_id": "opt-mxac06nh00kma" },
-          { "text": "Ein weiterer Test mit 50 Euro, der keinen Rabatt erwartet", "stable_id": "opt-mxac06nh00lxy" },
-          { "text": "Ein weiterer Test mit 200 Euro, der 20 Euro Rabatt erwartet", "stable_id": "opt-mxac06nh00m1k" },
-          { "text": "Ein Test mit 100 Euro ohne Assertion", "stable_id": "opt-mxac06nh00n3b" }
+          {
+            "text": "Ein Test mit genau 100 Euro, der 10 Euro Rabatt erwartet",
+            "correct": true,
+            "stable_id": "opt-mxac06nh00kma"
+          },
+          {
+            "text": "Ein weiterer Test mit 50 Euro, der keinen Rabatt erwartet",
+            "stable_id": "opt-mxac06nh00lxy"
+          },
+          {
+            "text": "Ein weiterer Test mit 200 Euro, der 20 Euro Rabatt erwartet",
+            "stable_id": "opt-mxac06nh00m1k"
+          },
+          {
+            "text": "Ein Test mit 100 Euro ohne Assertion",
+            "stable_id": "opt-mxac06nh00n3b"
+          }
         ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Vier Stufen, dieselbe Frage",
+      "body": "# Vier Stufen, dieselbe Frage\n\n| Stufe | Frage |\n| --- | --- |\n| Zeilenabdeckung | Wurde jede Zeile ausgeführt? |\n| Zweigabdeckung | Wurde jede Verzweigung in beide Richtungen durchlaufen? |\n| Bedingungsabdeckung | War jede Teilbedingung einmal wahr und einmal falsch? |\n| Pfadabdeckung | Wurde jede Kombination von Verzweigungen durchlaufen? |\n\nDas Beispiel besteht alle vier Stufen, und der Fehler bleibt trotzdem unsichtbar. Strengere Coverage-Maße zerlegen das Programm feiner, stellen aber dieselbe Frage: Welche Teile sind gelaufen? Keines fragt, ob das Ergebnis geprüft wurde.\n\nCoverage bleibt nützlich, als Untergrenze und als Voraussetzung für Mutation Testing: Code, den kein Test ausführt, kann auch kein Test schützen.\n\nMutation Testing dreht die Frage um: **Würde ein Test rot, wenn dieser Code falsch wäre?**"
+    },
+    {
+      "id": "ex-mc-zweigabdeckung",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Die Frage der Zweigabdeckung",
+      "exercise": {
+        "id": "ex-mc-zweigabdeckung",
+        "stable_id": "ex-mxooj8qo001zf",
+        "type": "multiple_choice",
+        "prompt": "Coverage gibt es in vier Stufen. Welche Frage stellt die Zweigabdeckung?",
+        "card_ids": [
+          "coverage"
+        ],
+        "options": [
+          {
+            "text": "Wurde jede Verzweigung in beide Richtungen durchlaufen?",
+            "correct": true, "stable_id": "opt-mxooj8qo00279"
+          },
+          {
+            "text": "Wurde jede Zeile ausgeführt?", "stable_id": "opt-mxooj8qo0036a"
+          },
+          {
+            "text": "War jede Teilbedingung einmal wahr und einmal falsch?", "stable_id": "opt-mxooj8qo004r0"
+          },
+          {
+            "text": "Würde ein Test rot, wenn dieser Code falsch wäre?", "stable_id": "opt-mxooj8qo0058s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-cloze-frage",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Strengere Maße",
+      "exercise": {
+        "id": "ex-cloze-frage",
+        "stable_id": "ex-mxac06nh00e5a",
+        "type": "cloze",
+        "prompt": "Zeilen-, Zweig-, Bedingungs- und Pfadabdeckung messen unterschiedlich fein. Fülle die Lücke.",
+        "card_ids": [
+          "coverage"
+        ],
+        "sentence": "Strengere Coverage-Maße zerlegen das Programm feiner, stellen aber dieselbe ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Frage"
+            ],
+            "stable_id": "blank-mxac06nh00f86"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Antwort",
+          "Bedingung",
+          "Zahl"
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-umkehr",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Die umgedrehte Frage",
+      "exercise": {
+        "id": "ex-tiles-umkehr",
+        "stable_id": "ex-mxac06nh00gla",
+        "type": "word_tiles",
+        "prompt": "Mutation Testing dreht die Frage der Coverage um. Bilde die Frage, die es an deine Tests stellt.",
+        "card_ids": [
+          "mutant",
+          "getoetet"
+        ],
+        "tiles": [
+          "Würde",
+          "ein",
+          "Test",
+          "rot,",
+          "wenn",
+          "dieser",
+          "Code",
+          "falsch",
+          "wäre?"
+        ]
+      }
+    },
+    {
+      "id": "ex-match-begriffe",
+      "type": "exercise",
+      "title": "Die Begriffe des Kapitels",
+      "exercise": {
+        "id": "ex-match-begriffe",
+        "stable_id": "ex-mxac06nh00hjv",
+        "type": "matching",
+        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
+        "card_ids": [
+          "coverage",
+          "assertion",
+          "mutant",
+          "getoetet",
+          "ueberlebt",
+          "mutation-score"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "ex-free-mutant",
+      "type": "exercise",
+      "title": "Ein Begriff",
+      "exercise": {
+        "id": "ex-free-mutant",
+        "stable_id": "ex-mxac06nh00ie0",
+        "type": "free_text",
+        "prompt": "Wie heißt eine Kopie des Programms mit genau einer kleinen Veränderung?",
+        "card_ids": [
+          "mutant"
+        ],
+        "accept": [
+          "Mutant",
+          "ein Mutant",
+          "der Mutant"
+        ],
+        "distractors": [
+          "Assertion",
+          "Mutation Score"
+        ],
+        "hint": "PIT erzeugt Hunderte davon, jeden mit einer einzigen Änderung."
       }
     },
     {
@@ -205,12 +339,28 @@
         "stable_id": "ex-mxac06nh00ovq",
         "type": "multiple_choice",
         "prompt": "Welcher Test tötet den Mutanten `if (true)`?",
-        "card_ids": ["getoetet", "ueberlebt"],
+        "card_ids": [
+          "getoetet",
+          "ueberlebt"
+        ],
         "options": [
-          { "text": "`grantsNoDiscountForSmallOrders`", "correct": true, "stable_id": "opt-mxac06nh00pa0" },
-          { "text": "`grantsDiscountForLargeOrders`", "stable_id": "opt-mxac06nh00qiy" },
-          { "text": "Beide Tests", "stable_id": "opt-mxac06nh00r9f" },
-          { "text": "Keiner der beiden Tests", "stable_id": "opt-mxac06nh00sbz" }
+          {
+            "text": "`grantsNoDiscountForSmallOrders`",
+            "correct": true,
+            "stable_id": "opt-mxac06nh00pa0"
+          },
+          {
+            "text": "`grantsDiscountForLargeOrders`",
+            "stable_id": "opt-mxac06nh00qiy"
+          },
+          {
+            "text": "Beide Tests",
+            "stable_id": "opt-mxac06nh00r9f"
+          },
+          {
+            "text": "Keiner der beiden Tests",
+            "stable_id": "opt-mxac06nh00sbz"
+          }
         ]
       }
     },

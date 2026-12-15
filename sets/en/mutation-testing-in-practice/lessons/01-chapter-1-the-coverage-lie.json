@@ -5,7 +5,7 @@
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
-  "estimated_minutes": 12,
+  "estimated_minutes": 13,
   "cards": [
     {
       "id": "coverage",
@@ -14,7 +14,10 @@
       "back": "Share of the code that tests execute",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["chapter-1", "terms"]
+      "tags": [
+        "chapter-1",
+        "terms"
+      ]
     },
     {
       "id": "assertion",
@@ -23,7 +26,10 @@
       "back": "The check in a test that compares a result with an expectation",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["chapter-1", "terms"]
+      "tags": [
+        "chapter-1",
+        "terms"
+      ]
     },
     {
       "id": "mutant",
@@ -32,7 +38,10 @@
       "back": "A copy of the program with exactly one small change",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["chapter-1", "terms"]
+      "tags": [
+        "chapter-1",
+        "terms"
+      ]
     },
     {
       "id": "killed",
@@ -41,7 +50,10 @@
       "back": "At least one test turns red against the mutant",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["chapter-1", "terms"]
+      "tags": [
+        "chapter-1",
+        "terms"
+      ]
     },
     {
       "id": "survived",
@@ -50,7 +62,10 @@
       "back": "All tests stay green against the mutant",
       "media_type": "text",
       "difficulty": 1,
-      "tags": ["chapter-1", "terms"]
+      "tags": [
+        "chapter-1",
+        "terms"
+      ]
     },
     {
       "id": "mutation-score",
@@ -59,14 +74,17 @@
       "back": "Share of killed mutants among all generated ones",
       "media_type": "text",
       "difficulty": 2,
-      "tags": ["chapter-1", "terms"]
+      "tags": [
+        "chapter-1",
+        "terms"
+      ]
     }
   ],
   "steps": [
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "Green Isn't a Guarantee",
+      "title": "What Coverage Measures",
       "body": "# What Coverage Measures\n\nCoverage measures which code was **executed** during the test run. It doesn't measure whether a test checks the result.\n\nThe chapter's example is a `DiscountCalculator`. The discount of 10 percent was promised “from 100 euros.” The code has a `>` where a `>=` should be, and customers with exactly 100 euros get no discount. Two clean tests with real assertions check 50 and 200 euros. For exactly this class and these two tests, PIT printed:\n\n```text\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> Generated 4 mutations Killed 3 (75%)\n```\n\nEvery line is covered, and still one of four mutants survives: the one with the shifted boundary, which turns the `>` into `>=`. At 50 and 200 euros, both comparisons behave the same. The difference lies at exactly 100 euros, and no test checks there."
     },
     {
@@ -78,12 +96,25 @@
         "id": "ex-cloze-measures",
         "stable_id": "ex-mxac06tx0070q",
         "type": "cloze",
-        "prompt": "Fill in the gap.",
-        "card_ids": ["coverage"],
+        "prompt": "The sentence says what coverage tells you about a test run. Fill in the gap.",
+        "card_ids": [
+          "coverage"
+        ],
         "sentence": "Coverage measures which code was ___ during the test run. It doesn't measure whether a test checks the result.",
-        "blanks": [{ "accept": ["executed"], "stable_id": "blank-mxac06tx008qc" }],
+        "blanks": [
+          {
+            "accept": [
+              "executed"
+            ],
+            "stable_id": "blank-mxac06tx008qc"
+          }
+        ],
         "cloze_mode": "select",
-        "distractors": ["checked", "changed", "written"]
+        "distractors": [
+          "checked",
+          "changed",
+          "written"
+        ]
       }
     },
     {
@@ -96,78 +127,29 @@
         "stable_id": "ex-mxac06tx009yj",
         "type": "multiple_choice",
         "prompt": "For the `DiscountCalculator`, PIT reports 6 of 6 lines covered and 3 of 4 mutants killed. What follows?",
-        "card_ids": ["survived", "mutation-score"],
+        "card_ids": [
+          "survived",
+          "mutation-score"
+        ],
         "options": [
-          { "text": "One mutant survived: no test tells it apart from the original.", "correct": true, "stable_id": "opt-mxac06tx00a12" },
-          { "text": "One line was not executed by any test.", "stable_id": "opt-mxac06tx00bcb" },
-          { "text": "One of the two tests failed.", "stable_id": "opt-mxac06tx00cy7" },
-          { "text": "PIT couldn't generate one of the four mutants.", "stable_id": "opt-mxac06tx00dae" }
+          {
+            "text": "One mutant survived: no test tells it apart from the original.",
+            "correct": true,
+            "stable_id": "opt-mxac06tx00a12"
+          },
+          {
+            "text": "One line was not executed by any test.",
+            "stable_id": "opt-mxac06tx00bcb"
+          },
+          {
+            "text": "One of the two tests failed.",
+            "stable_id": "opt-mxac06tx00cy7"
+          },
+          {
+            "text": "PIT couldn't generate one of the four mutants.",
+            "stable_id": "opt-mxac06tx00dae"
+          }
         ]
-      }
-    },
-    {
-      "id": "theory-2",
-      "type": "theory",
-      "title": "Measuring More Finely Doesn't Help",
-      "body": "# Four Levels, the Same Question\n\n| Level | Question |\n| --- | --- |\n| Line coverage | Was every line executed? |\n| Branch coverage | Was every branch run through in both directions? |\n| Condition coverage | Was every sub-condition true once and false once? |\n| Path coverage | Was every combination of branches run through? |\n\nThe example passes all four levels, and the error stays invisible regardless. Stricter coverage measures break the program down more finely but ask the same question: Which parts ran? None asks whether the result was checked.\n\nCoverage stays useful, as a lower bound and as a prerequisite for mutation testing: code that no test executes, no test can protect.\n\nMutation testing turns the question around: **Would a test turn red if this code were wrong?**"
-    },
-    {
-      "id": "ex-cloze-question",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "Stricter measures",
-      "exercise": {
-        "id": "ex-cloze-question",
-        "stable_id": "ex-mxac06tx00ez0",
-        "type": "cloze",
-        "prompt": "Fill in the gap.",
-        "card_ids": ["coverage"],
-        "sentence": "Stricter coverage measures break the program down more finely but ask the same ___.",
-        "blanks": [{ "accept": ["question"], "stable_id": "blank-mxac06tx00fx5" }],
-        "cloze_mode": "select",
-        "distractors": ["answer", "condition", "number"]
-      }
-    },
-    {
-      "id": "ex-tiles-turn",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "The question turned around",
-      "exercise": {
-        "id": "ex-tiles-turn",
-        "stable_id": "ex-mxac06tx00gys",
-        "type": "word_tiles",
-        "prompt": "Build the question mutation testing asks of your tests.",
-        "card_ids": ["mutant", "killed"],
-        "tiles": ["Would", "a", "test", "turn", "red", "if", "this", "code", "were", "wrong?"]
-      }
-    },
-    {
-      "id": "ex-match-terms",
-      "type": "exercise",
-      "title": "Terms in this chapter",
-      "exercise": {
-        "id": "ex-match-terms",
-        "stable_id": "ex-mxac06tx00hc8",
-        "type": "matching",
-        "prompt": "Match each term with its meaning.",
-        "card_ids": ["coverage", "assertion", "mutant", "killed", "survived", "mutation-score"],
-        "from_cards": true
-      }
-    },
-    {
-      "id": "ex-free-mutant",
-      "type": "exercise",
-      "title": "One term",
-      "exercise": {
-        "id": "ex-free-mutant",
-        "stable_id": "ex-mxac06tx00ifc",
-        "type": "free_text",
-        "prompt": "What is a copy of the program with exactly one small change called?",
-        "card_ids": ["mutant"],
-        "accept": ["mutant", "a mutant", "the mutant"],
-        "distractors": ["assertion", "mutation score"],
-        "hint": "PIT generates hundreds of them, each with a single change."
       }
     },
     {
@@ -180,13 +162,166 @@
         "stable_id": "ex-mxac06tx00jg0",
         "type": "multiple_choice",
         "prompt": "Which test would have found the error `>` instead of `>=` in the `DiscountCalculator`?",
-        "card_ids": ["killed"],
+        "card_ids": [
+          "killed"
+        ],
         "options": [
-          { "text": "A test with exactly 100 euros that expects a 10-euro discount", "correct": true, "stable_id": "opt-mxac06tx00kk4" },
-          { "text": "Another test with 50 euros that expects no discount", "stable_id": "opt-mxac06tx00lnz" },
-          { "text": "Another test with 200 euros that expects a 20-euro discount", "stable_id": "opt-mxac06tx00mpe" },
-          { "text": "A test with 100 euros without an assertion", "stable_id": "opt-mxac06tx00ng2" }
+          {
+            "text": "A test with exactly 100 euros that expects a 10-euro discount",
+            "correct": true,
+            "stable_id": "opt-mxac06tx00kk4"
+          },
+          {
+            "text": "Another test with 50 euros that expects no discount",
+            "stable_id": "opt-mxac06tx00lnz"
+          },
+          {
+            "text": "Another test with 200 euros that expects a 20-euro discount",
+            "stable_id": "opt-mxac06tx00mpe"
+          },
+          {
+            "text": "A test with 100 euros without an assertion",
+            "stable_id": "opt-mxac06tx00ng2"
+          }
         ]
+      }
+    },
+    {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Four Levels, the Same Question",
+      "body": "# Four Levels, the Same Question\n\n| Level | Question |\n| --- | --- |\n| Line coverage | Was every line executed? |\n| Branch coverage | Was every branch run through in both directions? |\n| Condition coverage | Was every sub-condition true once and false once? |\n| Path coverage | Was every combination of branches run through? |\n\nThe example passes all four levels, and the error stays invisible regardless. Stricter coverage measures break the program down more finely but ask the same question: Which parts ran? None asks whether the result was checked.\n\nCoverage stays useful, as a lower bound and as a prerequisite for mutation testing: code that no test executes, no test can protect.\n\nMutation testing turns the question around: **Would a test turn red if this code were wrong?**"
+    },
+    {
+      "id": "ex-mc-branch-coverage",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The question of branch coverage",
+      "exercise": {
+        "id": "ex-mc-branch-coverage",
+        "stable_id": "ex-mxooj8qq006ed",
+        "type": "multiple_choice",
+        "prompt": "Coverage comes in four levels. Which question does branch coverage ask?",
+        "card_ids": [
+          "coverage"
+        ],
+        "options": [
+          {
+            "text": "Was every branch run through in both directions?",
+            "correct": true, "stable_id": "opt-mxooj8qq007qc"
+          },
+          {
+            "text": "Was every line executed?", "stable_id": "opt-mxooj8qq008tb"
+          },
+          {
+            "text": "Was every sub-condition true once and false once?", "stable_id": "opt-mxooj8qq009jz"
+          },
+          {
+            "text": "Would a test turn red if this code were wrong?", "stable_id": "opt-mxooj8qq00agh"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-cloze-question",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Stricter measures",
+      "exercise": {
+        "id": "ex-cloze-question",
+        "stable_id": "ex-mxac06tx00ez0",
+        "type": "cloze",
+        "prompt": "Line, branch, condition, and path coverage measure with different precision. Fill in the gap.",
+        "card_ids": [
+          "coverage"
+        ],
+        "sentence": "Stricter coverage measures break the program down more finely but ask the same ___.",
+        "blanks": [
+          {
+            "accept": [
+              "question"
+            ],
+            "stable_id": "blank-mxac06tx00fx5"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "answer",
+          "condition",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-turn",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "The question turned around",
+      "exercise": {
+        "id": "ex-tiles-turn",
+        "stable_id": "ex-mxac06tx00gys",
+        "type": "word_tiles",
+        "prompt": "Mutation testing turns the question of coverage around. Build the question it asks of your tests.",
+        "card_ids": [
+          "mutant",
+          "killed"
+        ],
+        "tiles": [
+          "Would",
+          "a",
+          "test",
+          "turn",
+          "red",
+          "if",
+          "this",
+          "code",
+          "were",
+          "wrong?"
+        ]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "Terms in this chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mxac06tx00hc8",
+        "type": "matching",
+        "prompt": "Match each term with its meaning.",
+        "card_ids": [
+          "coverage",
+          "assertion",
+          "mutant",
+          "killed",
+          "survived",
+          "mutation-score"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "ex-free-mutant",
+      "type": "exercise",
+      "title": "One term",
+      "exercise": {
+        "id": "ex-free-mutant",
+        "stable_id": "ex-mxac06tx00ifc",
+        "type": "free_text",
+        "prompt": "What is a copy of the program with exactly one small change called?",
+        "card_ids": [
+          "mutant"
+        ],
+        "accept": [
+          "mutant",
+          "a mutant",
+          "the mutant"
+        ],
+        "distractors": [
+          "assertion",
+          "mutation score"
+        ],
+        "hint": "PIT generates hundreds of them, each with a single change."
       }
     },
     {
@@ -205,12 +340,28 @@
         "stable_id": "ex-mxac06tx00out",
         "type": "multiple_choice",
         "prompt": "Which test kills the mutant `if (true)`?",
-        "card_ids": ["killed", "survived"],
+        "card_ids": [
+          "killed",
+          "survived"
+        ],
         "options": [
-          { "text": "`grantsNoDiscountForSmallOrders`", "correct": true, "stable_id": "opt-mxac06tx00p3g" },
-          { "text": "`grantsDiscountForLargeOrders`", "stable_id": "opt-mxac06tx00qst" },
-          { "text": "Both tests", "stable_id": "opt-mxac06tx00red" },
-          { "text": "Neither test", "stable_id": "opt-mxac06tx00sjp" }
+          {
+            "text": "`grantsNoDiscountForSmallOrders`",
+            "correct": true,
+            "stable_id": "opt-mxac06tx00p3g"
+          },
+          {
+            "text": "`grantsDiscountForLargeOrders`",
+            "stable_id": "opt-mxac06tx00qst"
+          },
+          {
+            "text": "Both tests",
+            "stable_id": "opt-mxac06tx00red"
+          },
+          {
+            "text": "Neither test",
+            "stable_id": "opt-mxac06tx00sjp"
+          }
         ]
       }
     },

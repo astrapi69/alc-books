@@ -5,7 +5,7 @@
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
-  "estimated_minutes": 13,
+  "estimated_minutes": 18,
   "cards": [
     {
       "id": "aequivalenter-mutant",
@@ -60,8 +60,8 @@
     {
       "id": "theory-1",
       "type": "theory",
-      "title": "Was Mutation Testing kostet",
-      "body": "# Die Rechnung\n\nMutation Testing ist teuer, weil es deine Tests nicht nur einmal ausführt, sondern einmal pro Mutant.\n\nAufwand ≈ Zahl der Mutanten × Laufzeit der Tests je Mutant\n\nEin Rechenbeispiel mit angenommenen Zahlen: Dein Projekt erzeugt 2.000 Mutanten, die Testsuite läuft 30 Sekunden. Läuft die ganze Suite gegen jeden Mutanten, sind das 60.000 Sekunden. Knapp 17 Stunden für einen einzigen Durchgang.\n\nCoverage kostet dagegen einen Testlauf mit etwas Messaufwand. Niemand rechnet heute noch naiv. Aber die Formel bleibt der Maßstab: Jede Optimierung senkt entweder die Zahl der Mutanten oder die Laufzeit pro Mutant.\n\n# Drei Hebel in deiner Hand\n\n**Der Umfang.** Niemand zwingt dich, das ganze Projekt zu mutieren. Über `targetClasses` beschränkst du den Lauf auf ein Paket oder eine einzelne Klasse. Für die tägliche Arbeit ist das der wichtigste Hebel: Du änderst eine Klasse, also mutierst du diese eine Klasse.\n\n**Die Operatoren.** Mehr Operatoren erzeugen mehr Mutanten. Im Begleitprojekt waren es vier ohne Angabe und fünf mit der Gruppe STRONGER, also ein Viertel mehr Arbeit für denselben Code.\n\n**Die Tests.** Der größte Hebel liegt außerhalb des Werkzeugs. Schnelle, eng geschnittene Unit-Tests machen Mutation Testing billig. Langsame Tests, die eine Datenbank oder einen Anwendungskontext hochfahren, machen es teuer, und zwar mit jedem Mutanten aufs Neue.\n\n# Was Timeouts kosten\n\nEin getöteter Mutant kostet wenig: Der erste rote Test beendet die Prüfung. Ein Mutant, der in eine Endlosschleife läuft, kostet am meisten.\n\nPIT misst im ersten Schritt, wie lange jeder Test gewöhnlich braucht. Gegen einen Mutanten darf er etwas länger laufen, bevor das Werkzeug abbricht. Dieser Spielraum besteht aus einem Faktor und einem festen Aufschlag. Jeder Timeout kostet deshalb mindestens den Aufschlag an Wartezeit, auch wenn der Test sonst in Millisekunden fertig wäre.\n\nDie Standardwerte: ein Faktor von 1,25 und ein Aufschlag von 4.000 Millisekunden. Ein Test, der gewöhnlich 20 Millisekunden braucht, darf gegen einen Mutanten also gut vier Sekunden laufen."
+      "title": "Die Rechnung",
+      "body": "# Die Rechnung\n\nMutation Testing ist teuer, weil es deine Tests nicht nur einmal ausführt, sondern einmal pro Mutant.\n\nAufwand ≈ Zahl der Mutanten × Laufzeit der Tests je Mutant\n\nEin Rechenbeispiel mit angenommenen Zahlen: Dein Projekt erzeugt 2.000 Mutanten, die Testsuite läuft 30 Sekunden. Läuft die ganze Suite gegen jeden Mutanten, sind das 60.000 Sekunden. Knapp 17 Stunden für einen einzigen Durchgang.\n\nCoverage kostet dagegen einen Testlauf mit etwas Messaufwand. Niemand rechnet heute noch naiv. Aber die Formel bleibt der Maßstab: Jede Optimierung senkt entweder die Zahl der Mutanten oder die Laufzeit pro Mutant."
     },
     {
       "id": "ex-cloze-pro-mutant",
@@ -72,14 +72,15 @@
         "id": "ex-cloze-pro-mutant",
         "stable_id": "ex-mxach1i100vbs",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
+        "prompt": "Die Rechnung hinter den Kosten von Mutation Testing. Fülle die Lücke im Satz.",
         "card_ids": [],
         "sentence": "Mutation Testing ist teuer, weil es deine Tests nicht nur einmal ausführt, sondern einmal pro ___.",
         "blanks": [
           {
             "accept": [
               "Mutant"
-            ], "stable_id": "blank-mxach1i100w2j"
+            ],
+            "stable_id": "blank-mxach1i100w2j"
           }
         ],
         "cloze_mode": "select",
@@ -104,16 +105,20 @@
         "options": [
           {
             "text": "60.000 Sekunden, knapp 17 Stunden",
-            "correct": true, "stable_id": "opt-mxach1i100yh7"
+            "correct": true,
+            "stable_id": "opt-mxach1i100yh7"
           },
           {
-            "text": "30 Sekunden, denn die Suite läuft nur einmal", "stable_id": "opt-mxach1i100zm3"
+            "text": "30 Sekunden, denn die Suite läuft nur einmal",
+            "stable_id": "opt-mxach1i100zm3"
           },
           {
-            "text": "2.000 Sekunden", "stable_id": "opt-mxach1i1010d1"
+            "text": "2.000 Sekunden",
+            "stable_id": "opt-mxach1i1010d1"
           },
           {
-            "text": "30 Stunden", "stable_id": "opt-mxach1i10110t"
+            "text": "30 Stunden",
+            "stable_id": "opt-mxach1i10110t"
           }
         ]
       }
@@ -121,13 +126,112 @@
     {
       "id": "theory-2",
       "type": "theory",
-      "title": "Äquivalente Mutanten und blinde Flecken",
-      "body": "# Äquivalente Mutanten\n\nRechenzeit kostet Geld. Äquivalente Mutanten kosten etwas Wertvolleres: deine Aufmerksamkeit.\n\n```java\npublic int max(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n```\n\nDer Grenzwert-Operator macht aus `a > b` ein `a >= b`. Der einzige Fall, in dem sich etwas ändert, ist `a == b`. Dann gibt das Original `b` zurück und der Mutant `a`. Beide Werte sind gleich.\n\nDu kannst Tests schreiben, bis du schwarz wirst. Dieser Mutant überlebt, weil es am Verhalten nichts zu unterscheiden gibt.\n\nSo gehst du damit um:\n\n1. **Erst zweifeln.** Die meisten Überlebenden sind echte Lücken. Halte einen Mutanten erst für äquivalent, wenn du erklären kannst, warum kein Eingabewert einen Unterschied macht.\n2. **Den Code hinterfragen.** Ein äquivalenter Mutant zeigt oft auf überflüssigen oder umständlichen Code. Lässt sich die Stelle einfacher schreiben, verschwindet der Mutant.\n3. **Akzeptieren und festhalten.** Bleibt er äquivalent, dann notiere es oder schließe die Stelle aus. Sonst prüft ihn in drei Monaten der Nächste noch einmal.\n4. **Kein 100-Prozent-Ziel setzen.** Wer die volle Punktzahl erzwingt, zwingt sein Team, gegen Mutanten zu kämpfen, die nicht sterben können.\n\n# Was Mutation Testing nicht findet\n\nMutation Testing prüft, ob deine Tests den vorhandenen Code absichern. Mehr nicht. Drei Arten von Fehlern bleiben unsichtbar:\n\n- **Fehlender Code.** Eine vergessene Anforderung erzeugt keinen Mutanten. Was nicht da ist, kann niemand verändern.\n- **Falsch verstandene Anforderungen.** Wenn Code und Test denselben Irrtum teilen, sterben alle Mutanten, und das Programm ist trotzdem falsch.\n- **Alles jenseits der Unit-Tests.** Performance, Nebenläufigkeit und das Zusammenspiel von Systemen misst die Methode nicht.\n\nEin hoher Mutation Score heißt also nicht fehlerfrei. Er heißt: Was du gebaut hast, ist gut bewacht."
+      "title": "Drei Hebel in deiner Hand",
+      "body": "# Drei Hebel in deiner Hand\n\n**Der Umfang.** Niemand zwingt dich, das ganze Projekt zu mutieren. Über `targetClasses` beschränkst du den Lauf auf ein Paket oder eine einzelne Klasse. Für die tägliche Arbeit ist das der wichtigste Hebel: Du änderst eine Klasse, also mutierst du diese eine Klasse.\n\n**Die Operatoren.** Mehr Operatoren erzeugen mehr Mutanten. Im Begleitprojekt waren es vier ohne Angabe und fünf mit der Gruppe STRONGER, also ein Viertel mehr Arbeit für denselben Code.\n\n**Die Tests.** Der größte Hebel liegt außerhalb des Werkzeugs. Schnelle, eng geschnittene Unit-Tests machen Mutation Testing billig. Langsame Tests, die eine Datenbank oder einen Anwendungskontext hochfahren, machen es teuer, und zwar mit jedem Mutanten aufs Neue."
+    },
+    {
+      "id": "ex-mc-operatoren-aufwand",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Mehr Operatoren, mehr Arbeit",
+      "exercise": {
+        "id": "ex-mc-operatoren-aufwand",
+        "stable_id": "ex-mxooj8qt019sg",
+        "type": "multiple_choice",
+        "prompt": "Im Begleitprojekt erzeugte derselbe Code vier Mutanten ohne Angabe und fünf mit der Gruppe STRONGER. Wie viel mehr Arbeit bedeutet das?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Ein Viertel mehr Arbeit",
+            "correct": true,
+            "stable_id": "opt-mxooj8qt01a3o"
+          },
+          {
+            "text": "Doppelt so viel Arbeit",
+            "stable_id": "opt-mxooj8qt01bx1"
+          },
+          {
+            "text": "Ein Fünftel mehr Arbeit",
+            "stable_id": "opt-mxooj8qt01cha"
+          },
+          {
+            "text": "Keine, denn die Tests bleiben dieselben",
+            "stable_id": "opt-mxooj8qt01d15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-schnelle-tests",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Schnelle Tests machen es billig",
+      "exercise": {
+        "id": "ex-tiles-schnelle-tests",
+        "stable_id": "ex-mxooj8qt01eh0",
+        "type": "word_tiles",
+        "prompt": "Der größte Hebel für die Kosten liegt außerhalb des Werkzeugs. Bilde den Satz, der ihn nennt.",
+        "card_ids": [],
+        "tiles": [
+          "Schnelle,",
+          "eng",
+          "geschnittene",
+          "Unit-Tests",
+          "machen",
+          "Mutation",
+          "Testing",
+          "billig."
+        ]
+      }
+    },
+    {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "Was Timeouts kosten",
+      "body": "# Was Timeouts kosten\n\nEin getöteter Mutant kostet wenig: Der erste rote Test beendet die Prüfung. Ein Mutant, der in eine Endlosschleife läuft, kostet am meisten.\n\nPIT misst im ersten Schritt, wie lange jeder Test gewöhnlich braucht. Gegen einen Mutanten darf er etwas länger laufen, bevor das Werkzeug abbricht. Dieser Spielraum besteht aus einem Faktor und einem festen Aufschlag. Jeder Timeout kostet deshalb mindestens den Aufschlag an Wartezeit, auch wenn der Test sonst in Millisekunden fertig wäre.\n\nDie Standardwerte: ein Faktor von 1,25 und ein Aufschlag von 4.000 Millisekunden. Ein Test, der gewöhnlich 20 Millisekunden braucht, darf gegen einen Mutanten also gut vier Sekunden laufen."
+    },
+    {
+      "id": "ex-mc-timeout-dauer",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Wie lange ein Test laufen darf",
+      "exercise": {
+        "id": "ex-mc-timeout-dauer",
+        "stable_id": "ex-mxooj8qt01f0x",
+        "type": "multiple_choice",
+        "prompt": "Ein Test braucht gewöhnlich 20 Millisekunden. Wie lange darf er mit den Standardwerten von PIT gegen einen Mutanten laufen, bevor das Werkzeug abbricht?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Gut vier Sekunden",
+            "correct": true,
+            "stable_id": "opt-mxooj8qt01gzc"
+          },
+          {
+            "text": "Nur wenige Millisekunden länger als gewöhnlich",
+            "stable_id": "opt-mxooj8qt01h6n"
+          },
+          {
+            "text": "Genau 20 Millisekunden",
+            "stable_id": "opt-mxooj8qt01is7"
+          },
+          {
+            "text": "Etwa 1,25 Sekunden",
+            "stable_id": "opt-mxooj8qt01j6b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "Äquivalente Mutanten",
+      "body": "# Äquivalente Mutanten\n\nRechenzeit kostet Geld. Äquivalente Mutanten kosten etwas Wertvolleres: deine Aufmerksamkeit.\n\n```java\npublic int max(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}\n```\n\nDer Grenzwert-Operator macht aus `a > b` ein `a >= b`. Der einzige Fall, in dem sich etwas ändert, ist `a == b`. Dann gibt das Original `b` zurück und der Mutant `a`. Beide Werte sind gleich.\n\nDu kannst Tests schreiben, bis du schwarz wirst. Dieser Mutant überlebt, weil es am Verhalten nichts zu unterscheiden gibt."
     },
     {
       "id": "ex-free-aequivalent",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-4",
       "title": "Ein Begriff",
       "exercise": {
         "id": "ex-free-aequivalent",
@@ -152,32 +256,89 @@
       }
     },
     {
-      "id": "ex-tiles-bewacht",
+      "id": "ex-mc-max-aequivalent",
       "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "Was ein hoher Score heißt",
+      "theory_ref": "theory-4",
+      "title": "Warum der Mutant bei max überlebt",
       "exercise": {
-        "id": "ex-tiles-bewacht",
-        "stable_id": "ex-mxach1i1013pt",
-        "type": "word_tiles",
-        "prompt": "Bilde den Satz, der einen hohen Mutation Score einordnet.",
-        "card_ids": [],
-        "tiles": [
-          "Ein",
-          "hoher",
-          "Mutation",
-          "Score",
-          "heißt",
-          "also",
-          "nicht",
-          "fehlerfrei."
+        "id": "ex-mc-max-aequivalent",
+        "stable_id": "ex-mxooj8qt01kvc",
+        "type": "multiple_choice",
+        "prompt": "In der Methode `max(int a, int b)` macht der Grenzwert-Operator aus `a > b` ein `a >= b`, und der Mutant überlebt. Warum?",
+        "card_ids": [
+          "aequivalenter-mutant"
+        ],
+        "options": [
+          {
+            "text": "Nur bei `a == b` ändert sich etwas, und dann sind beide Rückgabewerte gleich.",
+            "correct": true,
+            "stable_id": "opt-mxooj8qt01l19"
+          },
+          {
+            "text": "Kein Test führt die Zeile mit der Bedingung aus.",
+            "stable_id": "opt-mxooj8qt01mf1"
+          },
+          {
+            "text": "Die Assertion der Tests ist zu grob.",
+            "stable_id": "opt-mxooj8qt01n68"
+          },
+          {
+            "text": "Der Mutant läuft in eine Endlosschleife.",
+            "stable_id": "opt-mxooj8qt01op4"
+          }
         ]
       }
     },
     {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "So gehst du mit äquivalenten Mutanten um",
+      "body": "# So gehst du mit äquivalenten Mutanten um\n\nSo gehst du damit um:\n\n1. **Erst zweifeln.** Die meisten Überlebenden sind echte Lücken. Halte einen Mutanten erst für äquivalent, wenn du erklären kannst, warum kein Eingabewert einen Unterschied macht.\n2. **Den Code hinterfragen.** Ein äquivalenter Mutant zeigt oft auf überflüssigen oder umständlichen Code. Lässt sich die Stelle einfacher schreiben, verschwindet der Mutant.\n3. **Akzeptieren und festhalten.** Bleibt er äquivalent, dann notiere es oder schließe die Stelle aus. Sonst prüft ihn in drei Monaten der Nächste noch einmal.\n4. **Kein 100-Prozent-Ziel setzen.** Wer die volle Punktzahl erzwingt, zwingt sein Team, gegen Mutanten zu kämpfen, die nicht sterben können."
+    },
+    {
+      "id": "ex-mc-erst-zweifeln",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "Wann ein Mutant äquivalent ist",
+      "exercise": {
+        "id": "ex-mc-erst-zweifeln",
+        "stable_id": "ex-mxooj8qt01pnj",
+        "type": "multiple_choice",
+        "prompt": "Ein Mutant überlebt, und du fragst dich, ob er äquivalent ist. Wann darfst du ihn dafür halten?",
+        "card_ids": [
+          "aequivalenter-mutant"
+        ],
+        "options": [
+          {
+            "text": "Erst wenn du erklären kannst, warum kein Eingabewert einen Unterschied macht.",
+            "correct": true,
+            "stable_id": "opt-mxooj8qt01qcs"
+          },
+          {
+            "text": "Sobald er überlebt.",
+            "stable_id": "opt-mxooj8qt01r47"
+          },
+          {
+            "text": "Sobald er an einer Grenze sitzt.",
+            "stable_id": "opt-mxooj8qt01sc4"
+          },
+          {
+            "text": "Sobald der Mutation Score unter 100 Prozent bleibt.",
+            "stable_id": "opt-mxooj8qt01tih"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-6",
+      "type": "theory",
+      "title": "Was Mutation Testing nicht findet",
+      "body": "# Was Mutation Testing nicht findet\n\nMutation Testing prüft, ob deine Tests den vorhandenen Code absichern. Mehr nicht. Drei Arten von Fehlern bleiben unsichtbar:\n\n- **Fehlender Code.** Eine vergessene Anforderung erzeugt keinen Mutanten. Was nicht da ist, kann niemand verändern.\n- **Falsch verstandene Anforderungen.** Wenn Code und Test denselben Irrtum teilen, sterben alle Mutanten, und das Programm ist trotzdem falsch.\n- **Alles jenseits der Unit-Tests.** Performance, Nebenläufigkeit und das Zusammenspiel von Systemen misst die Methode nicht.\n\nEin hoher Mutation Score heißt also nicht fehlerfrei. Er heißt: Was du gebaut hast, ist gut bewacht."
+    },
+    {
       "id": "ex-mc-blinder-fleck",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-6",
       "title": "Der blinde Fleck",
       "exercise": {
         "id": "ex-mc-blinder-fleck",
@@ -188,17 +349,43 @@
         "options": [
           {
             "text": "Eine vergessene Anforderung, also fehlender Code",
-            "correct": true, "stable_id": "opt-mxach1i1015nd"
+            "correct": true,
+            "stable_id": "opt-mxach1i1015nd"
           },
           {
-            "text": "Eine Grenze, die kein Test prüft", "stable_id": "opt-mxach1i1016fi"
+            "text": "Eine Grenze, die kein Test prüft",
+            "stable_id": "opt-mxach1i1016fi"
           },
           {
-            "text": "Eine Assertion, die zu grob ist", "stable_id": "opt-mxach1i1017bb"
+            "text": "Eine Assertion, die zu grob ist",
+            "stable_id": "opt-mxach1i1017bb"
           },
           {
-            "text": "Ein `void`-Aufruf, den man löschen kann, ohne dass ein Test es merkt", "stable_id": "opt-mxach1i1018jg"
+            "text": "Ein `void`-Aufruf, den man löschen kann, ohne dass ein Test es merkt",
+            "stable_id": "opt-mxach1i1018jg"
           }
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-bewacht",
+      "type": "exercise",
+      "theory_ref": "theory-6",
+      "title": "Was ein hoher Score heißt",
+      "exercise": {
+        "id": "ex-tiles-bewacht",
+        "stable_id": "ex-mxach1i1013pt",
+        "type": "word_tiles",
+        "prompt": "Mutation Testing findet nicht jeden Fehler. Bilde den Satz, der einen hohen Mutation Score einordnet.",
+        "card_ids": [],
+        "tiles": [
+          "Ein",
+          "hoher",
+          "Mutation",
+          "Score",
+          "heißt",
+          "nicht",
+          "fehlerfrei."
         ]
       }
     },
@@ -243,16 +430,20 @@
         "options": [
           {
             "text": "Nein: Bei `age == 18` unterscheiden sich Original und Mutant, es ist eine Testlücke.",
-            "correct": true, "stable_id": "opt-mxach1i101bh3"
+            "correct": true,
+            "stable_id": "opt-mxach1i101bh3"
           },
           {
-            "text": "Ja: Beide Tests bleiben grün, also ist der Mutant äquivalent.", "stable_id": "opt-mxach1i101cwi"
+            "text": "Ja: Beide Tests bleiben grün, also ist der Mutant äquivalent.",
+            "stable_id": "opt-mxach1i101cwi"
           },
           {
-            "text": "Ja: Jeder Überlebende an einer Grenze ist äquivalent.", "stable_id": "opt-mxach1i101dbr"
+            "text": "Ja: Jeder Überlebende an einer Grenze ist äquivalent.",
+            "stable_id": "opt-mxach1i101dbr"
           },
           {
-            "text": "Nein: Der Test mit 30 Jahren zeigt den Unterschied.", "stable_id": "opt-mxach1i101e32"
+            "text": "Nein: Der Test mit 30 Jahren zeigt den Unterschied.",
+            "stable_id": "opt-mxach1i101e32"
           }
         ]
       }

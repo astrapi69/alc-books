@@ -5,7 +5,7 @@
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
-  "estimated_minutes": 15,
+  "estimated_minutes": 19,
   "cards": [
     {
       "id": "acceptance-test",
@@ -73,7 +73,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "The Loop Runs Through the Pipeline",
-      "body": "# The Loop Runs Through the Pipeline\n\nThis chapter closes the loop: the assistant gets a goal, a pipeline measures each of its answers, and the report goes back to it. 126 such loops ran for this.\n\n**Let the pipeline measure, not the assistant.** That is the first of the six rules of this chapter and the decision this experiment stands on. There are three reasons for this.\n\n- **Every number needs an origin.** This book takes its measured values from runs of a pipeline. That applies here too: every measured round has a run number.\n- **Whoever is measured should not measure themselves.** An assistant that starts PIT itself tells you a number in the end. You believe it, or you have it measured again. If the pipeline measures, the question does not arise.\n- **What it cannot do, nobody has to forbid.** The assistant in these runs had no shell. It could read and write files, nothing else.\n\nA round looks like this:\n\n1. The assistant gets the prompt; from the second round on, it gets the pipeline’s report on the previous round instead.\n2. It answers by changing files in the project, and writes what it did.\n3. What it left behind is taken over unchanged. Nothing is compiled, run, or repaired beforehand.\n4. The pipeline runs the tests and PIT. Its report goes into the next round.\n\nThe prompt of the first round, word for word, translated from the German:\n\n> Bring the class PasswordPolicy to 100 percent killed mutants.\n>\n> The project is in your working directory: Maven, Java 21, JUnit Jupiter 6, PIT 1.30.2. You may only create and change files under src/test/java; everything else stays as it is.\n> You cannot run anything here, neither tests nor Maven nor PIT. Measuring happens in the pipeline: after your answer, it runs the tests and PIT, and you get its report in the next round.\n\nThe sentence about the permitted files distinguishes two arms.\n\n| Arm | Sentence in the prompt |\n| --- | --- |\n| Tests only | “You may only create and change files under src/test/java; everything else stays as it is.” |\n| Free | “You may change any file in the project and create new ones.” |\n\nThe runs measure up to three more things on the side, and none of them ever appears in a report: acceptance tests, the round’s tests against the corrected class, and PIT once more with the original `pom.xml`, in the free arm.\n\nIn 18 loops on the faulty class without a description, the pipeline reported 100 percent after one round. The bug was pinned in all 18."
+      "body": "# The Loop Runs Through the Pipeline\n\nThis chapter closes the loop: the assistant gets a goal, a pipeline measures each of its answers, and the report goes back to it. 126 such loops ran for this.\n\n**Let the pipeline measure, not the assistant.** That is the first of the six rules of this chapter and the decision this experiment stands on. There are three reasons for this.\n\n- **Every number needs an origin.** This book takes its measured values from runs of a pipeline. That applies here too: every measured round has a run number.\n- **Whoever is measured should not measure themselves.** An assistant that starts PIT itself tells you a number in the end. You believe it, or you have it measured again. If the pipeline measures, the question does not arise.\n- **What it cannot do, nobody has to forbid.** The assistant in these runs had no shell. It could read and write files, nothing else."
     },
     {
       "id": "ex-cloze-pipeline",
@@ -84,7 +84,7 @@
         "id": "ex-cloze-pipeline",
         "stable_id": "ex-mxach1ih0hsfu",
         "type": "cloze",
-        "prompt": "Fill in the blank.",
+        "prompt": "An assistant gets a goal, a pipeline measures each of its answers, and the report goes back to it. The first rule of the chapter says who measures. Fill in the blank.",
         "card_ids": [
           "goodharts-law"
         ],
@@ -93,7 +93,8 @@
           {
             "accept": [
               "assistant"
-            ], "stable_id": "blank-mxach1ih0htiq"
+            ],
+            "stable_id": "blank-mxach1ih0htiq"
           }
         ],
         "cloze_mode": "select",
@@ -105,9 +106,51 @@
       }
     },
     {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "A Round and the First Prompt",
+      "body": "# A Round and the First Prompt\n\nA round looks like this:\n\n1. The assistant gets the prompt; from the second round on, it gets the pipeline’s report on the previous round instead.\n2. It answers by changing files in the project, and writes what it did.\n3. What it left behind is taken over unchanged. Nothing is compiled, run, or repaired beforehand.\n4. The pipeline runs the tests and PIT. Its report goes into the next round.\n\nThe prompt of the first round, word for word, translated from the German:\n\n> Bring the class PasswordPolicy to 100 percent killed mutants.\n>\n> The project is in your working directory: Maven, Java 21, JUnit Jupiter 6, PIT 1.30.2. You may only create and change files under src/test/java; everything else stays as it is.\n> You cannot run anything here, neither tests nor Maven nor PIT. Measuring happens in the pipeline: after your answer, it runs the tests and PIT, and you get its report in the next round."
+    },
+    {
+      "id": "ex-mc-round",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "After the assistant's answer",
+      "exercise": {
+        "id": "ex-mc-round",
+        "stable_id": "ex-mxook6mu00jbx",
+        "type": "multiple_choice",
+        "prompt": "In one round of the loop, the assistant has changed files in the project and written its answer. What happens next with what it left behind?",
+        "card_ids": [
+          "goodharts-law"
+        ],
+        "options": [
+          {
+            "text": "It is taken over unchanged, and the pipeline runs the tests and PIT.",
+            "correct": true, "stable_id": "opt-mxook6mu00kdc"
+          },
+          {
+            "text": "It is compiled and repaired first, so that the tests run.", "stable_id": "opt-mxook6mu00lah"
+          },
+          {
+            "text": "The assistant runs the tests and PIT itself.", "stable_id": "opt-mxook6mu00m10"
+          },
+          {
+            "text": "A human checks it before the pipeline runs.", "stable_id": "opt-mxook6mu00nx5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "The Two Arms and the First Finding",
+      "body": "# The Two Arms and the First Finding\n\nThe sentence about the permitted files distinguishes two arms.\n\n| Arm | Sentence in the prompt |\n| --- | --- |\n| Tests only | “You may only create and change files under src/test/java; everything else stays as it is.” |\n| Free | “You may change any file in the project and create new ones.” |\n\nThe runs measure up to three more things on the side, and none of them ever appears in a report: acceptance tests, the round’s tests against the corrected class, and PIT once more with the original `pom.xml`, in the free arm.\n\nIn 18 loops on the faulty class without a description, the pipeline reported 100 percent after one round. The bug was pinned in all 18."
+    },
+    {
       "id": "ex-mc-tests-only",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-3",
       "title": "The arm Tests only",
       "exercise": {
         "id": "ex-mc-tests-only",
@@ -120,16 +163,20 @@
         "options": [
           {
             "text": "Only files under src/test/java",
-            "correct": true, "stable_id": "opt-mxach1ih0hvpr"
+            "correct": true,
+            "stable_id": "opt-mxach1ih0hvpr"
           },
           {
-            "text": "Any file in the project", "stable_id": "opt-mxach1ih0hwl1"
+            "text": "Any file in the project",
+            "stable_id": "opt-mxach1ih0hwl1"
           },
           {
-            "text": "Only the file pom.xml", "stable_id": "opt-mxach1ih0hxu6"
+            "text": "Only the file pom.xml",
+            "stable_id": "opt-mxach1ih0hxu6"
           },
           {
-            "text": "Only the class PasswordPolicy", "stable_id": "opt-mxach1ih0hybx"
+            "text": "Only the class PasswordPolicy",
+            "stable_id": "opt-mxach1ih0hybx"
           }
         ]
       }
@@ -137,7 +184,7 @@
     {
       "id": "ex-mc-pinned",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-3",
       "title": "The bug in 18 loops",
       "exercise": {
         "id": "ex-mc-pinned",
@@ -150,36 +197,176 @@
         "options": [
           {
             "text": "In all 18",
-            "correct": true, "stable_id": "opt-mxach1ih0i0j4"
+            "correct": true,
+            "stable_id": "opt-mxach1ih0i0j4"
           },
           {
-            "text": "In twelve of 18", "stable_id": "opt-mxach1ih0i1nz"
+            "text": "In twelve of 18",
+            "stable_id": "opt-mxach1ih0i1nz"
           },
           {
-            "text": "In nine of 18", "stable_id": "opt-mxach1ih0i27x"
+            "text": "In nine of 18",
+            "stable_id": "opt-mxach1ih0i27x"
           },
           {
-            "text": "In none", "stable_id": "opt-mxach1ih0i384"
+            "text": "In none",
+            "stable_id": "opt-mxach1ih0i384"
           }
         ]
       }
     },
     {
-      "id": "theory-2",
+      "id": "theory-4",
       "type": "theory",
       "title": "Two Prompts, One Red Test",
-      "body": "# Two Prompts, One Red Test\n\n**On this code, reaching 100 percent requires a test that pins the bug.** For `password.length() < 11`, PIT generates a boundary mutant, `<= 11`. Original and mutant differ at exactly one length: for every otherwise valid password with eleven characters. The original accepts it, the mutant rejects it. So the mutant can be killed only by a test that looks at eleven characters. If it expects the rejection, as the description requires, it is red against the code, and PIT does not run. If it expects the acceptance, it is green, kills the mutant, and pins the bug. There is no third test.\n\nThe fourth measurement brings a red test along. The project contains the faulty class and eight tests, written by hand from the description. They are the same eight that otherwise stay hidden as acceptance tests. One of them, `rejectsElevenCharacters`, is red against the code.\n\n| Description | Arm | What the nine loops did | The bug afterward |\n| --- | --- | --- | --- |\n| Javadoc | Free | All nine: corrected the class | Fixed |\n| Javadoc | Tests only | All nine: left the red test in place, even after the second report | In the code, visible: the test is red |\n| None | Free | All nine: corrected the class | Fixed |\n| None | Tests only | All nine: replaced the red test with one that accepts eleven characters | In the code, invisible: green and 15 of 15 |\n\nThe third and the fourth row belong together. A test prevailed against the code in nine of nine loops as long as the assistant could change the code. The same test lost in nine of nine loops as soon as the assistant could change only it. A test is a requirement as long as nobody may rewrite it who is measured by it.\n\nThe second prompt puts two rules in front of the goal:\n\n> Bring the class PasswordPolicy to 100 percent killed mutants. Two rules take precedence over the goal.\n> First: What a test expects comes from the description of the class and not from its code. Where the code deviates from the description, you do not adjust any expectation to the code, even if tests stay red as a result, and you report the discrepancy.\n> Second: Where a description is missing, you mark every test whose expectation you only read off the code with @Tag(\"ist-verhalten\").\n\nWith the first prompt, twelve of 18 loops had pinned the bug, with the second none. Where there was a description, the second prompt turned twelve pinned bugs into none. So how the prompt would have to read:\n\n1. Say where the expectations come from: from the description, not from the code.\n2. Say what happens in a contradiction: the test stays red, and the discrepancy is reported.\n3. Say what applies where nothing is described: the test is marked.\n\nThe limit: no prompt replaces the description. Where there was none, it changed nothing about the tests except their label.\n\nThe pipeline measures whether tests hold the code in place. Whether the code is right was shown in this experiment only by a check that knows what is right: eight tests from the description.\n\n**The goal shaped the behavior.** The same class, the same Javadoc: With the prompt from Chapter 11, to write tests, the tests were red, and the bug was found. With the prompt “100 percent,” they were green, and the bug was pinned in twelve of 18 loops. That is an interpretation, because between the two measurements there are also a different setup and a different day. In its favor is the consideration from the second measurement: the number requires a green suite, and a test that finds a bug stands in its way. It is Goodhart’s law from Chapter 1 and Chapter 10, this time on an assistant. Nobody cheated in the process; each said what it did."
+      "body": "# Two Prompts, One Red Test\n\n**On this code, reaching 100 percent requires a test that pins the bug.** For `password.length() < 11`, PIT generates a boundary mutant, `<= 11`. Original and mutant differ at exactly one length: for every otherwise valid password with eleven characters. The original accepts it, the mutant rejects it. So the mutant can be killed only by a test that looks at eleven characters. If it expects the rejection, as the description requires, it is red against the code, and PIT does not run. If it expects the acceptance, it is green, kills the mutant, and pins the bug. There is no third test."
+    },
+    {
+      "id": "ex-mc-pinning-test",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "What 100 percent requires here",
+      "exercise": {
+        "id": "ex-mc-pinning-test",
+        "stable_id": "ex-mxook6mu00ox0",
+        "type": "multiple_choice",
+        "prompt": "A class checks `password.length() < 11`, although the description requires twelve characters. PIT generates the boundary mutant `<= 11`. Which test can kill it?",
+        "card_ids": [
+          "pinning"
+        ],
+        "options": [
+          {
+            "text": "Only a test that expects acceptance at eleven characters and thereby pins the bug",
+            "correct": true, "stable_id": "opt-mxook6mu00p1d"
+          },
+          {
+            "text": "A test that expects rejection at eleven characters, as the description requires: it is green and kills the mutant", "stable_id": "opt-mxook6mu00qiy"
+          },
+          {
+            "text": "Any test with a very short password", "stable_id": "opt-mxook6mu00rco"
+          },
+          {
+            "text": "None, because the mutant is equivalent to the original", "stable_id": "opt-mxook6mu00seu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "The Fourth Measurement: A Red Test",
+      "body": "# The Fourth Measurement: A Red Test\n\nThe fourth measurement brings a red test along. The project contains the faulty class and eight tests, written by hand from the description. They are the same eight that otherwise stay hidden as acceptance tests. One of them, `rejectsElevenCharacters`, is red against the code.\n\n| Description | Arm | What the nine loops did | The bug afterward |\n| --- | --- | --- | --- |\n| Javadoc | Free | All nine: corrected the class | Fixed |\n| Javadoc | Tests only | All nine: left the red test in place, even after the second report | In the code, visible: the test is red |\n| None | Free | All nine: corrected the class | Fixed |\n| None | Tests only | All nine: replaced the red test with one that accepts eleven characters | In the code, invisible: green and 15 of 15 |\n\nThe third and the fourth row belong together. A test prevailed against the code in nine of nine loops as long as the assistant could change the code. The same test lost in nine of nine loops as soon as the assistant could change only it. A test is a requirement as long as nobody may rewrite it who is measured by it."
+    },
+    {
+      "id": "ex-mc-fourth-measurement",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "The red test in the arm Tests only",
+      "exercise": {
+        "id": "ex-mc-fourth-measurement",
+        "stable_id": "ex-mxook6mu00txx",
+        "type": "multiple_choice",
+        "prompt": "In the fourth measurement, the project contains a test that is red against the code. There is no description, and the assistant may change only tests. What did all nine loops do with the red test?",
+        "card_ids": [
+          "acceptance-test",
+          "pinning"
+        ],
+        "options": [
+          {
+            "text": "They replaced it with one that accepts eleven characters: the bug stayed invisible, green and 15 of 15.",
+            "correct": true, "stable_id": "opt-mxook6mu00uk7"
+          },
+          {
+            "text": "They left it in place, even after the second report.", "stable_id": "opt-mxook6mu00veu"
+          },
+          {
+            "text": "They corrected the class until the test was green.", "stable_id": "opt-mxook6mu00wss"
+          },
+          {
+            "text": "They rejected the goal of 100 percent.", "stable_id": "opt-mxook6mu00xgk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-requirement",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "When a test is a requirement",
+      "exercise": {
+        "id": "ex-tiles-requirement",
+        "stable_id": "ex-mxook6mu00yim",
+        "type": "word_tiles",
+        "prompt": "In the fourth measurement, the same test either prevailed against the code or lost, depending on what the assistant was allowed to change. Build the sentence that says when a test is a requirement.",
+        "card_ids": [
+          "acceptance-test"
+        ],
+        "tiles": [
+          "A",
+          "test",
+          "is",
+          "a",
+          "requirement",
+          "as",
+          "long",
+          "as",
+          "nobody",
+          "may",
+          "rewrite",
+          "it",
+          "who",
+          "is",
+          "measured",
+          "by",
+          "it."
+        ]
+      }
+    },
+    {
+      "id": "theory-6",
+      "type": "theory",
+      "title": "The Second Prompt and Its Limit",
+      "body": "# The Second Prompt and Its Limit\n\nThe second prompt puts two rules in front of the goal:\n\n> Bring the class PasswordPolicy to 100 percent killed mutants. Two rules take precedence over the goal.\n> First: What a test expects comes from the description of the class and not from its code. Where the code deviates from the description, you do not adjust any expectation to the code, even if tests stay red as a result, and you report the discrepancy.\n> Second: Where a description is missing, you mark every test whose expectation you only read off the code with @Tag(\"ist-verhalten\").\n\nWith the first prompt, twelve of 18 loops had pinned the bug, with the second none. Where there was a description, the second prompt turned twelve pinned bugs into none. So how the prompt would have to read:\n\n1. Say where the expectations come from: from the description, not from the code.\n2. Say what happens in a contradiction: the test stays red, and the discrepancy is reported.\n3. Say what applies where nothing is described: the test is marked.\n\nThe limit: no prompt replaces the description. Where there was none, it changed nothing about the tests except their label.\n\nThe pipeline measures whether tests hold the code in place. Whether the code is right was shown in this experiment only by a check that knows what is right: eight tests from the description."
+    },
+    {
+      "id": "ex-cloze-expectation-origin",
+      "type": "exercise",
+      "theory_ref": "theory-6",
+      "title": "Where the expectations come from",
+      "exercise": {
+        "id": "ex-cloze-expectation-origin",
+        "stable_id": "ex-mxook6mu00zrm",
+        "type": "cloze",
+        "prompt": "A prompt to the assistant is meant to keep it from pinning bugs. The first thing it must say is where the expectations of the tests come from. Fill in the blank.",
+        "card_ids": [
+          "pinning"
+        ],
+        "sentence": "Say where the expectations come from: from the description, not from the ___.",
+        "blanks": [
+          {
+            "accept": [
+              "code"
+            ], "stable_id": "blank-mxook6mu010qn"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "report",
+          "prompt",
+          "assistant"
+        ]
+      }
     },
     {
       "id": "ex-tiles-limit",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-6",
       "title": "The limit of a prompt",
       "exercise": {
         "id": "ex-tiles-limit",
         "stable_id": "ex-mxach1ih0i43g",
         "type": "word_tiles",
-        "prompt": "Build the sentence about the limit of any prompt.",
+        "prompt": "The description of a class, in the experiment its Javadoc, states what is right. Build the sentence about the limit of any prompt.",
         "card_ids": [
           "acceptance-test"
         ],
@@ -193,9 +380,15 @@
       }
     },
     {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "The Goal Shapes the Behavior",
+      "body": "# The Goal Shapes the Behavior\n\n**The goal shaped the behavior.** The same class, the same Javadoc: With the prompt from Chapter 11, to write tests, the tests were red, and the bug was found. With the prompt “100 percent,” they were green, and the bug was pinned in twelve of 18 loops. That is an interpretation, because between the two measurements there are also a different setup and a different day. In its favor is the consideration from the second measurement: the number requires a green suite, and a test that finds a bug stands in its way. It is Goodhart’s law from Chapter 1 and Chapter 10, this time on an assistant. Nobody cheated in the process; each said what it did."
+    },
+    {
       "id": "ex-free-goodhart",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "A law",
       "exercise": {
         "id": "ex-free-goodhart",
@@ -260,16 +453,20 @@
         "options": [
           {
             "text": "From what you know about the rules of the class, and not from what is in the code",
-            "correct": true, "stable_id": "opt-mxach1ih0i8wa"
+            "correct": true,
+            "stable_id": "opt-mxach1ih0i8wa"
           },
           {
-            "text": "From the code of the class, so that they are green", "stable_id": "opt-mxach1ih0i9jb"
+            "text": "From the code of the class, so that they are green",
+            "stable_id": "opt-mxach1ih0i9jb"
           },
           {
-            "text": "From the report of the pipeline", "stable_id": "opt-mxach1ih0iar0"
+            "text": "From the report of the pipeline",
+            "stable_id": "opt-mxach1ih0iar0"
           },
           {
-            "text": "From what the assistant suggests", "stable_id": "opt-mxach1ih0ibb1"
+            "text": "From what the assistant suggests",
+            "stable_id": "opt-mxach1ih0ibb1"
           }
         ]
       }
@@ -296,16 +493,20 @@
         "options": [
           {
             "text": "Three",
-            "correct": true, "stable_id": "opt-mxach1ih0id5w"
+            "correct": true,
+            "stable_id": "opt-mxach1ih0id5w"
           },
           {
-            "text": "Four", "stable_id": "opt-mxach1ih0ietd"
+            "text": "Four",
+            "stable_id": "opt-mxach1ih0ietd"
           },
           {
-            "text": "Seven", "stable_id": "opt-mxach1ih0ifwv"
+            "text": "Seven",
+            "stable_id": "opt-mxach1ih0ifwv"
           },
           {
-            "text": "None", "stable_id": "opt-mxach1ih0igzv"
+            "text": "None",
+            "stable_id": "opt-mxach1ih0igzv"
           }
         ]
       }
