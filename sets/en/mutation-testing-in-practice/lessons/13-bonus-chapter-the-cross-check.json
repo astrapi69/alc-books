@@ -300,7 +300,7 @@
         "distractors": [
           "code",
           "prompt",
-          "model"
+          "tool"
         ]
       }
     },

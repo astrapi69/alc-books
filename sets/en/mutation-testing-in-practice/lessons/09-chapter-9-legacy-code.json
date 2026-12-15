@@ -308,24 +308,23 @@
       "id": "ex-tiles-lost",
       "type": "exercise",
       "theory_ref": "theory-6",
-      "title": "The question of the ratchet",
+      "title": "How the Ratchet Works",
       "exercise": {
         "id": "ex-tiles-lost",
         "stable_id": "ex-mxach1if0fs2j",
         "type": "word_tiles",
-        "prompt": "The ratchet compares the run with the baseline file in which the detected mutants are listed. Build the sentence that says what it asks.",
+        "prompt": "Before and after, the run detects four of twelve mutants, and any rule that computes from these numbers sees an unchanged state. Build the sentence that says how the ratchet works instead.",
         "card_ids": [
           "ratchet"
         ],
         "tiles": [
           "The",
           "ratchet",
-          "asks",
-          "whether",
-          "anything",
-          "has",
-          "been",
-          "lost."
+          "doesn't",
+          "compute,",
+          "it",
+          "compares",
+          "lines."
         ]
       }
     },

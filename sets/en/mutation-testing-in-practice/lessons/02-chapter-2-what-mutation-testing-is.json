@@ -353,7 +353,7 @@
         "id": "ex-mc-score-stronger",
         "stable_id": "ex-mxooj8qs014k8",
         "type": "multiple_choice",
-        "prompt": "The same code and the same two tests yield 75 percent with no setting and 80 percent with the group STRONGER. Why?",
+        "prompt": "The `DiscountCalculator` and its two tests yield 75 percent without any operators specified and 80 percent with the operator group `STRONGER`. Why?",
         "card_ids": [],
         "options": [
           {
@@ -361,7 +361,7 @@
             "correct": true, "stable_id": "opt-mxooj8qs015mi"
           },
           {
-            "text": "The tests got better in the second row.", "stable_id": "opt-mxooj8qs016ry"
+            "text": "The tests got better with `STRONGER`.", "stable_id": "opt-mxooj8qs016ry"
           },
           {
             "text": "STRONGER leaves out a mutant that is hard to kill.", "stable_id": "opt-mxooj8qs017xx"

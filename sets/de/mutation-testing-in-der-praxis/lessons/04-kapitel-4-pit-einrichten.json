@@ -159,7 +159,7 @@
         ],
         "cloze_mode": "select",
         "distractors": [
-          "scmMutationCoverage",
+          "mutationRun",
           "mutationReport",
           "pitestRun"
         ]
@@ -180,7 +180,7 @@
         "id": "ex-mc-zusammenfassung",
         "stable_id": "ex-mxooj8qw02p7o",
         "type": "multiple_choice",
-        "prompt": "Der erste Lauf auf dem `DiscountCalculator` mit den zwei ursprünglichen Tests endet mit einer Zusammenfassung. Welche zwei Zahlen fassen das erste Kapitel zusammen?",
+        "prompt": "Der erste Lauf auf dem `DiscountCalculator` mit den zwei ursprünglichen Tests endet mit einer Zusammenfassung. Welche zwei Zahlen nennt sie für die Zeilenabdeckung und die getöteten Mutanten?",
         "card_ids": [],
         "options": [
           {
@@ -315,7 +315,7 @@
         "id": "ex-mc-stronger-zahlen",
         "stable_id": "ex-mxooj8qw02uoi",
         "type": "multiple_choice",
-        "prompt": "Derselbe Code mit denselben zwei Tests läuft mit `-Dmutators=STRONGER`. Wie viele Mutanten entstehen, und wie viele davon werden getötet?",
+        "prompt": "Der `DiscountCalculator` mit seinen zwei Tests läuft mit `-Dmutators=STRONGER`. Wie viele Mutanten entstehen, und wie viele davon werden getötet?",
         "card_ids": [
           "operatorgruppe"
         ],

@@ -225,7 +225,7 @@
         "id": "ex-mc-units",
         "stable_id": "ex-mxooj9rn00mqg",
         "type": "multiple_choice",
-        "prompt": "The parameter `mutationUnitSize` splits large classes into smaller units. What do smaller units do on the machine on which this was measured?",
+        "prompt": "The parameter `mutationUnitSize` splits large classes into smaller units. What do smaller units do to the run time, measured with four threads?",
         "card_ids": [
           "minion"
         ],
@@ -370,7 +370,7 @@
         "id": "ex-mc-order",
         "stable_id": "ex-mxooj9rn00sxt",
         "type": "multiple_choice",
-        "prompt": "A mutation run takes too long for you, and you want to turn the knobs that affect run time. Which knob do you start with, according to the page?",
+        "prompt": "A mutation run takes too long for you, and you want to turn the knobs that affect run time. Which knob do you start with, in the order the chapter gives?",
         "card_ids": [],
         "options": [
           {

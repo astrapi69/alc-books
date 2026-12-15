@@ -307,24 +307,23 @@
       "id": "ex-tiles-verloren",
       "type": "exercise",
       "theory_ref": "theory-6",
-      "title": "Die Frage der Sperrklinke",
+      "title": "Wie die Sperrklinke arbeitet",
       "exercise": {
         "id": "ex-tiles-verloren",
         "stable_id": "ex-mxach1i70689l",
         "type": "word_tiles",
-        "prompt": "Die Sperrklinke vergleicht den Lauf mit der Vergleichsdatei, in der die erkannten Mutanten stehen. Bilde den Satz, der sagt, was sie fragt.",
+        "prompt": "Vorher wie nachher erkennt der Lauf vier von zwölf Mutanten, und jede Regel, die aus diesen Zahlen rechnet, sieht einen unveränderten Stand. Bilde den Satz, der sagt, wie die Sperrklinke stattdessen arbeitet.",
         "card_ids": [
           "sperrklinke"
         ],
         "tiles": [
           "Die",
           "Sperrklinke",
-          "fragt,",
-          "ob",
-          "etwas",
-          "verloren",
-          "gegangen",
-          "ist."
+          "rechnet",
+          "nicht,",
+          "sie",
+          "vergleicht",
+          "Zeilen."
         ]
       }
     },

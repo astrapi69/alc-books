@@ -159,7 +159,7 @@
         ],
         "cloze_mode": "select",
         "distractors": [
-          "scmMutationCoverage",
+          "mutationRun",
           "mutationReport",
           "pitestRun"
         ]
@@ -180,7 +180,7 @@
         "id": "ex-mc-summary",
         "stable_id": "ex-mxooj8qx03ezq",
         "type": "multiple_choice",
-        "prompt": "The first run on the `DiscountCalculator` with the two original tests ends with a summary. Which two numbers sum up the first chapter?",
+        "prompt": "The first run on the `DiscountCalculator` with the two original tests ends with a summary. Which two numbers does it give for line coverage and killed mutants?",
         "card_ids": [],
         "options": [
           {
@@ -342,7 +342,7 @@
         "id": "ex-mc-stronger-numbers",
         "stable_id": "ex-mxooj8qx03jk5",
         "type": "multiple_choice",
-        "prompt": "The same code with the same two tests runs with `-Dmutators=STRONGER`. How many mutants are generated, and how many of them are killed?",
+        "prompt": "The `DiscountCalculator` with its two tests runs with `-Dmutators=STRONGER`. How many mutants are generated, and how many of them are killed?",
         "card_ids": [
           "operator-group"
         ],

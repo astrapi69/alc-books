@@ -118,7 +118,7 @@
         "id": "ex-cloze-effect",
         "stable_id": "ex-mxach1ig0h35m",
         "type": "cloze",
-        "prompt": "With the hint about mutation testing, the models wrote about twice as many tests as with the coverage prompt, but killed no additional mutant. Fill in the blank.",
+        "prompt": "With the hint about mutation testing, all three models wrote about twice as many tests as with the coverage prompt. For the small and the large model these tests killed no additional mutant, because all were already dead. Fill in the blank.",
         "card_ids": [
           "test-strength"
         ],
@@ -135,7 +135,7 @@
         "distractors": [
           "class",
           "boundary",
-          "number"
+          "order"
         ]
       }
     },
@@ -302,7 +302,7 @@
         "distractors": [
           "right",
           "documented",
-          "tested"
+          "unclear"
         ]
       }
     },

@@ -118,7 +118,7 @@
         "id": "ex-cloze-wirkung",
         "stable_id": "ex-mxach1i907jll",
         "type": "cloze",
-        "prompt": "Mit dem Hinweis auf Mutation Testing schrieben die Modelle etwa doppelt so viele Tests wie mit dem Abdeckungs-Auftrag, töteten damit aber keinen Mutanten mehr. Fülle die Lücke.",
+        "prompt": "Mit dem Hinweis auf Mutation Testing schrieben alle drei Modelle etwa doppelt so viele Tests wie mit dem Abdeckungs-Auftrag. Beim kleinen und beim großen Modell töteten sie damit keinen Mutanten mehr, denn es waren schon alle tot. Fülle die Lücke.",
         "card_ids": [
           "teststaerke"
         ],
@@ -135,7 +135,7 @@
         "distractors": [
           "Klasse",
           "Grenze",
-          "Zahl"
+          "Reihenfolge"
         ]
       }
     },
@@ -302,7 +302,7 @@
         "distractors": [
           "richtig",
           "dokumentiert",
-          "getestet"
+          "unklar"
         ]
       }
     },

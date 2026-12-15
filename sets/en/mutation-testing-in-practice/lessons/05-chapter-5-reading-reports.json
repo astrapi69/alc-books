@@ -84,7 +84,7 @@
         "id": "ex-mc-column",
         "stable_id": "ex-mxooje2u00iqq",
         "type": "multiple_choice",
-        "prompt": "For the example project, the first page of the PIT report shows three columns before and after the correction. Which column does not change through the correction?",
+        "prompt": "For the example project, the first page of the PIT report shows three columns, once before and once after the correction of the boundary at 100 euros. Which column does not change through the correction?",
         "card_ids": [
           "mutation-coverage"
         ],
@@ -261,7 +261,7 @@
         "id": "ex-mc-requirement",
         "stable_id": "ex-mxooje2u00uxx",
         "type": "multiple_choice",
-        "prompt": "The requirement says “discount from 100 euros.” What must the test expect for an order of exactly 100 euros?",
+        "prompt": "The code of the `DiscountCalculator` still has a `>` where a `>=` should be. The requirement says “discount from 100 euros.” What must the test expect for an order of exactly 100 euros?",
         "card_ids": [],
         "options": [
           {

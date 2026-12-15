@@ -136,7 +136,7 @@
         "cloze_mode": "select",
         "distractors": [
           "Regel",
-          "Messung",
+          "Schwelle",
           "Grenze"
         ]
       }
@@ -156,7 +156,7 @@
         "id": "ex-mc-spalte-erkannt",
         "stable_id": "ex-mxoolnlw03ik5",
         "type": "multiple_choice",
-        "prompt": "Die Tabelle aus der Auflösung am Ende von Kapitel 9 nennt in der Spalte „Erkannt“ die Werte 4, 4, 4, 2, 3. Was zeigt das für die vier Einstellungen?",
+        "prompt": "Die Tabelle aus der Auflösung am Ende von Kapitel 9 nennt in der Spalte „Erkannt“ 4 für den unveränderten Lauf und 4, 4, 2, 3 für vier Einstellungen, die keinen Test ändern. Was zeigt das für die vier Einstellungen?",
         "card_ids": [
           "ausschluss"
         ],
@@ -227,7 +227,7 @@
         "id": "ex-mc-letzte-zeile",
         "stable_id": "ex-mxoolnlw03nm4",
         "type": "multiple_choice",
-        "prompt": "Die letzte Zeile der Tabelle schließt nach dem Nachziehen der Tests auch die ungetestete Klasse aus: 7 Mutanten, 7 erkannt, 100 Prozent. Was bringt der Ausschluss gegenüber der Zeile davor?",
+        "prompt": "Nach dem Nachziehen der Tests steht der Lauf bei 12 Mutanten, 7 erkannt, 58 Prozent. Die letzte Zeile der Tabelle schließt zusätzlich die ungetestete Klasse aus: 7 Mutanten, 7 erkannt, 100 Prozent. Was bringt der Ausschluss gegenüber der Zeile davor?",
         "card_ids": [
           "ausschluss",
           "mutation-score"
@@ -401,7 +401,7 @@
         "id": "ex-tiles-lesen",
         "stable_id": "ex-mxach1i806xdr",
         "type": "word_tiles",
-        "prompt": "Eine Klasse, deren Test nichts prüft, sieht in vielen Zahlen besser aus, ist aber nicht besser geprüft. Bilde den Satz, der die Lehre des Kapitels über Kennzahlen zusammenfasst.",
+        "prompt": "Ein Test ohne eine einzige Assertion hebt im Paket die Zeilenabdeckung von 55 auf 91 Prozent und den Score von 33 auf 50, doch die Klasse, die er aufruft, ist nur zu zwei Fünfteln getestet. Bilde den Satz, der die Lehre des Kapitels über Kennzahlen zusammenfasst.",
         "card_ids": [
           "goodharts-gesetz",
           "mutation-score"
@@ -541,7 +541,7 @@
         "id": "ex-mc-kosten",
         "stable_id": "ex-mxoolnlw049ks",
         "type": "multiple_choice",
-        "prompt": "Dein Gegenüber fragt: „Was kostet das?“ Was sagst du?",
+        "prompt": "Du willst Mutation Testing im Team einführen. Dein Gegenüber fragt: „Was kostet das?“ Was sagst du?",
         "card_ids": [],
         "options": [
           {
@@ -616,7 +616,7 @@
         "id": "ex-mc-kurz",
         "stable_id": "ex-mxoolnlw04e9z",
         "type": "multiple_choice",
-        "prompt": "Du bereitest das Gespräch über das Werkzeug vor. Welcher Rat gehört nach dem Kapitel dazu?",
+        "prompt": "Du bereitest das Gespräch über Mutation Testing im Team vor. Welcher Rat gehört nach dem Kapitel dazu?",
         "card_ids": [],
         "options": [
           {

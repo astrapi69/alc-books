@@ -410,7 +410,7 @@
         "id": "ex-cloze-mocks",
         "stable_id": "ex-mxach1i403i46",
         "type": "cloze",
-        "prompt": "Ersetzt du im Test auch die echte Rechenlogik durch einen Mock, prüft der Test nur noch die Verdrahtung. Die Faustregel nennt, was du nicht mockst. Fülle die Lücke.",
+        "prompt": "Ersetzt du im Test auch den echten `DiscountCalculator` durch einen Mock, prüft der Test nur noch die Verdrahtung. Die Faustregel nennt, was du nicht mockst. Fülle die Lücke.",
         "card_ids": [],
         "sentence": "Mocke nicht deine eigene ___.",
         "blanks": [

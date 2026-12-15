@@ -410,7 +410,7 @@
         "id": "ex-cloze-mocks",
         "stable_id": "ex-mxach1id0d2x1",
         "type": "cloze",
-        "prompt": "If you replace the real calculation logic with a mock too, the test checks only the wiring. The rule of thumb names what you don't mock. Fill in the blank.",
+        "prompt": "If you replace the real `DiscountCalculator` with a mock too, the test checks only the wiring. The rule of thumb names what you don't mock. Fill in the blank.",
         "card_ids": [],
         "sentence": "Don't mock your own ___.",
         "blanks": [

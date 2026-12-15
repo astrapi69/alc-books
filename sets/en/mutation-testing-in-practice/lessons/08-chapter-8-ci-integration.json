@@ -551,7 +551,11 @@
         "accept": [
           "threshold",
           "the threshold",
-          "a threshold"
+          "a threshold",
+          "threshold value",
+          "a threshold value",
+          "mutationThreshold",
+          "maxSurviving"
         ],
         "distractors": [
           "baseline file",
@@ -787,7 +791,7 @@
         "id": "ex-cloze-timeouts",
         "stable_id": "ex-mxoolnlu036w6",
         "type": "cloze",
-        "prompt": "In the experiment, exactly one part of the project changed per row, and the full run was compared with the run with history. Fill in the blank.",
+        "prompt": "In the experiment, a first run was followed each time by exactly one change, then by a full run and one that reads the history, and the two reports were compared. Fill in the blank.",
         "card_ids": [
           "incremental-analysis"
         ],

@@ -84,7 +84,7 @@
         "id": "ex-mc-spalte",
         "stable_id": "ex-mxooje2s0015n",
         "type": "multiple_choice",
-        "prompt": "Im Beispielprojekt zeigt die erste Seite des PIT-Berichts vor und nach der Korrektur drei Spalten. Welche Spalte ändert sich durch die Korrektur nicht?",
+        "prompt": "Im Beispielprojekt zeigt die erste Seite des PIT-Berichts drei Spalten, einmal vor und einmal nach der Korrektur der Grenze bei 100 Euro. Welche Spalte ändert sich durch die Korrektur nicht?",
         "card_ids": [
           "mutation-coverage"
         ],
@@ -261,7 +261,7 @@
         "id": "ex-mc-anforderung",
         "stable_id": "ex-mxooje2s00dkp",
         "type": "multiple_choice",
-        "prompt": "Die Anforderung lautet „Rabatt ab 100 Euro“. Was muss der Test für eine Bestellung von genau 100 Euro erwarten?",
+        "prompt": "Im Code des `DiscountCalculator` steht noch ein `>`, wo ein `>=` stehen müsste. Die Anforderung lautet „Rabatt ab 100 Euro“. Was muss der Test für eine Bestellung von genau 100 Euro erwarten?",
         "card_ids": [],
         "options": [
           {

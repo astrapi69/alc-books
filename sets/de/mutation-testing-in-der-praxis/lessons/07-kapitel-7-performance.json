@@ -224,7 +224,7 @@
         "id": "ex-mc-einheiten",
         "stable_id": "ex-mxooj9rm006bo",
         "type": "multiple_choice",
-        "prompt": "Der Parameter `mutationUnitSize` teilt große Klassen in kleinere Einheiten auf. Was bewirken kleinere Einheiten auf der Maschine, auf der das gemessen wurde?",
+        "prompt": "Der Parameter `mutationUnitSize` teilt große Klassen in kleinere Einheiten auf. Was bewirken kleinere Einheiten bei der Laufzeit, gemessen mit vier Threads?",
         "card_ids": [
           "minion"
         ],
@@ -371,7 +371,7 @@
         "id": "ex-mc-reihenfolge",
         "stable_id": "ex-mxooj9rm00cby",
         "type": "multiple_choice",
-        "prompt": "Ein Mutationslauf dauert dir zu lange, und du willst an der Laufzeit drehen. Mit welcher Stellschraube beginnst du laut Seite?",
+        "prompt": "Ein Mutationslauf dauert dir zu lange, und du willst an der Laufzeit drehen. Mit welcher Stellschraube beginnst du nach der Reihenfolge, die das Kapitel nennt?",
         "card_ids": [],
         "options": [
           {

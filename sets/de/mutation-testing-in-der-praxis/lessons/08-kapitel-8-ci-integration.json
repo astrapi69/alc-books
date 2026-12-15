@@ -550,7 +550,11 @@
         "accept": [
           "Schwelle",
           "die Schwelle",
-          "eine Schwelle"
+          "eine Schwelle",
+          "Schwellenwert",
+          "ein Schwellenwert",
+          "mutationThreshold",
+          "maxSurviving"
         ],
         "distractors": [
           "Vergleichsdatei",
@@ -786,7 +790,7 @@
         "id": "ex-cloze-timeouts",
         "stable_id": "ex-mxoolnlq01iqb",
         "type": "cloze",
-        "prompt": "Im Versuch änderte sich je Zeile genau ein Teil des Projekts, und der volle Lauf wurde mit dem Lauf mit Historie verglichen. Fülle die Lücke.",
+        "prompt": "Im Versuch folgte auf einen ersten Lauf jedes Mal genau eine Änderung, danach ein voller Lauf und einer, der die Historie liest, und die beiden Berichte wurden verglichen. Fülle die Lücke.",
         "card_ids": [
           "inkrementelle-analyse"
         ],

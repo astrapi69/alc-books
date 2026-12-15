@@ -136,7 +136,7 @@
         "cloze_mode": "select",
         "distractors": [
           "rule",
-          "measurement",
+          "threshold",
           "limit"
         ]
       }
@@ -156,7 +156,7 @@
         "id": "ex-mc-detected-column",
         "stable_id": "ex-mxoolnly04ogc",
         "type": "multiple_choice",
-        "prompt": "The table from the solution at the end of Chapter 9 gives the values 4, 4, 4, 2, 3 in the column “Detected.” What does that show for the four settings?",
+        "prompt": "The table from the solution at the end of Chapter 9 gives 4 in the column “Detected” for the unchanged run and 4, 4, 2, 3 for four settings that change no test. What does that show for the four settings?",
         "card_ids": [
           "exclusion"
         ],
@@ -227,7 +227,7 @@
         "id": "ex-mc-last-row",
         "stable_id": "ex-mxoolnly04tcx",
         "type": "multiple_choice",
-        "prompt": "After the tests are brought up to date, the last row of the table also excludes the untested class: 7 mutants, 7 detected, 100 percent. What does the exclusion bring compared with the row before?",
+        "prompt": "After the tests are brought up to date, the run stands at 12 mutants, 7 detected, 58 percent. The last row of the table also excludes the untested class: 7 mutants, 7 detected, 100 percent. What does the exclusion bring compared with the row before?",
         "card_ids": [
           "exclusion",
           "mutation-score"
@@ -401,7 +401,7 @@
         "id": "ex-tiles-reading",
         "stable_id": "ex-mxach1if0gh1u",
         "type": "word_tiles",
-        "prompt": "A class whose test checks nothing looks better in many numbers but is not better checked. Build the sentence that sums up the chapter's lesson about metrics.",
+        "prompt": "A test without a single assertion raises the package's line coverage from 55 to 91 percent and the score from 33 to 50, yet the class it calls is tested only to two fifths. Build the sentence that sums up the chapter's lesson about metrics.",
         "card_ids": [
           "goodharts-law",
           "mutation-score"
@@ -540,7 +540,7 @@
         "id": "ex-mc-cost",
         "stable_id": "ex-mxoolnly05f3v",
         "type": "multiple_choice",
-        "prompt": "The other person asks: “What does it cost?” What do you say?",
+        "prompt": "You want to introduce mutation testing in the team. The other person asks: “What does it cost?” What do you say?",
         "card_ids": [],
         "options": [
           {
@@ -615,7 +615,7 @@
         "id": "ex-mc-brief",
         "stable_id": "ex-mxoolnly05kdx",
         "type": "multiple_choice",
-        "prompt": "You are preparing the conversation about the tool. Which piece of advice belongs to it according to the chapter?",
+        "prompt": "You are preparing the conversation about mutation testing in the team. Which piece of advice belongs to it according to the chapter?",
         "card_ids": [],
         "options": [
           {
