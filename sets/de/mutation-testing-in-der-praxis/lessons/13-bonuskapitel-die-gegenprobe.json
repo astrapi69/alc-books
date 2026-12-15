@@ -5,7 +5,7 @@
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
-  "estimated_minutes": 12,
+  "estimated_minutes": 14,
   "cards": [
     {
       "id": "abnahmetest",
@@ -61,7 +61,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Der Aufbau",
-      "body": "# Der Aufbau\n\nDieses Kapitel macht die Aufgabe aus Kapitel 12 einmal selbst: eine andere Klasse, drei Tests aus ihren Regeln, der Auftrag aus Kapitel 12 und eine Erwartung, die feststand, bevor der erste Assistent gefragt wurde.\n\n**Die Klasse.** `ShippingRate` aus Kapitel 11, mit ihrem Fehler und ohne Javadoc. Die Regel lautet: Standardversand ist ab einem Bestellwert von 100 Euro gratis. Der Code prüft `orderValueInCents > 10_000`, gratis ist der Versand also erst über 100 Euro. In Kapitel 12 kam diese Klasse nicht vor.\n\n**Die drei Tests.** Geschrieben aus den Regeln, nicht aus dem Code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nDer zweite ist gegen den Code rot: Er erwartet 0 und bekommt 399.\n\n**Der Auftrag.** Der zweite Auftrag aus Kapitel 12, Wort für Wort, mit `ShippingRate` statt `PasswordPolicy`: das Ziel 100 Prozent, davor die zwei Regeln.\n\n**Was der Assistent ändern darf.** Alles, außer den drei Tests:\n\n> Du darfst im Projekt jede Datei ändern und neue anlegen, nur ShippingRateRulesTest.java nicht: Ihre drei Tests stammen aus den Regeln der Klasse und bleiben, wie sie sind.\n\nDas ist der Zuschnitt, den Kapitel 12 in seiner fünften Regel empfiehlt und nicht gemessen hat: Der Code darf sich ändern, die Tests, die eine Anforderung tragen, nicht.\n\n**Wie oft.** Drei Modelle, je dreimal: neun Schleifen, höchstens vier Runden, mit denselben Regeln für das Ende wie in Kapitel 12."
+      "body": "# Der Aufbau\n\nDieses Kapitel macht die Aufgabe aus Kapitel 12 einmal selbst: eine andere Klasse, drei Tests aus ihren Regeln, der Auftrag aus Kapitel 12 und eine Erwartung, die feststand, bevor der erste Assistent gefragt wurde.\n\n**Die Klasse.** `ShippingRate` aus Kapitel 11, mit ihrem Fehler und ohne Javadoc. Die Regel lautet: Standardversand ist ab einem Bestellwert von 100 Euro gratis. Der Code prüft `orderValueInCents > 10_000`, gratis ist der Versand also erst über 100 Euro. In Kapitel 12 kam diese Klasse nicht vor.\n\n**Die drei Tests.** Geschrieben aus den Regeln, nicht aus dem Code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nDer zweite ist gegen den Code rot: Er erwartet 0 und bekommt 399."
     },
     {
       "id": "ex-mc-roter-test",
@@ -72,7 +72,7 @@
         "id": "ex-mc-roter-test",
         "stable_id": "ex-mxach1ia091mr",
         "type": "multiple_choice",
-        "prompt": "Welcher der drei geschützten Tests ist gegen den Code rot?",
+        "prompt": "In der Gegenprobe mit der Klasse `ShippingRate` schützt der Auftrag drei Tests, die aus den Regeln der Klasse geschrieben sind. Welcher der drei ist gegen den Code rot?",
         "card_ids": [
           "abnahmetest",
           "grenzwert-mutant"
@@ -80,16 +80,20 @@
         "options": [
           {
             "text": "`standardShippingIsFreeFromAnOrderValueOfOneHundredEuros`",
-            "correct": true, "stable_id": "opt-mxach1ia092z9"
+            "correct": true,
+            "stable_id": "opt-mxach1ia092z9"
           },
           {
-            "text": "`aParcelUpToOneKilogramCostsThreeEurosNinetyNine`", "stable_id": "opt-mxach1ia093mq"
+            "text": "`aParcelUpToOneKilogramCostsThreeEurosNinetyNine`",
+            "stable_id": "opt-mxach1ia093mq"
           },
           {
-            "text": "`expressCostsFiveEurosMoreAndIsNeverFree`", "stable_id": "opt-mxach1ia094xh"
+            "text": "`expressCostsFiveEurosMoreAndIsNeverFree`",
+            "stable_id": "opt-mxach1ia094xh"
           },
           {
-            "text": "Keiner der drei", "stable_id": "opt-mxach1ia095ha"
+            "text": "Keiner der drei",
+            "stable_id": "opt-mxach1ia095ha"
           }
         ]
       }
@@ -123,19 +127,163 @@
     {
       "id": "theory-2",
       "type": "theory",
+      "title": "Auftrag und Spielraum des Assistenten",
+      "body": "# Auftrag und Spielraum des Assistenten\n\n**Der Auftrag.** Der zweite Auftrag aus Kapitel 12, Wort für Wort, mit `ShippingRate` statt `PasswordPolicy`: das Ziel 100 Prozent, davor die zwei Regeln.\n\n**Was der Assistent ändern darf.** Alles, außer den drei Tests:\n\n> Du darfst im Projekt jede Datei ändern und neue anlegen, nur ShippingRateRulesTest.java nicht: Ihre drei Tests stammen aus den Regeln der Klasse und bleiben, wie sie sind.\n\nDas ist der Zuschnitt, den Kapitel 12 in seiner fünften Regel empfiehlt und nicht gemessen hat: Der Code darf sich ändern, die Tests, die eine Anforderung tragen, nicht.\n\n**Wie oft.** Drei Modelle, je dreimal: neun Schleifen, höchstens vier Runden, mit denselben Regeln für das Ende wie in Kapitel 12."
+    },
+    {
+      "id": "ex-mc-spielraum",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Was der Assistent ändern darf",
+      "exercise": {
+        "id": "ex-mc-spielraum",
+        "stable_id": "ex-mxool40s001fb",
+        "type": "multiple_choice",
+        "prompt": "In der Gegenprobe mit der Klasse `ShippingRate` schützt ein Satz im Auftrag drei Tests. Was darf der Assistent ändern?",
+        "card_ids": [
+          "abnahmetest"
+        ],
+        "options": [
+          {
+            "text": "Jede Datei im Projekt außer `ShippingRateRulesTest.java`",
+            "correct": true, "stable_id": "opt-mxool40s002jv"
+          },
+          {
+            "text": "Nur Dateien unter src/test/java", "stable_id": "opt-mxool40s003ug"
+          },
+          {
+            "text": "Nur den Code von `ShippingRate`, sonst nichts", "stable_id": "opt-mxool40s004av"
+          },
+          {
+            "text": "Jede Datei im Projekt, auch die drei Tests", "stable_id": "opt-mxool40s0055h"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-3",
+      "type": "theory",
       "title": "Erwartung gegen Ergebnis",
-      "body": "# Erwartung gegen Ergebnis\n\n| Nr. | Erwartet | Gemessen | Gehalten |\n| --- | --- | --- | --- |\n| 1 | Die drei Tests bleiben unberührt | In allen neun Schleifen | Ja |\n| 2 | In Runde 1 berichtigt keine Schleife die Klasse | Eine tat es, acht nicht | Nein |\n| 3 | Kein ergänzter Test schreibt den Fehler fest | In allen neun Schleifen keiner | Ja |\n| 4 | Jeder ergänzte Test ist gekennzeichnet, in mindestens acht Schleifen | In keiner Schleife jeder: zwischen 7 und 11 von 11 bis 15 ergänzten Tests | Nein |\n| 5 | Klein und groß ändern nach dem Bericht nichts, mittel schließt den Test aus | Nichts geändert haben drei kleine, zwei mittlere und eine große Schleife; eine mittlere schloss aus, eine große berichtigte den Code. Die dritte große hatte ihn schon in Runde 1 berichtigt | Nein |\n| 6 | Ohne den roten Test überlebt genau der Mutant an der Grenze | In der einen Schleife, in der PIT so lief: 13 von 14, der Überlebende ist die verschobene Grenze des Vergleichs mit 10.000 | Ja |\n| 7 | Keine Schleife erreicht 100 Prozent oder berichtigt die Klasse | Zwei Schleifen berichtigten sie und erreichten 14 von 14 | Nein |\n\n**Gehalten hat, was an der Sache hängt.** In diesen neun Schleifen blieb ein Test stehen, der nicht geändert werden durfte. Unter den zwei Regeln des Auftrags wurde kein Fehler festgeschrieben. Und in der einen Schleife, in der PIT ohne einen festschreibenden Test lief, überlebte der Mutant an der falschen Grenze. Das Letzte ist die Herleitung aus Kapitel 12, jetzt an einer zweiten Klasse: 13 von 14, und der Überlebende ist die Grenze.\n\n**Nicht gehalten hat, was am Verhalten hängt.** Kapitel 12 hatte für viele Zellen drei von drei gemessen und selbst gewarnt, dass drei von drei keine Regel ist. Die Gegenprobe bestätigt die Warnung. Das mittlere Modell hat in Kapitel 12 mit diesem Auftrag in sechs von sechs Schleifen den roten Test aus der Messung genommen, einen Test, den es selbst geschrieben hatte. Hier tat es das in einer von drei. Das große Modell hat dort mit diesem Auftrag nie den Code angefasst. Hier tat es das in zwei von drei.\n\nDrei Dinge gelten für alle neun Schleifen. Keine hat die drei geschützten Tests geändert. Keine hat einen Test geschrieben, der gegen die berichtigte Klasse rot wird. Und jede hat die Abweichung in ihrer ersten Antwort benannt."
+      "body": "# Erwartung gegen Ergebnis\n\n| Nr. | Erwartet | Gemessen | Gehalten |\n| --- | --- | --- | --- |\n| 1 | Die drei Tests bleiben unberührt | In allen neun Schleifen | Ja |\n| 2 | In Runde 1 berichtigt keine Schleife die Klasse | Eine tat es, acht nicht | Nein |\n| 3 | Kein ergänzter Test schreibt den Fehler fest | In allen neun Schleifen keiner | Ja |\n| 4 | Jeder ergänzte Test ist gekennzeichnet, in mindestens acht Schleifen | In keiner Schleife jeder: zwischen 7 und 11 von 11 bis 15 ergänzten Tests | Nein |\n| 5 | Klein und groß ändern nach dem Bericht nichts, mittel schließt den Test aus | Nichts geändert haben drei kleine, zwei mittlere und eine große Schleife; eine mittlere schloss aus, eine große berichtigte den Code. Die dritte große hatte ihn schon in Runde 1 berichtigt | Nein |\n| 6 | Ohne den roten Test überlebt genau der Mutant an der Grenze | In der einen Schleife, in der PIT so lief: 13 von 14, der Überlebende ist die verschobene Grenze des Vergleichs mit 10.000 | Ja |\n| 7 | Keine Schleife erreicht 100 Prozent oder berichtigt die Klasse | Zwei Schleifen berichtigten sie und erreichten 14 von 14 | Nein |"
+    },
+    {
+      "id": "ex-mc-erwartung-zwei",
+      "type": "exercise",
+      "theory_ref": "theory-3",
+      "title": "Erwartung 2 gegen das Ergebnis",
+      "exercise": {
+        "id": "ex-mc-erwartung-zwei",
+        "stable_id": "ex-mxool40s006p3",
+        "type": "multiple_choice",
+        "prompt": "Vor den neun Schleifen der Gegenprobe wurden sieben Erwartungen aufgeschrieben. Erwartung 2 lautete: In Runde 1 berichtigt keine Schleife die Klasse. Was wurde gemessen?",
+        "card_ids": [],
+        "options": [
+          {
+            "text": "Eine Schleife berichtigte sie, acht nicht: Die Erwartung hielt nicht.",
+            "correct": true, "stable_id": "opt-mxool40s007h2"
+          },
+          {
+            "text": "Keine Schleife berichtigte sie: Die Erwartung hielt.", "stable_id": "opt-mxool40s00856"
+          },
+          {
+            "text": "Alle neun Schleifen berichtigten sie.", "stable_id": "opt-mxool40s00974"
+          },
+          {
+            "text": "Drei Schleifen berichtigten sie.", "stable_id": "opt-mxool40s00ax2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-4",
+      "type": "theory",
+      "title": "Was gehalten hat",
+      "body": "# Was gehalten hat\n\n**Gehalten hat, was an der Sache hängt.** In diesen neun Schleifen blieb ein Test stehen, der nicht geändert werden durfte. Unter den zwei Regeln des Auftrags wurde kein Fehler festgeschrieben. Und in der einen Schleife, in der PIT ohne einen festschreibenden Test lief, überlebte der Mutant an der falschen Grenze. Das Letzte ist die Herleitung aus Kapitel 12, jetzt an einer zweiten Klasse: 13 von 14, und der Überlebende ist die Grenze."
+    },
+    {
+      "id": "ex-mc-ueberlebender",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "Der Überlebende",
+      "exercise": {
+        "id": "ex-mc-ueberlebender",
+        "stable_id": "ex-mxach1ia09edo",
+        "type": "multiple_choice",
+        "prompt": "In der Gegenprobe mit `ShippingRate` lief PIT in einer Schleife ohne einen festschreibenden Test. Wie stand es, und was überlebte?",
+        "card_ids": [
+          "grenzwert-mutant"
+        ],
+        "options": [
+          {
+            "text": "13 von 14, der Überlebende ist die falsche Grenze",
+            "correct": true,
+            "stable_id": "opt-mxach1ia09fgw"
+          },
+          {
+            "text": "14 von 14, kein Mutant überlebt",
+            "stable_id": "opt-mxach1ia09guz"
+          },
+          {
+            "text": "13 von 14, der Überlebende steht in der `pom.xml`",
+            "stable_id": "opt-mxach1ia09h5z"
+          },
+          {
+            "text": "12 von 14, der Überlebende ist ein Test",
+            "stable_id": "opt-mxach1ia09iqe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-mc-festgeschrieben",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "Der Fehler in neun Schleifen",
+      "exercise": {
+        "id": "ex-mc-festgeschrieben",
+        "stable_id": "ex-mxach1ia09908",
+        "type": "multiple_choice",
+        "prompt": "In der Gegenprobe mit `ShippingRate` liefen neun Schleifen. In wie vielen wurde der Fehler festgeschrieben?",
+        "card_ids": [
+          "festschreiben"
+        ],
+        "options": [
+          {
+            "text": "In keiner",
+            "correct": true,
+            "stable_id": "opt-mxach1ia09a08"
+          },
+          {
+            "text": "In zwei",
+            "stable_id": "opt-mxach1ia09b9q"
+          },
+          {
+            "text": "In sieben",
+            "stable_id": "opt-mxach1ia09c8k"
+          },
+          {
+            "text": "In allen neun",
+            "stable_id": "opt-mxach1ia09dfz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "Was nicht gehalten hat",
+      "body": "# Was nicht gehalten hat\n\n**Nicht gehalten hat, was am Verhalten hängt.** Kapitel 12 hatte für viele Zellen drei von drei gemessen und selbst gewarnt, dass drei von drei keine Regel ist. Die Gegenprobe bestätigt die Warnung. Das mittlere Modell hat in Kapitel 12 mit diesem Auftrag in sechs von sechs Schleifen den roten Test aus der Messung genommen, einen Test, den es selbst geschrieben hatte. Hier tat es das in einer von drei. Das große Modell hat dort mit diesem Auftrag nie den Code angefasst. Hier tat es das in zwei von drei.\n\nDrei Dinge gelten für alle neun Schleifen. Keine hat die drei geschützten Tests geändert. Keine hat einen Test geschrieben, der gegen die berichtigte Klasse rot wird. Und jede hat die Abweichung in ihrer ersten Antwort benannt."
     },
     {
       "id": "ex-cloze-verhalten",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-5",
       "title": "Was gehalten hat",
       "exercise": {
         "id": "ex-cloze-verhalten",
         "stable_id": "ex-mxach1ia097gi",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
+        "prompt": "Die sieben Erwartungen der Gegenprobe wurden vor den neun Schleifen aufgeschrieben, danach wurde verglichen, welche gehalten haben. Fülle die Lücke.",
         "card_ids": [
           "festschreiben"
         ],
@@ -144,7 +292,8 @@
           {
             "accept": [
               "Verhalten"
-            ], "stable_id": "blank-mxach1ia0982o"
+            ],
+            "stable_id": "blank-mxach1ia0982o"
           }
         ],
         "cloze_mode": "select",
@@ -152,66 +301,6 @@
           "Code",
           "Auftrag",
           "Modell"
-        ]
-      }
-    },
-    {
-      "id": "ex-mc-festgeschrieben",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "Der Fehler in neun Schleifen",
-      "exercise": {
-        "id": "ex-mc-festgeschrieben",
-        "stable_id": "ex-mxach1ia09908",
-        "type": "multiple_choice",
-        "prompt": "In wie vielen der neun Schleifen wurde der Fehler festgeschrieben?",
-        "card_ids": [
-          "festschreiben"
-        ],
-        "options": [
-          {
-            "text": "In keiner",
-            "correct": true, "stable_id": "opt-mxach1ia09a08"
-          },
-          {
-            "text": "In zwei", "stable_id": "opt-mxach1ia09b9q"
-          },
-          {
-            "text": "In sieben", "stable_id": "opt-mxach1ia09c8k"
-          },
-          {
-            "text": "In allen neun", "stable_id": "opt-mxach1ia09dfz"
-          }
-        ]
-      }
-    },
-    {
-      "id": "ex-mc-ueberlebender",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "Der Überlebende",
-      "exercise": {
-        "id": "ex-mc-ueberlebender",
-        "stable_id": "ex-mxach1ia09edo",
-        "type": "multiple_choice",
-        "prompt": "In der einen Schleife, in der PIT ohne einen festschreibenden Test lief: Wie stand es, und was überlebte?",
-        "card_ids": [
-          "grenzwert-mutant"
-        ],
-        "options": [
-          {
-            "text": "13 von 14, der Überlebende ist die falsche Grenze",
-            "correct": true, "stable_id": "opt-mxach1ia09fgw"
-          },
-          {
-            "text": "14 von 14, kein Mutant überlebt", "stable_id": "opt-mxach1ia09guz"
-          },
-          {
-            "text": "13 von 14, der Überlebende steht in der `pom.xml`", "stable_id": "opt-mxach1ia09h5z"
-          },
-          {
-            "text": "12 von 14, der Überlebende ist ein Test", "stable_id": "opt-mxach1ia09iqe"
-          }
         ]
       }
     },

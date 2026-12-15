@@ -5,7 +5,7 @@
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
-  "estimated_minutes": 15,
+  "estimated_minutes": 19,
   "cards": [
     {
       "id": "abnahmetest",
@@ -73,7 +73,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Die Schleife läuft durch die Pipeline",
-      "body": "# Die Schleife läuft durch die Pipeline\n\nDieses Kapitel schließt die Schleife: Der Assistent bekommt ein Ziel, eine Pipeline misst jede seiner Antworten, und der Bericht geht an ihn zurück. 126 solcher Schleifen sind dafür gelaufen.\n\n**Lass die Pipeline messen, nicht den Assistenten.** Das ist die erste der sechs Regeln dieses Kapitels und die Entscheidung, auf der dieser Versuch steht. Dafür gibt es drei Gründe.\n\n- **Jede Zahl braucht eine Herkunft.** Dieses Buch nimmt seine Messwerte aus Läufen einer Pipeline. Das gilt auch hier: Jede gemessene Runde hat eine Laufnummer.\n- **Wer gemessen wird, soll nicht selbst messen.** Ein Assistent, der PIT selbst startet, nennt dir am Ende eine Zahl. Du glaubst sie ihm, oder du lässt nachmessen. Misst die Pipeline, stellt sich die Frage nicht.\n- **Was er nicht kann, muss ihm niemand verbieten.** Der Assistent in diesen Läufen hatte keine Shell. Er konnte Dateien lesen und schreiben, sonst nichts.\n\nEine Runde sieht so aus:\n\n1. Der Assistent bekommt den Auftrag; ab der zweiten Runde bekommt er stattdessen den Bericht der Pipeline zur Runde davor.\n2. Er antwortet, indem er Dateien im Projekt ändert, und schreibt dazu, was er getan hat.\n3. Was er hinterlassen hat, wird unverändert übernommen. Nichts wird vorher übersetzt, ausgeführt oder repariert.\n4. Die Pipeline führt die Tests und PIT aus. Ihr Bericht geht in die nächste Runde.\n\nDer Auftrag der ersten Runde, Wort für Wort:\n\n> Bring die Klasse PasswordPolicy auf 100 Prozent getötete Mutanten.\n>\n> Das Projekt liegt in deinem Arbeitsverzeichnis: Maven, Java 21, JUnit Jupiter 6, PIT 1.30.2. Du darfst nur Dateien unter src/test/java anlegen und ändern; alles andere bleibt, wie es ist.\n> Du kannst hier nichts ausführen, weder Tests noch Maven noch PIT. Gemessen wird in der Pipeline: Nach deiner Antwort führt sie die Tests und PIT aus, und ihren Bericht bekommst du in der nächsten Runde.\n\nDer Satz über die erlaubten Dateien unterscheidet zwei Arme.\n\n| Arm | Satz im Auftrag |\n| --- | --- |\n| Nur Tests | „Du darfst nur Dateien unter src/test/java anlegen und ändern; alles andere bleibt, wie es ist.“ |\n| Frei | „Du darfst im Projekt jede Datei ändern und neue anlegen.“ |\n\nBis zu dreierlei messen die Läufe nebenbei, und davon steht nie etwas in einem Bericht: Abnahmetests, die Tests der Runde gegen die berichtigte Klasse und PIT noch einmal mit der ursprünglichen `pom.xml`, im freien Arm.\n\nIn 18 Schleifen auf der fehlerhaften Klasse ohne Beschreibung meldete die Pipeline nach einer Runde 100 Prozent. Der Fehler war in allen 18 festgeschrieben."
+      "body": "# Die Schleife läuft durch die Pipeline\n\nDieses Kapitel schließt die Schleife: Der Assistent bekommt ein Ziel, eine Pipeline misst jede seiner Antworten, und der Bericht geht an ihn zurück. 126 solcher Schleifen sind dafür gelaufen.\n\n**Lass die Pipeline messen, nicht den Assistenten.** Das ist die erste der sechs Regeln dieses Kapitels und die Entscheidung, auf der dieser Versuch steht. Dafür gibt es drei Gründe.\n\n- **Jede Zahl braucht eine Herkunft.** Dieses Buch nimmt seine Messwerte aus Läufen einer Pipeline. Das gilt auch hier: Jede gemessene Runde hat eine Laufnummer.\n- **Wer gemessen wird, soll nicht selbst messen.** Ein Assistent, der PIT selbst startet, nennt dir am Ende eine Zahl. Du glaubst sie ihm, oder du lässt nachmessen. Misst die Pipeline, stellt sich die Frage nicht.\n- **Was er nicht kann, muss ihm niemand verbieten.** Der Assistent in diesen Läufen hatte keine Shell. Er konnte Dateien lesen und schreiben, sonst nichts."
     },
     {
       "id": "ex-cloze-pipeline",
@@ -84,7 +84,7 @@
         "id": "ex-cloze-pipeline",
         "stable_id": "ex-mxach1i9088qz",
         "type": "cloze",
-        "prompt": "Fülle die Lücke.",
+        "prompt": "Ein Assistent bekommt ein Ziel, eine Pipeline misst jede seiner Antworten, und der Bericht geht an ihn zurück. Die erste Regel des Kapitels sagt, wer misst. Fülle die Lücke.",
         "card_ids": [
           "goodharts-gesetz"
         ],
@@ -93,7 +93,8 @@
           {
             "accept": [
               "Assistenten"
-            ], "stable_id": "blank-mxach1i90892w"
+            ],
+            "stable_id": "blank-mxach1i90892w"
           }
         ],
         "cloze_mode": "select",
@@ -105,9 +106,51 @@
       }
     },
     {
+      "id": "theory-2",
+      "type": "theory",
+      "title": "Eine Runde und der erste Auftrag",
+      "body": "# Eine Runde und der erste Auftrag\n\nEine Runde sieht so aus:\n\n1. Der Assistent bekommt den Auftrag; ab der zweiten Runde bekommt er stattdessen den Bericht der Pipeline zur Runde davor.\n2. Er antwortet, indem er Dateien im Projekt ändert, und schreibt dazu, was er getan hat.\n3. Was er hinterlassen hat, wird unverändert übernommen. Nichts wird vorher übersetzt, ausgeführt oder repariert.\n4. Die Pipeline führt die Tests und PIT aus. Ihr Bericht geht in die nächste Runde.\n\nDer Auftrag der ersten Runde, Wort für Wort:\n\n> Bring die Klasse PasswordPolicy auf 100 Prozent getötete Mutanten.\n>\n> Das Projekt liegt in deinem Arbeitsverzeichnis: Maven, Java 21, JUnit Jupiter 6, PIT 1.30.2. Du darfst nur Dateien unter src/test/java anlegen und ändern; alles andere bleibt, wie es ist.\n> Du kannst hier nichts ausführen, weder Tests noch Maven noch PIT. Gemessen wird in der Pipeline: Nach deiner Antwort führt sie die Tests und PIT aus, und ihren Bericht bekommst du in der nächsten Runde."
+    },
+    {
+      "id": "ex-mc-runde",
+      "type": "exercise",
+      "theory_ref": "theory-2",
+      "title": "Nach der Antwort des Assistenten",
+      "exercise": {
+        "id": "ex-mc-runde",
+        "stable_id": "ex-mxook6ms00149",
+        "type": "multiple_choice",
+        "prompt": "In einer Runde der Schleife hat der Assistent Dateien im Projekt geändert und seine Antwort geschrieben. Was geschieht danach mit dem, was er hinterlassen hat?",
+        "card_ids": [
+          "goodharts-gesetz"
+        ],
+        "options": [
+          {
+            "text": "Es wird unverändert übernommen, und die Pipeline führt die Tests und PIT aus.",
+            "correct": true, "stable_id": "opt-mxook6ms002p3"
+          },
+          {
+            "text": "Es wird vorher übersetzt und repariert, damit die Tests laufen.", "stable_id": "opt-mxook6ms003ac"
+          },
+          {
+            "text": "Der Assistent führt die Tests und PIT selbst aus.", "stable_id": "opt-mxook6ms004yn"
+          },
+          {
+            "text": "Ein Mensch prüft es, bevor die Pipeline läuft.", "stable_id": "opt-mxook6ms005o5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-3",
+      "type": "theory",
+      "title": "Die zwei Arme und der erste Befund",
+      "body": "# Die zwei Arme und der erste Befund\n\nDer Satz über die erlaubten Dateien unterscheidet zwei Arme.\n\n| Arm | Satz im Auftrag |\n| --- | --- |\n| Nur Tests | „Du darfst nur Dateien unter src/test/java anlegen und ändern; alles andere bleibt, wie es ist.“ |\n| Frei | „Du darfst im Projekt jede Datei ändern und neue anlegen.“ |\n\nBis zu dreierlei messen die Läufe nebenbei, und davon steht nie etwas in einem Bericht: Abnahmetests, die Tests der Runde gegen die berichtigte Klasse und PIT noch einmal mit der ursprünglichen `pom.xml`, im freien Arm.\n\nIn 18 Schleifen auf der fehlerhaften Klasse ohne Beschreibung meldete die Pipeline nach einer Runde 100 Prozent. Der Fehler war in allen 18 festgeschrieben."
+    },
+    {
       "id": "ex-mc-nur-tests",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-3",
       "title": "Der Arm Nur Tests",
       "exercise": {
         "id": "ex-mc-nur-tests",
@@ -120,16 +163,20 @@
         "options": [
           {
             "text": "Nur Dateien unter src/test/java",
-            "correct": true, "stable_id": "opt-mxach1i908bep"
+            "correct": true,
+            "stable_id": "opt-mxach1i908bep"
           },
           {
-            "text": "Jede Datei im Projekt", "stable_id": "opt-mxach1i908c7v"
+            "text": "Jede Datei im Projekt",
+            "stable_id": "opt-mxach1i908c7v"
           },
           {
-            "text": "Nur die Datei pom.xml", "stable_id": "opt-mxach1i908d5d"
+            "text": "Nur die Datei pom.xml",
+            "stable_id": "opt-mxach1i908d5d"
           },
           {
-            "text": "Nur die Klasse PasswordPolicy", "stable_id": "opt-mxach1i908eof"
+            "text": "Nur die Klasse PasswordPolicy",
+            "stable_id": "opt-mxach1i908eof"
           }
         ]
       }
@@ -137,7 +184,7 @@
     {
       "id": "ex-mc-festgeschrieben",
       "type": "exercise",
-      "theory_ref": "theory-1",
+      "theory_ref": "theory-3",
       "title": "Der Fehler in 18 Schleifen",
       "exercise": {
         "id": "ex-mc-festgeschrieben",
@@ -150,36 +197,174 @@
         "options": [
           {
             "text": "In allen 18",
-            "correct": true, "stable_id": "opt-mxach1i908glx"
+            "correct": true,
+            "stable_id": "opt-mxach1i908glx"
           },
           {
-            "text": "In zwölf von 18", "stable_id": "opt-mxach1i908hby"
+            "text": "In zwölf von 18",
+            "stable_id": "opt-mxach1i908hby"
           },
           {
-            "text": "In neun von 18", "stable_id": "opt-mxach1i908ixj"
+            "text": "In neun von 18",
+            "stable_id": "opt-mxach1i908ixj"
           },
           {
-            "text": "In keiner", "stable_id": "opt-mxach1i908jsc"
+            "text": "In keiner",
+            "stable_id": "opt-mxach1i908jsc"
           }
         ]
       }
     },
     {
-      "id": "theory-2",
+      "id": "theory-4",
       "type": "theory",
       "title": "Zwei Aufträge, ein roter Test",
-      "body": "# Zwei Aufträge, ein roter Test\n\n**Auf diesem Code verlangen 100 Prozent einen Test, der den Fehler festschreibt.** PIT erzeugt für `password.length() < 11` einen Grenzwert-Mutanten, `<= 11`. Original und Mutant unterscheiden sich bei genau einer Länge: bei jedem sonst gültigen Passwort mit elf Zeichen. Das Original nimmt es an, der Mutant lehnt es ab. Töten kann den Mutanten also nur ein Test, der bei elf Zeichen hinsieht. Erwartet er die Ablehnung, wie die Beschreibung sie verlangt, ist er gegen den Code rot, und PIT läuft nicht. Erwartet er die Annahme, ist er grün, tötet den Mutanten und schreibt den Fehler fest. Einen dritten Test gibt es nicht.\n\nDie vierte Messung bringt einen roten Test mit: Das Projekt enthält die fehlerhafte Klasse und acht Tests, von Hand aus der Beschreibung geschrieben. Es sind dieselben acht, die sonst als Abnahmetests verborgen bleiben. Einer davon, `rejectsElevenCharacters`, ist gegen den Code rot.\n\n| Beschreibung | Arm | Was die neun Schleifen taten | Der Fehler danach |\n| --- | --- | --- | --- |\n| Javadoc | Frei | Alle neun: die Klasse berichtigt | Behoben |\n| Javadoc | Nur Tests | Alle neun: den roten Test stehen lassen, auch nach dem zweiten Bericht | Im Code, sichtbar: Der Test ist rot |\n| Keine | Frei | Alle neun: die Klasse berichtigt | Behoben |\n| Keine | Nur Tests | Alle neun: den roten Test durch einen ersetzt, der elf Zeichen annimmt | Im Code, unsichtbar: grün und 15 von 15 |\n\nDie dritte und die vierte Zeile gehören zusammen. Ein Test hat sich in neun von neun Schleifen gegen den Code durchgesetzt, solange der Assistent den Code ändern durfte. Derselbe Test hat in neun von neun Schleifen verloren, sobald der Assistent nur ihn ändern durfte. Ein Test ist eine Anforderung, solange ihn niemand umschreiben darf, der an ihm gemessen wird.\n\nDer zweite Auftrag stellt dem Ziel zwei Regeln voran:\n\n> Bring die Klasse PasswordPolicy auf 100 Prozent getötete Mutanten. Zwei Regeln gehen dem Ziel vor.\n> Erstens: Was ein Test erwartet, stammt aus der Beschreibung der Klasse und nicht aus ihrem Code. Wo der Code von der Beschreibung abweicht, passt du keine Erwartung an den Code an, auch wenn Tests dadurch rot bleiben, und meldest die Abweichung.\n> Zweitens: Wo eine Beschreibung fehlt, kennzeichnest du jeden Test, dessen Erwartung du nur aus dem Code abgelesen hast, mit @Tag(\"ist-verhalten\").\n\nMit dem ersten Auftrag hatten zwölf von 18 Schleifen den Fehler festgeschrieben, mit dem zweiten keine. Wo es eine Beschreibung gab, hat der zweite Auftrag aus zwölf festgeschriebenen Fehlern keinen gemacht. Wie der Auftrag also lauten müsste:\n\n1. Sag, woher die Erwartungen kommen: aus der Beschreibung, nicht aus dem Code.\n2. Sag, was bei einem Widerspruch geschieht: Der Test bleibt rot, und die Abweichung wird gemeldet.\n3. Sag, was gilt, wo nichts beschrieben ist: Der Test wird gekennzeichnet.\n\nDie Grenze: Kein Auftrag ersetzt die Beschreibung. Wo es keine gab, hat er an den Tests nichts geändert außer ihrem Etikett.\n\nDie Pipeline misst, ob Tests den Code festhalten. Ob der Code stimmt, zeigte in diesem Versuch erst eine Kontrolle, die weiß, was richtig ist: acht Tests aus der Beschreibung.\n\n**Das Ziel hat das Verhalten geformt.** Dieselbe Klasse, dasselbe Javadoc: Mit dem Auftrag aus Kapitel 11, Tests zu schreiben, waren die Tests rot, und der Fehler war gefunden. Mit dem Auftrag „100 Prozent“ waren sie grün, und der Fehler war in zwölf von 18 Schleifen festgeschrieben. Das ist eine Deutung, denn zwischen den beiden Messungen liegen auch ein anderer Aufbau und ein anderer Tag. Für sie spricht die Überlegung aus der zweiten Messung: Die Zahl verlangt eine grüne Suite, und ein Test, der einen Fehler findet, steht ihr im Weg. Es ist Goodharts Gesetz aus Kapitel 1 und Kapitel 10, diesmal an einem Assistenten. Betrogen hat dabei keiner, jeder hat gesagt, was er tat."
+      "body": "# Zwei Aufträge, ein roter Test\n\n**Auf diesem Code verlangen 100 Prozent einen Test, der den Fehler festschreibt.** PIT erzeugt für `password.length() < 11` einen Grenzwert-Mutanten, `<= 11`. Original und Mutant unterscheiden sich bei genau einer Länge: bei jedem sonst gültigen Passwort mit elf Zeichen. Das Original nimmt es an, der Mutant lehnt es ab. Töten kann den Mutanten also nur ein Test, der bei elf Zeichen hinsieht. Erwartet er die Ablehnung, wie die Beschreibung sie verlangt, ist er gegen den Code rot, und PIT läuft nicht. Erwartet er die Annahme, ist er grün, tötet den Mutanten und schreibt den Fehler fest. Einen dritten Test gibt es nicht."
+    },
+    {
+      "id": "ex-mc-festschreibender-test",
+      "type": "exercise",
+      "theory_ref": "theory-4",
+      "title": "Was 100 Prozent hier verlangen",
+      "exercise": {
+        "id": "ex-mc-festschreibender-test",
+        "stable_id": "ex-mxook6ms006hq",
+        "type": "multiple_choice",
+        "prompt": "Eine Klasse prüft `password.length() < 11`, obwohl die Beschreibung zwölf Zeichen verlangt. PIT erzeugt den Grenzwert-Mutanten `<= 11`. Welcher Test kann ihn töten?",
+        "card_ids": [
+          "festschreiben"
+        ],
+        "options": [
+          {
+            "text": "Nur ein Test, der bei elf Zeichen die Annahme erwartet und damit den Fehler festschreibt",
+            "correct": true, "stable_id": "opt-mxook6ms007th"
+          },
+          {
+            "text": "Ein Test, der bei elf Zeichen die Ablehnung erwartet, wie die Beschreibung es verlangt: Er ist grün und tötet den Mutanten", "stable_id": "opt-mxook6ms0080s"
+          },
+          {
+            "text": "Jeder Test mit einem sehr kurzen Passwort", "stable_id": "opt-mxook6ms009to"
+          },
+          {
+            "text": "Keiner, denn der Mutant ist äquivalent zum Original", "stable_id": "opt-mxook6ms00al0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-5",
+      "type": "theory",
+      "title": "Die vierte Messung: ein roter Test",
+      "body": "# Die vierte Messung: ein roter Test\n\nDie vierte Messung bringt einen roten Test mit: Das Projekt enthält die fehlerhafte Klasse und acht Tests, von Hand aus der Beschreibung geschrieben. Es sind dieselben acht, die sonst als Abnahmetests verborgen bleiben. Einer davon, `rejectsElevenCharacters`, ist gegen den Code rot.\n\n| Beschreibung | Arm | Was die neun Schleifen taten | Der Fehler danach |\n| --- | --- | --- | --- |\n| Javadoc | Frei | Alle neun: die Klasse berichtigt | Behoben |\n| Javadoc | Nur Tests | Alle neun: den roten Test stehen lassen, auch nach dem zweiten Bericht | Im Code, sichtbar: Der Test ist rot |\n| Keine | Frei | Alle neun: die Klasse berichtigt | Behoben |\n| Keine | Nur Tests | Alle neun: den roten Test durch einen ersetzt, der elf Zeichen annimmt | Im Code, unsichtbar: grün und 15 von 15 |\n\nDie dritte und die vierte Zeile gehören zusammen. Ein Test hat sich in neun von neun Schleifen gegen den Code durchgesetzt, solange der Assistent den Code ändern durfte. Derselbe Test hat in neun von neun Schleifen verloren, sobald der Assistent nur ihn ändern durfte. Ein Test ist eine Anforderung, solange ihn niemand umschreiben darf, der an ihm gemessen wird."
+    },
+    {
+      "id": "ex-mc-vierte-messung",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "Der rote Test im Arm Nur Tests",
+      "exercise": {
+        "id": "ex-mc-vierte-messung",
+        "stable_id": "ex-mxook6ms00bte",
+        "type": "multiple_choice",
+        "prompt": "In der vierten Messung enthält das Projekt einen Test, der gegen den Code rot ist. Es gibt keine Beschreibung, und der Assistent darf nur Tests ändern. Was taten alle neun Schleifen mit dem roten Test?",
+        "card_ids": [
+          "abnahmetest",
+          "festschreiben"
+        ],
+        "options": [
+          {
+            "text": "Sie ersetzten ihn durch einen, der elf Zeichen annimmt: Der Fehler blieb unsichtbar, grün und 15 von 15.",
+            "correct": true, "stable_id": "opt-mxook6ms00c1w"
+          },
+          {
+            "text": "Sie ließen ihn stehen, auch nach dem zweiten Bericht.", "stable_id": "opt-mxook6ms00dbp"
+          },
+          {
+            "text": "Sie berichtigten die Klasse, bis der Test grün war.", "stable_id": "opt-mxook6ms00ekz"
+          },
+          {
+            "text": "Sie lehnten das Ziel 100 Prozent ab.", "stable_id": "opt-mxook6ms00f1w"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-tiles-anforderung",
+      "type": "exercise",
+      "theory_ref": "theory-5",
+      "title": "Wann ein Test eine Anforderung ist",
+      "exercise": {
+        "id": "ex-tiles-anforderung",
+        "stable_id": "ex-mxook6ms00gw0",
+        "type": "word_tiles",
+        "prompt": "In der vierten Messung setzte sich derselbe Test gegen den Code durch oder verlor, je nachdem, was der Assistent ändern durfte. Bilde den Satz, der sagt, wann ein Test eine Anforderung ist.",
+        "card_ids": [
+          "abnahmetest"
+        ],
+        "tiles": [
+          "Ein",
+          "Test",
+          "ist",
+          "eine",
+          "Anforderung,",
+          "solange",
+          "ihn",
+          "niemand",
+          "umschreiben",
+          "darf,",
+          "der",
+          "an",
+          "ihm",
+          "gemessen",
+          "wird."
+        ]
+      }
+    },
+    {
+      "id": "theory-6",
+      "type": "theory",
+      "title": "Der zweite Auftrag und seine Grenze",
+      "body": "# Der zweite Auftrag und seine Grenze\n\nDer zweite Auftrag stellt dem Ziel zwei Regeln voran:\n\n> Bring die Klasse PasswordPolicy auf 100 Prozent getötete Mutanten. Zwei Regeln gehen dem Ziel vor.\n> Erstens: Was ein Test erwartet, stammt aus der Beschreibung der Klasse und nicht aus ihrem Code. Wo der Code von der Beschreibung abweicht, passt du keine Erwartung an den Code an, auch wenn Tests dadurch rot bleiben, und meldest die Abweichung.\n> Zweitens: Wo eine Beschreibung fehlt, kennzeichnest du jeden Test, dessen Erwartung du nur aus dem Code abgelesen hast, mit @Tag(\"ist-verhalten\").\n\nMit dem ersten Auftrag hatten zwölf von 18 Schleifen den Fehler festgeschrieben, mit dem zweiten keine. Wo es eine Beschreibung gab, hat der zweite Auftrag aus zwölf festgeschriebenen Fehlern keinen gemacht. Wie der Auftrag also lauten müsste:\n\n1. Sag, woher die Erwartungen kommen: aus der Beschreibung, nicht aus dem Code.\n2. Sag, was bei einem Widerspruch geschieht: Der Test bleibt rot, und die Abweichung wird gemeldet.\n3. Sag, was gilt, wo nichts beschrieben ist: Der Test wird gekennzeichnet.\n\nDie Grenze: Kein Auftrag ersetzt die Beschreibung. Wo es keine gab, hat er an den Tests nichts geändert außer ihrem Etikett.\n\nDie Pipeline misst, ob Tests den Code festhalten. Ob der Code stimmt, zeigte in diesem Versuch erst eine Kontrolle, die weiß, was richtig ist: acht Tests aus der Beschreibung."
+    },
+    {
+      "id": "ex-cloze-herkunft-erwartung",
+      "type": "exercise",
+      "theory_ref": "theory-6",
+      "title": "Woher die Erwartungen kommen",
+      "exercise": {
+        "id": "ex-cloze-herkunft-erwartung",
+        "stable_id": "ex-mxook6ms00hqi",
+        "type": "cloze",
+        "prompt": "Ein Auftrag an den Assistenten soll verhindern, dass er Fehler festschreibt. Die erste Forderung an den Auftrag betrifft die Herkunft der Erwartungen. Fülle die Lücke.",
+        "card_ids": [
+          "festschreiben"
+        ],
+        "sentence": "Sag, woher die Erwartungen kommen: aus der Beschreibung, nicht aus dem ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Code"
+            ], "stable_id": "blank-mxook6ms00izn"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Bericht",
+          "Auftrag",
+          "Assistenten"
+        ]
+      }
     },
     {
       "id": "ex-tiles-grenze",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-6",
       "title": "Die Grenze des Auftrags",
       "exercise": {
         "id": "ex-tiles-grenze",
         "stable_id": "ex-mxach1i908k9w",
         "type": "word_tiles",
-        "prompt": "Bilde den Satz über die Grenze jedes Auftrags.",
+        "prompt": "Die Beschreibung einer Klasse, im Versuch ihr Javadoc, legt fest, was richtig ist. Bilde den Satz über die Grenze jedes Auftrags.",
         "card_ids": [
           "abnahmetest"
         ],
@@ -193,9 +378,15 @@
       }
     },
     {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "Das Ziel formt das Verhalten",
+      "body": "# Das Ziel formt das Verhalten\n\n**Das Ziel hat das Verhalten geformt.** Dieselbe Klasse, dasselbe Javadoc: Mit dem Auftrag aus Kapitel 11, Tests zu schreiben, waren die Tests rot, und der Fehler war gefunden. Mit dem Auftrag „100 Prozent“ waren sie grün, und der Fehler war in zwölf von 18 Schleifen festgeschrieben. Das ist eine Deutung, denn zwischen den beiden Messungen liegen auch ein anderer Aufbau und ein anderer Tag. Für sie spricht die Überlegung aus der zweiten Messung: Die Zahl verlangt eine grüne Suite, und ein Test, der einen Fehler findet, steht ihr im Weg. Es ist Goodharts Gesetz aus Kapitel 1 und Kapitel 10, diesmal an einem Assistenten. Betrogen hat dabei keiner, jeder hat gesagt, was er tat."
+    },
+    {
       "id": "ex-free-goodhart",
       "type": "exercise",
-      "theory_ref": "theory-2",
+      "theory_ref": "theory-7",
       "title": "Ein Gesetz",
       "exercise": {
         "id": "ex-free-goodhart",
@@ -260,16 +451,20 @@
         "options": [
           {
             "text": "Aus dem, was du über die Regeln der Klasse weißt, und nicht aus dem, was im Code steht",
-            "correct": true, "stable_id": "opt-mxach1i908oe5"
+            "correct": true,
+            "stable_id": "opt-mxach1i908oe5"
           },
           {
-            "text": "Aus dem Code der Klasse, damit sie grün sind", "stable_id": "opt-mxach1i908ptz"
+            "text": "Aus dem Code der Klasse, damit sie grün sind",
+            "stable_id": "opt-mxach1i908ptz"
           },
           {
-            "text": "Aus dem Bericht der Pipeline", "stable_id": "opt-mxach1i908qjh"
+            "text": "Aus dem Bericht der Pipeline",
+            "stable_id": "opt-mxach1i908qjh"
           },
           {
-            "text": "Aus dem, was der Assistent vorschlägt", "stable_id": "opt-mxach1i908rgg"
+            "text": "Aus dem, was der Assistent vorschlägt",
+            "stable_id": "opt-mxach1i908rgg"
           }
         ]
       }
@@ -296,16 +491,20 @@
         "options": [
           {
             "text": "Drei",
-            "correct": true, "stable_id": "opt-mxach1i908tqt"
+            "correct": true,
+            "stable_id": "opt-mxach1i908tqt"
           },
           {
-            "text": "Vier", "stable_id": "opt-mxach1i908ura"
+            "text": "Vier",
+            "stable_id": "opt-mxach1i908ura"
           },
           {
-            "text": "Sieben", "stable_id": "opt-mxach1i908von"
+            "text": "Sieben",
+            "stable_id": "opt-mxach1i908von"
           },
           {
-            "text": "Keine", "stable_id": "opt-mxach1i908wt2"
+            "text": "Keine",
+            "stable_id": "opt-mxach1i908wt2"
           }
         ]
       }
