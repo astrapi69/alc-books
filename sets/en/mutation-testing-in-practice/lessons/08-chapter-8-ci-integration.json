@@ -648,7 +648,7 @@
         "id": "ex-mc-small-gain",
         "stable_id": "ex-mxoolnlu02kbq",
         "type": "multiple_choice",
-        "prompt": "A change adds a method to one class. The run with the changed classes as the target mutates 5 instead of 18 mutants and takes 4.2 instead of 8.6 seconds. What does the remaining time mainly consist of?",
+        "prompt": "A change adds a method to one class. The run with the changed classes as the target generates 5 instead of 18 mutants and takes 4.2 instead of 8.6 seconds. What does the remaining time mainly consist of?",
         "card_ids": [
           "target-classes"
         ],

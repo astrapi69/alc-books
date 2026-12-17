@@ -364,7 +364,7 @@
             "text": "The tests got better with `STRONGER`.", "stable_id": "opt-mxooj8qs016ry"
           },
           {
-            "text": "STRONGER leaves out a mutant that is hard to kill.", "stable_id": "opt-mxooj8qs017xx"
+            "text": "STRONGER does not count the mutant that survives.", "stable_id": "opt-mxooj8qs017xx"
           },
           {
             "text": "PIT made the assertions of the tests stricter.", "stable_id": "opt-mxooj8qs018ne"

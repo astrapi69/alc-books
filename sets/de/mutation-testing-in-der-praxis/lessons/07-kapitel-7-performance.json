@@ -160,7 +160,7 @@
         "id": "ex-mc-threads",
         "stable_id": "ex-mxach1i503w2z",
         "type": "multiple_choice",
-        "prompt": "Auf dem Runner mit vier gemeldeten Prozessoren: Wie viel weniger Zeit brauchte der Lauf mit 8 Threads gegenüber einem Thread?",
+        "prompt": "Wie viel weniger Zeit brauchte der Lauf mit 8 Threads gegenüber einem Thread?",
         "card_ids": [],
         "options": [
           {

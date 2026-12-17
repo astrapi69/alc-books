@@ -394,7 +394,7 @@
         "id": "ex-free-goodhart",
         "stable_id": "ex-mxach1ih0i5uc",
         "type": "free_text",
-        "prompt": "What is the law called that says a measure stops being a good measure as soon as it becomes a target?",
+        "prompt": "What is the law called that says a measure ceases to be a good measure as soon as it becomes a target?",
         "card_ids": [
           "goodharts-law"
         ],

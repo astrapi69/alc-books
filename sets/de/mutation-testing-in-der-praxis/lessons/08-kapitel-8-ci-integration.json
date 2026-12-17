@@ -647,7 +647,7 @@
         "id": "ex-mc-kleiner-gewinn",
         "stable_id": "ex-mxoolnlq00wg2",
         "type": "multiple_choice",
-        "prompt": "Eine Änderung fügt einer Klasse eine Methode hinzu. Der Lauf mit den geänderten Klassen als Ziel mutiert 5 statt 18 Mutanten und braucht 4,2 statt 8,6 Sekunden. Woraus besteht die Zeit, die bleibt, vor allem?",
+        "prompt": "Eine Änderung fügt einer Klasse eine Methode hinzu. Der Lauf mit den geänderten Klassen als Ziel erzeugt 5 statt 18 Mutanten und braucht 4,2 statt 8,6 Sekunden. Woraus besteht die Zeit, die bleibt, vor allem?",
         "card_ids": [
           "zielklassen"
         ],

@@ -161,7 +161,7 @@
         "id": "ex-mc-threads",
         "stable_id": "ex-mxach1id0dgx8",
         "type": "multiple_choice",
-        "prompt": "On the runner that reports four processors: how much less time did the run with 8 threads take compared with one thread?",
+        "prompt": "How much less time did the run with 8 threads take compared with one thread?",
         "card_ids": [],
         "options": [
           {
