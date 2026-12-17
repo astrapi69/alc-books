@@ -47,7 +47,7 @@
       "id": "timeout",
       "stable_id": "card-mxach1id0dddg",
       "front": "Timeout",
-      "back": "State `TIMED_OUT`: The mutant ran into an endless loop, and PIT canceled after a time limit.",
+      "back": "State `TIMED_OUT`: A test ran longer than the time limit against the mutant, for example because of an endless loop, and PIT canceled.",
       "media_type": "text",
       "difficulty": 1,
       "tags": [
@@ -61,7 +61,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Where the Time Goes and What Each Knob Brings",
-      "body": "# Where the Time Goes and What Each Knob Brings\n\nThe measurements use `silly-collection`, an open-source library of helper methods for lists, maps, and arrays: 28 source files with classes, 39 test classes, 1,347 mutants with `DEFAULTS` and `STRONGER`, the project's setting. Comparisons are made only on the same machine, because the same configuration took 82 to 85, 83 to 88, and 96 to 101 seconds on three runners.\n\nThis leaves the tables with a quirk. Each series of measurements ran on a different machine, so each table has its own reference value in the first row. The same setting therefore appears once with 82, once with 88, and once with 98 seconds. What you can compare is the ratio within a table, not the number of seconds between two tables."
+      "body": "# Where the Time Goes and What Each Knob Brings\n\nThe measurements use `silly-collection`, an open-source library of helper methods for lists, maps, and arrays: 28 source files with classes, 39 test classes, 1,347 mutants with `DEFAULTS` and `STRONGER`, the project's setting. Comparisons are made only on the same machine, because the same configuration took 80 to 90, 81 to 86, 86 to 91, and 116 to 121 seconds on four runners.\n\nThis leaves the tables with a quirk. Each series of measurements ran on a different machine, so each table has its own reference value in the first row. The same setting therefore appears with 89, with 85, with 88.5, and with 120 seconds. What you can compare is the ratio within a table, not the number of seconds between two tables.\n\nEvery run recorded its machine, with `lscpu` and from `/proc/meminfo`:\n\n| Series | Processor | Cores and threads | Operating system |\n| --- | --- | --- | --- |\n| Threads | AMD EPYC 9V45 | 2 cores with 2 threads each | Ubuntu 26.04.1 |\n| Work units | AMD EPYC 7763 | 2 cores with 2 threads each | Ubuntu 26.04.1 |\n| Threads on four real cores | ARM Neoverse-N2 | 4 cores with 1 thread each | Ubuntu 24.04.5 |\n| Operators | Intel Xeon 6973P-C | 2 cores with 2 threads each | Ubuntu 26.04.1 |\n| Scope and full matrix | AMD EPYC 9V45 | 2 cores with 2 threads each | Ubuntu 26.04.1 |\n| History | AMD EPYC 7763 | 2 cores with 2 threads each | Ubuntu 26.04.1 |\n\nEach of these machines reports four processors and 16 GB of memory. The same model in two rows means two different runners."
     },
     {
       "id": "ex-tiles-machine",
@@ -72,7 +72,7 @@
         "id": "ex-tiles-machine",
         "stable_id": "ex-mxach1id0dlkh",
         "type": "word_tiles",
-        "prompt": "The same PIT configuration took different amounts of time on three runners. Build the rule for comparing run times.",
+        "prompt": "The same PIT configuration took different amounts of time on four runners. Build the rule for comparing run times.",
         "card_ids": [],
         "tiles": [
           "Compare",
@@ -88,7 +88,7 @@
       "id": "theory-2",
       "type": "theory",
       "title": "The Phases of a Run",
-      "body": "# The Phases of a Run\n\nPIT divides every run into phases. For the run with four threads, the breakdown looks like this:\n\n```text\n> pre-scan for mutations : < 1 second\n> scan classpath : < 1 second\n> coverage and dependency analysis : 3 seconds\n> build mutation tests : < 1 second\n> run mutation analysis : 1 minutes and 16 seconds\n> Total  : 1 minutes and 20 seconds\n```\n\nChapter 3 explained the phases and predicted that the last one dominates. Here it is measured: 76 of 80 seconds go into the mutation analysis. Running the tests once and recording the coverage costs three seconds.\n\n```text\n>> Ran 3554 tests (2.64 tests per mutation)\n```\n\nOn average, 2.64 tests ran against each mutant. PIT starts only the tests that execute the mutated line, and it stops at the first red one."
+      "body": "# The Phases of a Run\n\nPIT divides every run into phases. For the run with four threads, the breakdown looks like this:\n\n```text\n> pre-scan for mutations : < 1 second\n> scan classpath : < 1 second\n> coverage and dependency analysis : 3 seconds\n> build mutation tests : < 1 second\n> run mutation analysis : 1 minutes and 23 seconds\n> Total  : 1 minutes and 27 seconds\n```\n\nChapter 3 explained the phases and predicted that the last one dominates. Here it is measured: 83 of 87 seconds go into the mutation analysis. Running the tests once and recording the coverage costs three seconds.\n\n```text\n>> Ran 3525 tests (2.62 tests per mutation)\n```\n\nOn average, 2.62 tests ran against each mutant. PIT starts only the tests that execute the mutated line, and it stops at the first red one."
     },
     {
       "id": "ex-cloze-analysis",
@@ -122,12 +122,12 @@
       "id": "ex-mc-tests-per-mutant",
       "type": "exercise",
       "theory_ref": "theory-2",
-      "title": "Why only 2.64 tests",
+      "title": "Why only 2.62 tests",
       "exercise": {
         "id": "ex-mc-tests-per-mutant",
         "stable_id": "ex-mxooj9rn00h2f",
         "type": "multiple_choice",
-        "prompt": "In the run of `silly-collection`, 3554 tests ran, 2.64 tests per mutant on average. Why doesn't every test run against every mutant?",
+        "prompt": "In the run of `silly-collection`, 3525 tests ran, 2.62 tests per mutant on average. Why doesn't every test run against every mutant?",
         "card_ids": [],
         "options": [
           {
@@ -150,7 +150,7 @@
       "id": "theory-3",
       "type": "theory",
       "title": "Threads: Less Gain Than Expected",
-      "body": "# Threads: Less Gain Than Expected\n\nFour processors, four threads, four times as fast: that is the expectation. What is measured is something else.\n\n| Threads | Seconds | Compared with one thread |\n| --- | --- | --- |\n| 1 | 99 (99 to 103) | Reference value |\n| 2 | 81 (79 to 81) | 18 percent faster |\n| 4 | 82 (82 to 85) | 17 percent faster |\n| 8 | 88 (87 to 88) | 11 percent faster |\n\nThe second thread brings almost a fifth. The third and fourth bring nothing more. Eight threads on four processors are slower than two."
+      "body": "# Threads: Less Gain Than Expected\n\nFour processors, four threads, four times as fast: that is the expectation. What is measured is something else.\n\n| Threads | Seconds | Compared with one thread |\n| --- | --- | --- |\n| 1 | 100 (98 to 111) | Reference value |\n| 2 | 82 (75 to 86) | 18 percent less time |\n| 4 | 89 (80 to 90) | 11 percent less time |\n| 8 | 91 (88 to 95) | 9 percent less time |\n\nThe second thread brings almost a fifth. The third and fourth bring nothing more. Eight threads on four processors are slower than two."
     },
     {
       "id": "ex-mc-threads",
@@ -161,24 +161,24 @@
         "id": "ex-mc-threads",
         "stable_id": "ex-mxach1id0dgx8",
         "type": "multiple_choice",
-        "prompt": "On the runner that reports four processors: how much faster was the run with 8 threads compared with one thread?",
+        "prompt": "How much less time did the run with 8 threads take compared with one thread?",
         "card_ids": [],
         "options": [
           {
-            "text": "11 percent faster",
+            "text": "9 percent less time",
             "correct": true,
             "stable_id": "opt-mxach1id0dhvi"
           },
           {
-            "text": "Four times as fast",
+            "text": "75 percent less time",
             "stable_id": "opt-mxach1id0di14"
           },
           {
-            "text": "Twice as fast",
+            "text": "50 percent less time",
             "stable_id": "opt-mxach1id0dj4w"
           },
           {
-            "text": "Slower than with one thread",
+            "text": "More time than with one thread",
             "stable_id": "opt-mxach1id0dkvb"
           }
         ]
@@ -188,7 +188,7 @@
       "id": "theory-4",
       "type": "theory",
       "title": "Work Units and Minions",
-      "body": "# Work Units and Minions\n\nPIT bundles the mutants of each class into one unit, and each unit runs in its own helper process, a minion as in Chapter 4. The parameter `mutationUnitSize` splits large classes. Measured with four threads, on yet another machine:\n\n| Largest unit | Units | Seconds | Compared with the default |\n|------------------------------|----------------|------------------------------|------------------------|\n| Default, one unit per class | 35 | 97 (95 to 100) | Reference value |\n| At most 50 mutants | 48 | 113 (112 to 114) | 1.16 times |\n| At most 10 mutants | 151 | 222 (215 to 222) | 2.29 times |\n\nMore units make the run slower, not faster. The configuration of threads is one line. In Gradle:\n\n```groovy\npitest {\n    threads = 2\n}\n```"
+      "body": "# Work Units and Minions\n\nPIT bundles the mutants of each class into one unit, and each unit runs in its own helper process, a minion as in Chapter 4. The parameter `mutationUnitSize` splits large classes. Measured with four threads, on yet another machine:\n\n| Largest unit | Units | Seconds | Compared with the default |\n|------------------------------|----------------|------------------------------|------------------------|\n| Default, one unit per class | 35 | 120 (116 to 121) | Reference value |\n| At most 50 mutants | 48 | 140 (137 to 143) | 1.17 times |\n| At most 10 mutants | 151 | 282 (279 to 285) | 2.35 times |\n\nMore units make the run slower, not faster. The configuration of threads is one line. In Gradle:\n\n```groovy\npitest {\n    threads = 2\n}\n```"
     },
     {
       "id": "ex-free-minion",
@@ -231,7 +231,7 @@
         ],
         "options": [
           {
-            "text": "The run gets slower: 2.29 times with at most 10 mutants per unit",
+            "text": "The run gets slower: 2.35 times with at most 10 mutants per unit",
             "correct": true, "stable_id": "opt-mxooj9rn00nvc"
           },
           {
@@ -250,7 +250,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "Scope: The Biggest Lever",
-      "body": "# Scope: The Biggest Lever\n\nLimiting the run to one package is the most effective measure. The package `list` contains 10 of the 28 source files.\n\n| Scope | Mutants | Seconds | Compared with the whole project |\n|----------------------------|------------------|--------------------------|----------------------------|\n| Whole project | 1,347 | 98 (96 to 101) | Reference value |\n| Only the package `list` | 582 | 46 (45 to 47) | 0.47 times |\n\nFewer than half the mutants, fewer than half the time. The time follows the number of mutants almost linearly. In Gradle:\n\n```groovy\npitest {\n    targetClasses = [\"io.github.astrapi69.collection.list.*\"]\n}\n```"
+      "body": "# Scope: The Biggest Lever\n\nAmong the settings of a single run, the most effective measure is to limit it to one package. The package `list` contains 10 of the 28 source files.\n\n| Scope | Mutants | Seconds | Compared with the whole project |\n|----------------------------|------------------|--------------------------|----------------------------|\n| Whole project | 1,347 | 88.5 (86 to 91) | Reference value |\n| Only the package `list` | 582 | 41.5 (39 to 44) | 0.47 times |\n\nFewer than half the mutants, less than half the time. The time follows the number of mutants almost linearly. This series ran twice per setting. The table gives the mean and, in parentheses, both values. In Gradle:\n\n```groovy\npitest {\n    targetClasses = [\"io.github.astrapi69.collection.list.*\"]\n}\n```"
     },
     {
       "id": "ex-tiles-scope",
@@ -271,7 +271,7 @@
           "half",
           "the",
           "mutants,",
-          "fewer",
+          "less",
           "than",
           "half",
           "the",
@@ -283,7 +283,7 @@
       "id": "theory-6",
       "type": "theory",
       "title": "Incremental Analysis: Only with a Plugin",
-      "body": "# Incremental Analysis: Only with a Plugin\n\nThe most tempting shortcut is to reuse results of earlier runs. PIT calls that incremental analysis and switches it on via `withHistory`.\n\nAnyone who tries this with PIT 1.30 without further preparation sees the run abort:\n\n```text\nHistory has been enabled but no history plugin has been installed/activated.\n```\n\nSince version 1.23.0, the analysis has lived in a separate plugin. It is free, comes from the developer of PIT, and has the coordinates `org.pitest:pitest-history-plugin`. The only published version is 0.0.1 from February 2026. In Gradle, it takes two entries:\n\n```groovy\npitest {\n    withHistory = true\n}\n\ndependencies {\n    pitest \"org.pitest:pitest-history-plugin:0.0.1\"\n}\n```"
+      "body": "# Incremental Analysis: Only with a Plugin\n\nThe most tempting shortcut is to reuse results of earlier runs. PIT calls that incremental analysis and switches it on via `withHistory`.\n\nAnyone who tries this with PIT 1.30.1 without further preparation sees the run abort:\n\n```text\nHistory has been enabled but no history plugin has been installed/activated.\n```\n\nSince version 1.23.0, the analysis has lived in a separate plugin. It is free, comes from the developer of PIT, and has the coordinates `org.pitest:pitest-history-plugin`. The only published version is 0.0.1 from February 2026. In Gradle, it takes two entries:\n\n```groovy\npitest {\n    withHistory = true\n}\n\ndependencies {\n    pitest \"org.pitest:pitest-history-plugin:0.0.1\"\n}\n```"
     },
     {
       "id": "ex-cloze-plugin",
@@ -319,7 +319,7 @@
       "id": "theory-7",
       "type": "theory",
       "title": "Three Runs Compared",
-      "body": "# Three Runs Compared\n\nOn the larger project, with Gradle, three consecutive runs on the same machine were measured:\n\n| Run | Mutants analyzed | Test runs | Seconds | Compared with the first run |\n| --- | --- | --- | --- | --- |\n| First run, writes the history | 1,347 | 3,588 | 105 | Reference value |\n| Nothing changed | 0 | 0 | 9 | 0.09 times |\n| One class changed | 75 | 93 | 14 | 0.13 times |\n\nAfter a change to one class, PIT analyzes 75 mutants anew and takes 1,274 from the history. That is about a tenth of the time. The history has to survive the run: on your own machine, it stays where it is; in a pipeline, every run starts on a fresh machine, and the file has to be cached explicitly."
+      "body": "# Three Runs Compared\n\nOn the larger project, with Gradle, three consecutive runs on the same machine were measured:\n\n| Run | Mutants analyzed | Test runs | Seconds | Compared with the first run |\n| --- | --- | --- | --- | --- |\n| First run, writes the history | 1,347 | 3,527 | 117 | Reference value |\n| Nothing changed | 0 | 0 | 10 | 0.09 times |\n| One class changed | 75 | 93 | 17 | 0.15 times |\n\nAfter a change to one class, PIT analyzes 75 mutants anew and takes 1,274 from the history. The changed class has two more mutants, so the run counts 1,349. That is a tenth to a seventh of the time. The history has to survive the run: on your own machine, it stays where it is; in a pipeline, every run starts on a fresh machine, and the file has to be cached explicitly. Each run is a single measurement: unlike in the series above, there is no repetition here."
     },
     {
       "id": "ex-mc-history",
@@ -422,7 +422,7 @@
         "id": "ex-mc-mutant",
         "stable_id": "ex-mxach1id0dvk5",
         "type": "multiple_choice",
-        "prompt": "What is wrong with a threshold of 80 percent in a project with 98 percent killed mutants?",
+        "prompt": "What is wrong with a threshold of 80 percent in a project with 100 percent killed mutants?",
         "card_ids": [],
         "options": [
           {

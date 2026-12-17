@@ -109,7 +109,7 @@
       "id": "theory-2",
       "type": "theory",
       "title": "Die Farben in der Klassenansicht",
-      "body": "# Die Farben in der Klassenansicht\n\nIn der Klassenansicht ist jede Zeile eingefärbt:\n\n| Farbe | Bedeutung |\n| --- | --- |\n| Hellgrün | Die Zeile wird von Tests ausgeführt |\n| Dunkelgrün | Die Mutanten dieser Zeile wurden getötet |\n| Hellrosa | Die Zeile wird von keinem Test ausgeführt |\n| Dunkelrosa | Mindestens ein Mutant dieser Zeile hat überlebt |\n\nDunkelrosa ist die Farbe, nach der du suchst. Sie markiert Code, den deine Tests ausführen, ohne ihn zu prüfen."
+      "body": "# Die Farben in der Klassenansicht\n\nIn der Klassenansicht ist jede Zeile eingefärbt:\n\n| Farbe | Bedeutung |\n| --- | --- |\n| Hellgrün | Die Zeile wird von Tests ausgeführt |\n| Dunkelgrün | Die Mutanten dieser Zeile wurden getötet |\n| Hellrosa | Die Zeile wird von keinem Test ausgeführt |\n| Dunkelrosa | Mindestens ein Mutant dieser Zeile wurde nicht erkannt: Er hat überlebt, oder kein Test führt die Zeile aus |\n\nDunkelrosa ist die Farbe, nach der du suchst. Auf hellgrünem Grund markiert sie Code, den deine Tests ausführen, ohne ihn zu prüfen. Auf hellrosa Grund markiert sie Code mit Mutanten, den kein Test ausführt."
     },
     {
       "id": "ex-cloze-dunkelrosa",
@@ -124,7 +124,7 @@
         "card_ids": [
           "teststaerke"
         ],
-        "sentence": "Dunkelrosa ist die Farbe, nach der du suchst. Sie markiert Code, den deine Tests ___, ohne ihn zu prüfen.",
+        "sentence": "Dunkelrosa ist die Farbe, nach der du suchst. Auf hellgrünem Grund markiert sie Code, den deine Tests ___, ohne ihn zu prüfen.",
         "blanks": [
           {
             "accept": [
@@ -150,7 +150,7 @@
         "id": "ex-mc-farben",
         "stable_id": "ex-mxach1i302bwb",
         "type": "multiple_choice",
-        "prompt": "Welche Farbe im Bericht von PIT bedeutet, dass mindestens ein Mutant dieser Zeile überlebt hat?",
+        "prompt": "Welche Farbe im Bericht von PIT bedeutet, dass mindestens ein Mutant dieser Zeile nicht erkannt wurde?",
         "card_ids": [
           "mutation-coverage"
         ],
@@ -436,7 +436,7 @@
       "id": "theory-aufloesung",
       "type": "theory",
       "title": "Die Auflösung",
-      "body": "# Die Auflösung\n\nNach der Korrektur sind alle Mutanten tot. Gemessen: 4 von 4 ohne Angabe von Operatoren, 5 von 5 mit der Gruppe `STRONGER`.\n\nDen Grenzwert-Mutanten tötet genau eine Datenzeile, nämlich `100, 10.00`. Der Mutant macht aus `>= 0` wieder `> 0` und liefert bei 100 Euro keinen Rabatt. Der Test erwartet 10 Euro. Rot. Der XML-Bericht bestätigt es: Als tötenden Test nennt er den zweiten Aufruf des parametrisierten Tests, also die Zeile mit 100.\n\nDie dritte Frage hat eine unbequeme Antwort: Von den vier Datenzeilen braucht es nur diese eine. Die anderen drei töten keinen Mutanten, den nicht schon die beiden ursprünglichen Tests töten. Gemessen: Ohne die Zeile mit 100 überlebt der Grenzwert-Mutant, und es werden drei von vier Mutanten getötet. Ohne eine der drei anderen Zeilen bleiben es vier von vier.\n\nSind die drei Zeilen deshalb überflüssig? Nein. Die Zeile `99.99, 0` hält die andere Seite der Grenze fest. Sie schützt vor einem Fehler, den kein Standard-Operator nachbildet: dass jemand den Schwellenwert selbst verändert.\n\nDaraus folgt die wichtigste Einschränkung von Kapitel 6. Mutation Testing zeigt dir zuverlässig, welche Tests fehlen. Es zeigt dir nicht zuverlässig, welche Tests du streichen darfst.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 5 und Anfang von Kapitel 6."
+      "body": "# Die Auflösung\n\nNach der Korrektur sind alle Mutanten tot. Gemessen: 4 von 4 ohne Angabe von Operatoren, 5 von 5 mit der Gruppe `STRONGER`.\n\nDen Grenzwert-Mutanten tötet genau eine Datenzeile, nämlich `100, 10.00`. Der Mutant macht aus `>= 0` wieder `> 0` und liefert bei 100 Euro keinen Rabatt. Der Test erwartet 10 Euro. Rot. Der XML-Bericht bestätigt es: Als tötenden Test nennt er den zweiten Aufruf des parametrisierten Tests, also die Zeile mit 100.\n\nDie dritte Frage hat eine unbequeme Antwort: Von den vier Datenzeilen braucht es nur diese eine. Die anderen drei töten keinen Mutanten, den nicht schon die beiden ursprünglichen Tests töten. Gemessen: Ohne die Zeile mit 100 überlebt der Grenzwert-Mutant, und es werden drei von vier Mutanten getötet. Ohne eine der drei anderen Zeilen bleiben es vier von vier.\n\nSind die drei Zeilen deshalb überflüssig? Nein. Die Zeile `99.99, 0` hält die andere Seite der Grenze fest. Sie schützt vor einem Fehler, den kein Standard-Operator nachbildet: dass jemand den Schwellenwert selbst verändert.\n\nDaraus folgt die wichtigste Einschränkung von Kapitel 6. Ein Überlebender zeigt dir, wo eine Prüfung fehlt. Ein Lauf ohne Überlebende zeigt dir nicht, welche Tests du streichen darfst.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 5 und Anfang von Kapitel 6."
     }
   ]
 }

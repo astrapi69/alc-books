@@ -234,7 +234,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "Boundaries: The Triple",
-      "body": "# Boundaries: The Triple\n\nParameterized tests are the cheapest remedy against surviving mutants. A new data row costs one line of code. But more rows are not automatically better.\n\nFor every boundary in the code, you need a triple: just below, exactly on it, just above.\n\n```java\n@ParameterizedTest(name = \"age {0} -> adult: {1}\")\n@CsvSource({\n    \"17, false\",\n    \"18, true\",\n    \"19, true\"\n})\nvoid checksAdulthood(int age, boolean expected) {\n    assertEquals(expected, isAdult(age));\n}\n```\n\nThe middle row kills the boundary mutant. The third kills no mutant that the other two don't also kill, but it catches a mistake that people make: an equals sign where a greater-than-or-equal sign should be."
+      "body": "# Boundaries: The Triple\n\nParameterized tests are the cheapest remedy against surviving mutants. A new data row costs one line of code. But more rows are not automatically better.\n\nFor every boundary in the code, you need a triple: just below, exactly on it, just above.\n\n```java\n@ParameterizedTest(name = \"age {0} -> adult: {1}\")\n@CsvSource({\n    \"17, false\",\n    \"18, true\",\n    \"19, true\"\n})\nvoid checksAdulthood(int age, boolean expected) {\n    assertEquals(expected, ageCheck.isAdult(age));\n}\n```\n\nThe middle row kills the boundary mutant. The third kills no mutant that the other two don't also kill, but it catches a mistake that people make: an equals sign where a greater-than-or-equal sign should be."
     },
     {
       "id": "ex-cloze-triple",

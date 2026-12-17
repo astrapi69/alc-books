@@ -266,7 +266,7 @@
       "id": "theory-6",
       "type": "theory",
       "title": "Die Sperrklinke vergleicht Zeilen",
-      "body": "# Die Sperrklinke vergleicht Zeilen\n\nDie Sperrklinke rechnet nicht, sie vergleicht Zeilen:\n\n```text\nreport: 4 of 12 mutants detected (33%)\nlegacy-baseline.txt: 4 detected mutants\nno longer detected: ...legacy.Vat | vat | MathMutator | Replaced integer division with multiplication\nnew and detected, not in the file: ...legacy.LateFee | fee | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 1 no longer detected, 0 gone from the report, 1 new and detected\n```\n\nVier von zwölf vorher, vier von zwölf nachher, und trotzdem ist etwas verloren gegangen: Die Mehrwertsteuer darf jetzt mit 100 multipliziert statt durch 100 geteilt werden. In einem Projekt mit zwölf Mutanten wirkt der Tausch konstruiert. In einem Projekt mit einigen Tausend ist er der Normalfall, denn dort ändern in jeder Woche viele Hände viele Tests, und die Summe verdeckt die einzelnen Bewegungen. Das ist der zweite Grund aus der Auflösung."
+      "body": "# Die Sperrklinke vergleicht Zeilen\n\nDie Sperrklinke rechnet nicht, sie vergleicht Zeilen:\n\n```text\nreport: 4 of 12 mutants detected (33%)\nlegacy-baseline.txt: 4 detected mutants\nno longer detected: ...legacy.Vat | vat | MathMutator | Replaced integer division with multiplication\nnew and detected, not in the file: ...legacy.LateFee | fee | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 1 no longer detected, 0 gone from the report, 1 new and detected\n```\n\nVier von zwölf vorher, vier von zwölf nachher, und trotzdem ist etwas verloren gegangen: Die Mehrwertsteuer darf jetzt mit 100 multipliziert statt durch 100 geteilt werden. In einem Projekt mit zwölf Mutanten wirkt der Tausch konstruiert. In einem Projekt mit einigen Tausend ist er nach meiner Einschätzung der Normalfall, denn dort ändern in jeder Woche viele Hände viele Tests, und die Summe verdeckt die einzelnen Bewegungen. Das ist der zweite Grund aus der Auflösung."
     },
     {
       "id": "ex-mc-tausch",
@@ -434,7 +434,7 @@
       "id": "theory-10",
       "type": "theory",
       "title": "Eine zweite Regel für neuen Code",
-      "body": "# Eine zweite Regel für neuen Code\n\nFür neuen Code braucht es deshalb eine zweite Regel, und sie darf streng sein. Kapitel 8 hat gezeigt, wie sich die geänderten Klassen als Ziel übergeben lassen. Auf diesen kleinen Ausschnitt passt eine Schwelle, die für das ganze Projekt unerreichbar wäre:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nmvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\" -DmutationThreshold=80\n```\n\n| Neue Klasse mit | Sperrklinke | Geänderte Klassen, Schwelle 80 |\n| --- | --- | --- |\n| schwachem Test | Grün | Rot: 0 von 2 erkannt |\n| gutem Test | Rot, bis die Datei zwei neue Zeilen hat | Grün: 2 von 2 erkannt |\n\nDie beiden Regeln teilen sich die Arbeit. Die Sperrklinke bewacht, was schon erkannt wird, im ganzen Projekt. Die Schwelle auf den geänderten Klassen verlangt, dass Neues von Anfang an geprüft ist. Keine der beiden verlangt, dass jemand die Altlast des ganzen Projekts abträgt, bevor er arbeiten darf.\n\nDie Schwelle 80 ist ein Erfahrungswert und keine gemessene Empfehlung. Wichtig ist nur ihr Ort: Sie gilt für das, was der Pull Request ändert, und nicht für das, was er vorfindet."
+      "body": "# Eine zweite Regel für neuen Code\n\nFür neuen Code braucht es deshalb eine zweite Regel, und sie darf streng sein. Kapitel 8 hat gezeigt, wie sich die geänderten Klassen als Ziel übergeben lassen. Auf diesen kleinen Ausschnitt passt eine Schwelle, die für das ganze Projekt unerreichbar wäre:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nif [ -n \"${changed}\" ]; then\n    mvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\" -DmutationThreshold=80\nfi\n```\n\n| Neue Klasse mit | Sperrklinke | Geänderte Klassen, Schwelle 80 |\n| --- | --- | --- |\n| schwachem Test | Grün | Rot: 0 von 2 erkannt |\n| gutem Test | Rot, bis die Datei zwei neue Zeilen hat | Grün: 2 von 2 erkannt |\n\nDie beiden Regeln teilen sich die Arbeit. Die Sperrklinke bewacht, was schon erkannt wird, im ganzen Projekt. Die Schwelle auf den geänderten Klassen verlangt, dass Neues von Anfang an geprüft ist. Keine der beiden verlangt, dass jemand die Altlast des ganzen Projekts abträgt, bevor er arbeiten darf.\n\nDie Schwelle 80 ist ein Erfahrungswert und keine gemessene Empfehlung. Wichtig ist nur ihr Ort: Sie gilt für das, was der Pull Request ändert, und nicht für das, was er vorfindet."
     },
     {
       "id": "ex-mc-neuer-code",
@@ -475,7 +475,7 @@
       "id": "theory-11",
       "type": "theory",
       "title": "Zwei Folgen der Aufteilung",
-      "body": "# Zwei Folgen der Aufteilung\n\nZwei Folgen dieser Aufteilung solltest du kennen, bevor der erste Pull Request an ihnen hängen bleibt. Beide sind hergeleitet und nicht gemessen.\n\nDie erste ist die Lücke aus Kapitel 8. Der Lauf auf den geänderten Klassen sieht nur geänderte Produktivklassen. Wer nach der Pfadfinderregel allein die Tests von `LateFee` nachzieht, ändert keine Produktivklasse, und der Lauf hat nichts zu tun. Der Gewinn zeigt sich erst im vollen Lauf, und erst dort verlangt die Sperrklinke die neuen Zeilen.\n\nDie zweite trifft die Gegenrichtung. Wer in einer alten Klasse eine Zeile ändert, bekommt deren ganze Altlast in seinen Lauf, mit der strengen Schwelle. Das ist die Pfadfinderregel als Pipeline-Schritt, und es ist gewollt. Es kann aber bedeuten, dass eine kleine Korrektur an einer großen, schlecht getesteten Klasse an der Schwelle scheitert. Für diesen Fall braucht ein Team eine Absprache."
+      "body": "# Zwei Folgen der Aufteilung\n\nZwei Folgen dieser Aufteilung solltest du kennen, bevor der erste Pull Request an ihnen hängen bleibt. Die erste ist gemessen, die zweite hergeleitet.\n\nDie erste ist die Lücke aus Kapitel 8. Der Lauf auf den geänderten Klassen sieht nur geänderte Produktivklassen. Wer nach der Pfadfinderregel allein die Tests von `LateFee` nachzieht, ändert keine Produktivklasse: Die Liste bleibt leer, und der Lauf fällt aus. Der Gewinn zeigt sich erst im vollen Lauf, und erst dort verlangt die Sperrklinke die neuen Zeilen.\n\nDie zweite trifft die Gegenrichtung. Wer in einer alten Klasse eine Zeile ändert, bekommt deren ganze Altlast in seinen Lauf, mit der strengen Schwelle. Das ist die Pfadfinderregel als Pipeline-Schritt, und es ist gewollt. Es kann aber bedeuten, dass eine kleine Korrektur an einer großen, schlecht getesteten Klasse an der Schwelle scheitert. Für diesen Fall braucht ein Team eine Absprache."
     },
     {
       "id": "ex-mc-nur-tests-nachgezogen",
@@ -493,7 +493,7 @@
         ],
         "options": [
           {
-            "text": "Er hat nichts zu tun. Der Gewinn zeigt sich erst im vollen Lauf.",
+            "text": "Er fällt aus. Der Gewinn zeigt sich erst im vollen Lauf.",
             "correct": true, "stable_id": "opt-mxooiha400fjh"
           },
           {
@@ -552,7 +552,7 @@
       "id": "theory-13",
       "type": "theory",
       "title": "Kurz gefasst",
-      "body": "# Kurz gefasst\n\n- Der erste Lauf in altem Code zeigt zwei Schulden: Mutanten ohne Abdeckung und Mutanten, die trotz Test überleben. Die Teststärke trennt sie.\n- Eine Prozentschwelle und `maxSurviving` rechnen mit Summen. Stirbt ein Mutant neu und überlebt ein anderer neu, sehen sie nichts.\n- Die Sperrklinke friert den Stand als Liste ein. Der Build ist grün beim heutigen Score, und ab heute fällt jeder Verlust auf.\n- Neuen Code bemerkt die Sperrklinke nicht, solange er schlecht getestet ist. Dafür braucht es eine Schwelle auf den geänderten Klassen.\n- Wer eine Klasse anfasst, zieht ihre Tests nach. Jeder Gewinn rastet in der Datei ein.\n- Ein Ausschluss hebt den Score, ohne dass ein Test besser wird. Er braucht einen Grund."
+      "body": "# Kurz gefasst\n\n- Der erste Lauf in altem Code zeigt zwei Schulden: Mutanten ohne Abdeckung und Mutanten, die trotz Test überleben. Die Teststärke trennt sie.\n- Eine Prozentschwelle und `maxSurviving` rechnen mit Summen. Stirbt ein Mutant neu und überlebt ein anderer neu, sehen sie nichts.\n- Die Sperrklinke friert den Stand als Liste ein. Der Build ist grün beim heutigen Score, und ab heute fällt jeder Verlust auf, solange die Zeilen der Datei die Mutanten unterscheiden.\n- Neuen Code bemerkt die Sperrklinke nicht, solange er schlecht getestet ist. Dafür braucht es eine Schwelle auf den geänderten Klassen.\n- Wer eine Klasse anfasst, zieht ihre Tests nach. Jeder Gewinn rastet in der Datei ein.\n- Ein Ausschluss hebt den Score, ohne dass ein Test besser wird. Er braucht einen Grund."
     },
     {
       "id": "ex-cloze-ausschluss-kurz",

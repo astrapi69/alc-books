@@ -234,7 +234,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "Grenzwerte: das Tripel",
-      "body": "# Grenzwerte: das Tripel\n\nParametrisierte Tests sind das günstigste Mittel gegen überlebende Mutanten. Eine neue Datenzeile kostet eine Zeile Code. Aber mehr Zeilen sind nicht automatisch besser.\n\nFür jede Grenze im Code brauchst du ein Tripel: knapp darunter, genau darauf, knapp darüber.\n\n```java\n@ParameterizedTest(name = \"age {0} -> adult: {1}\")\n@CsvSource({\n    \"17, false\",\n    \"18, true\",\n    \"19, true\"\n})\nvoid checksAdulthood(int age, boolean expected) {\n    assertEquals(expected, isAdult(age));\n}\n```\n\nDie mittlere Zeile tötet den Grenzwert-Mutanten. Die dritte tötet keinen Mutanten, den die anderen beiden nicht auch töten, fängt aber einen Fehler, den Menschen machen: ein Gleichheitszeichen, wo ein Größer-gleich stehen müsste."
+      "body": "# Grenzwerte: das Tripel\n\nParametrisierte Tests sind das günstigste Mittel gegen überlebende Mutanten. Eine neue Datenzeile kostet eine Zeile Code. Aber mehr Zeilen sind nicht automatisch besser.\n\nFür jede Grenze im Code brauchst du ein Tripel: knapp darunter, genau darauf, knapp darüber.\n\n```java\n@ParameterizedTest(name = \"age {0} -> adult: {1}\")\n@CsvSource({\n    \"17, false\",\n    \"18, true\",\n    \"19, true\"\n})\nvoid checksAdulthood(int age, boolean expected) {\n    assertEquals(expected, ageCheck.isAdult(age));\n}\n```\n\nDie mittlere Zeile tötet den Grenzwert-Mutanten. Die dritte tötet keinen Mutanten, den die anderen beiden nicht auch töten, fängt aber einen Fehler, den Menschen machen: ein Gleichheitszeichen, wo ein Größer-gleich stehen müsste."
     },
     {
       "id": "ex-cloze-tripel",

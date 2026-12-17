@@ -118,8 +118,8 @@
     {
       "id": "theory-2",
       "type": "theory",
-      "title": "Drei Einzelheiten der Pipeline",
-      "body": "# Drei Einzelheiten der Pipeline\n\nDrei Einzelheiten sind wichtiger, als sie aussehen.\n\n**Die Tests laufen vorher als eigener Schritt.** PIT verlangt eine grüne Testsuite. Schlägt ein Test fehl, bricht es ab, bevor der erste Mutant entsteht. Ein eigener Schritt davor zeigt dir sofort, ob das Problem ein roter Test ist oder ein Mutant.\n\n**Der Bericht wird immer aufbewahrt.** Das `if: always()` sorgt dafür, dass der Bericht auch dann hochgeladen wird, wenn eine Schwelle den Build scheitern lässt. PIT schreibt den Bericht, bevor es die Schwelle prüft. Gerade der rote Lauf ist der, dessen Bericht du lesen willst.\n\n**XML gehört dazu.** Der HTML-Bericht ist für dich, die XML-Datei für alles, was nach dem Lauf automatisch geschieht. Die Sperrklinke weiter unten liest sie.\n\nDer Lauf startet bei jedem Pull Request und bei jedem Push auf den Hauptzweig. Ob das bei jedem Push sinnvoll ist, hängt an der Laufzeit. Kapitel 7 hat sie für ein Projekt mit 1.347 Mutanten gemessen: gut eine Minute. Bei zehnfacher Größe wird man den vollen Lauf auf den Hauptzweig beschränken und im Pull Request nur das Geänderte prüfen."
+      "title": "Vier Einzelheiten der Pipeline",
+      "body": "# Vier Einzelheiten der Pipeline\n\nVier Einzelheiten sind wichtiger, als sie aussehen.\n\n**Die Tests laufen vorher als eigener Schritt.** PIT verlangt eine grüne Testsuite. Schlägt ein Test fehl, bricht es ab, bevor der erste Mutant entsteht. Ein eigener Schritt davor zeigt dir sofort, ob das Problem ein roter Test ist oder ein Mutant.\n\n**Der Bericht wird immer aufbewahrt.** Das `if: always()` sorgt dafür, dass der Bericht auch dann hochgeladen wird, wenn eine Schwelle den Build scheitern lässt. PIT schreibt den Bericht, bevor es die Schwelle prüft. Gerade der rote Lauf ist der, dessen Bericht du lesen willst.\n\n**XML gehört dazu.** Der HTML-Bericht ist für dich, die XML-Datei für alles, was nach dem Lauf automatisch geschieht. Die Sperrklinke weiter unten liest sie.\n\n**Operatoren legt der Aufruf nicht fest.** Das Begleitprojekt läuft mit denen, die PIT 1.30.2 ohne Angabe nimmt, und seine Zahlen in diesem Kapitel gelten dafür. Folgst du der ersten Regel aus Kapitel 4, trägst du die Operatoren in die `pom.xml` ein. Mit einer anderen Liste sind deine Zahlen nicht mehr mit denen dieses Kapitels vergleichbar, das sagt die dritte Regel.\n\nDer Lauf startet bei jedem Pull Request und bei jedem Push auf den Hauptzweig. Ob das bei jedem Push sinnvoll ist, hängt an der Laufzeit. Kapitel 7 hat sie für ein Projekt mit 1.347 Mutanten gemessen: anderthalb bis zwei Minuten, je nach Maschine. Bei zehnfacher Größe wird man den vollen Lauf auf den Hauptzweig beschränken und im Pull Request nur das Geänderte prüfen."
     },
     {
       "id": "ex-cloze-bericht",
@@ -226,7 +226,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "Was die Schäden zeigen",
-      "body": "# Was die Schäden zeigen\n\nDie Tabelle hat drei Lehren.\n\n**Die Teststärke bemerkt gelöschte Tests nicht.** Sie rechnet nur mit Mutanten, die ein Test erreicht. Verschwindet der Test, verschwinden die Mutanten aus der Rechnung, und die Teststärke bleibt bei 100 Prozent. Als einzige Schwelle ist sie ungeeignet.\n\n**Die Zeilenabdeckung bemerkt abgeschwächte Tests nicht.** Das ist die Coverage-Lüge aus Kapitel 1, diesmal als Pipeline-Regel. Der schwache Test führt die Zeile aus, also ist die Abdeckung vollständig."
+      "body": "# Was die Schäden zeigen\n\nDie Tabelle hat drei Lehren.\n\n**Die Teststärke bemerkt nicht, wenn Code seine Tests ganz verliert.** Sie rechnet nur mit Mutanten, die ein Test erreicht. Verschwindet der Test, verschwinden die Mutanten aus der Rechnung, und die Teststärke bleibt bei 100 Prozent. Als einzige Schwelle ist sie ungeeignet.\n\n**Die Zeilenabdeckung bemerkt abgeschwächte Tests nicht.** Das ist die Coverage-Lüge aus Kapitel 1, diesmal als Pipeline-Regel. Der schwache Test führt die Zeile aus, also ist die Abdeckung vollständig."
     },
     {
       "id": "ex-mc-teststaerke",
@@ -428,7 +428,7 @@
       "id": "theory-8",
       "type": "theory",
       "title": "Was die Sperrklinke meldet",
-      "body": "# Was die Sperrklinke meldet\n\nNach dem Lauf liest ein Skript von rund 120 Zeilen den XML-Bericht und vergleicht ihn mit der Datei. Fehlt die Testklasse `PriceCalculatorTest`, meldet es:\n\n```text\nreport: 13 of 15 mutants detected (87%)\nmutation-baseline.txt: 15 detected mutants\nno longer detected: ...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\nno longer detected: ...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 2 no longer detected, 0 gone from the report, 0 new and detected\n```\n\nBeim abgeschwächten Test ist es eine Zeile, die des Math-Mutanten. In beiden Fällen endet der Schritt mit einem Fehler.\n\nDas ist der Unterschied zur Schwelle. Die Schwelle sagt „87 ist kleiner als 95“. Die Sperrklinke sagt, welche zwei Mutanten gestern noch starben."
+      "body": "# Was die Sperrklinke meldet\n\nNach dem Lauf liest der Schritt `mvn -B -ntp mutation-ratchet:check` den XML-Bericht und vergleicht ihn mit der Datei. Fehlt die Testklasse `PriceCalculatorTest`, meldet er:\n\n```text\n[ERROR] report: 13 of 15 mutants detected (87%)\n[ERROR] mutation-baseline.txt: 15 detected mutants\n[ERROR] no longer detected: ...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\n[ERROR] no longer detected: ...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\n[ERROR] ratchet: 2 no longer detected, 0 gone from the report, 0 new and detected\n[ERROR] ratchet: if this is the intended state, rewrite the file and commit it: mvn mutation-ratchet:update\n```\n\nDas ist die Ausgabe des Schritts, den `main` im Begleitprojekt ausführt, gemessen am 17.12.2026 mit mutation-ratchet 1.3.0 auf `main` ohne die Testklasse. Das Werkzeug ist am Ende dieses Abschnitts beschrieben. Zuerst hat das Kapitel die Sperrklinke mit einem Skript gemessen. Die Angabe zum abgeschwächten Test und die Ausgabe für neuen Code weiter unten stammen von diesem Skript. Deshalb steht in jener Ausgabe kein `[ERROR]` vor den Zeilen, und ihre letzte Zeile nennt den Aufruf des Skripts.\n\nBeim abgeschwächten Test ist es eine Zeile, die des Math-Mutanten. In beiden Fällen endet der Schritt mit einem Fehler.\n\nDas ist der Unterschied zur Schwelle. Die Schwelle sagt „87 ist kleiner als 95“. Die Sperrklinke sagt, welche zwei Mutanten gestern noch starben."
     },
     {
       "id": "ex-tiles-meldung",
@@ -460,7 +460,7 @@
       "id": "theory-9",
       "type": "theory",
       "title": "Die Gegenprobe",
-      "body": "# Die Gegenprobe\n\nDie Gegenprobe gehört dazu. Kommt neuer Code mit einem guten Test hinzu, entstehen drei neue Mutanten, alle erkannt. Auch dann schlägt die Prüfung fehl:\n\n```text\nreport: 18 of 18 mutants detected (100%)\nmutation-baseline.txt: 15 detected mutants\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer addition with subtraction\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer multiplication with division\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 0 no longer detected, 0 gone from the report, 3 new and detected\n```\n\nDas ist Absicht. Die Prüfung verlangt, dass die Datei dem Lauf entspricht. Der Pull Request schreibt die Datei neu, die drei Zeilen stehen als Zugang im Diff, und die Prüfung ist grün. Dasselbe gilt in die andere Richtung: Wer einen Test löscht und die Datei nachzieht, hat entfernte Zeilen im Diff. Die Datei macht den Verlust nicht unmöglich. Sie macht ihn sichtbar, und zwar dort, wo ohnehin jemand hinsieht."
+      "body": "# Die Gegenprobe\n\nDie Gegenprobe gehört dazu. Kommt neuer Code mit einem guten Test hinzu, entstehen drei neue Mutanten, alle erkannt. Auch dann schlägt die Prüfung fehl:\n\n```text\nreport: 18 of 18 mutants detected (100%)\nmutation-baseline.txt: 15 detected mutants\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer addition with subtraction\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer multiplication with division\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 0 no longer detected, 0 gone from the report, 3 new and detected\nratchet: if this is the intended state, rewrite the file and commit it: python3 .github/scripts/mutation-ratchet.py update <mutations.xml> mutation-baseline.txt\n```\n\nDas ist Absicht. Die Prüfung verlangt, dass die Datei dem Lauf entspricht. Der Pull Request schreibt die Datei neu, die drei Zeilen stehen als Zugang im Diff, und die Prüfung ist grün. Dasselbe gilt in die andere Richtung: Wer einen Test löscht und die Datei nachzieht, hat entfernte Zeilen im Diff. Die Datei macht den Verlust nicht unmöglich. Sie macht ihn sichtbar, und zwar dort, wo ohnehin jemand hinsieht."
     },
     {
       "id": "ex-mc-gegenprobe",
@@ -497,7 +497,7 @@
       "id": "theory-10",
       "type": "theory",
       "title": "Drei Entscheidungen",
-      "body": "# Drei Entscheidungen\n\nDrei Dinge musst du dafür entscheiden.\n\n1. **Wo der Vergleichsstand liegt.** Im Begleitprojekt liegt er im Repository, als Textdatei mit den erkannten Mutanten und nicht als ganzer Bericht. Die Alternative ist ein Artefakt: Der Lauf auf dem Hauptzweig bewahrt seine XML-Datei auf, und der Lauf im Pull Request lädt sie herunter. Die Datei im Repository braucht keine Verbindung zwischen zwei Läufen, und jede Änderung an ihr steht im Diff. Damit niemand PIT lokal starten muss, gibt der Lauf nach einer gescheiterten Prüfung die neu geschriebene Datei aus und bewahrt sie als Artefakt auf.\n2. **Ob auch ein Zugang die Prüfung scheitern lässt.** Im Begleitprojekt ja. Die mildere Variante scheitert nur an Verlusten und listet neue Mutanten bloß auf. Dann veraltet die Datei, und neuer Code ist erst geschützt, wenn jemand sie von Hand nachzieht.\n3. **Woran ein Mutant wiedererkannt wird.** Das Skript nimmt Klasse, Methode, Operator und Beschreibung, aber nicht die Zeilennummer. Sonst sähe jeder Mutant in verschobenem Code wie ein neuer aus. Eine umbenannte Methode erscheint deshalb doppelt: Ihre alten Zeilen meldet die Prüfung als verschwunden, ihre neuen, soweit erkannt, als Zugang."
+      "body": "# Drei Entscheidungen\n\nDrei Dinge musst du dafür entscheiden.\n\n1. **Wo der Vergleichsstand liegt.** Im Begleitprojekt liegt er im Repository, als Textdatei mit den erkannten Mutanten und nicht als ganzer Bericht. Die Alternative ist ein Artefakt: Der Lauf auf dem Hauptzweig bewahrt seine XML-Datei auf, und der Lauf im Pull Request lädt sie herunter. Die Datei im Repository braucht keine Verbindung zwischen zwei Läufen, und jede Änderung an ihr steht im Diff. Damit niemand PIT lokal starten muss, gibt der Lauf nach einer gescheiterten Prüfung die neu geschriebene Datei aus und bewahrt sie als Artefakt auf.\n2. **Ob auch ein Zugang die Prüfung scheitern lässt.** Im Begleitprojekt ja. Die mildere Variante scheitert nur an Verlusten und listet neue Mutanten bloß auf. Dann veraltet die Datei, und neuer Code ist erst geschützt, wenn jemand sie von Hand nachzieht.\n3. **Woran ein Mutant wiedererkannt wird.** Die Sperrklinke nimmt Klasse, Methode, Operator und Beschreibung, aber nicht die Zeilennummer. Sonst sähe jeder Mutant in verschobenem Code wie ein neuer aus. Eine umbenannte Methode erscheint deshalb doppelt: Ihre alten Zeilen meldet die Prüfung als verschwunden, ihre neuen, soweit erkannt, als Zugang. Bei einem Lambda geschieht das auch ohne Umbenennung. javac nennt die Methode eines Lambdas nach der umgebenden Methode und einer laufenden Nummer, und ein neues Lambda vor anderen kann die Nummern der folgenden verschieben."
     },
     {
       "id": "ex-cloze-zeilennummer",
@@ -512,7 +512,7 @@
         "card_ids": [
           "sperrklinke"
         ],
-        "sentence": "Das Skript nimmt Klasse, Methode, Operator und Beschreibung, aber nicht die ___.",
+        "sentence": "Die Sperrklinke nimmt Klasse, Methode, Operator und Beschreibung, aber nicht die ___.",
         "blanks": [
           {
             "accept": [
@@ -564,6 +564,42 @@
       }
     },
     {
+      "id": "theory-werkzeug",
+      "type": "theory",
+      "title": "Vom Skript zum Werkzeug",
+      "body": "# Vom Skript zum Werkzeug\n\nDie Sperrklinke dieses Kapitels begann als Skript von rund 120 Zeilen im Begleitprojekt. Daraus ist ein eigenes Werkzeug geworden, mutation-ratchet. Es stammt vom Autor dieses Buchs; lies das Folgende mit diesem Wissen.\n\nDie Version 1.3.0 vom 16.12.2026 gibt es in vier Formen, die dasselbe Dateiformat lesen und schreiben: als GitHub Action, als Maven-Plugin auf Maven Central, als Gradle-Plugin im Gradle Plugin Portal und als Java-Bibliothek, die beide Plugins aufrufen. Sie vergleicht wie das Skript, nach Klasse, Methode, Operator und Beschreibung, und verlangt in der Grundeinstellung, dass die Datei dem Lauf entspricht. Die mildere Variante aus der zweiten Entscheidung kennt sie auch: Mit der Einstellung `strictness` auf `lenient` scheitert die Prüfung nur an Mutanten, die nicht mehr erkannt werden, und nennt die anderen Unterschiede bloß.\n\nSeit dem 11.12.2026 führt der Hauptzweig des Begleitprojekts das Maven-Plugin aus statt des Skripts. Mit Maven ist das Werkzeug ein Eintrag im POM und ein Schritt nach PIT, der Schritt hier auf Namen und Aufruf gekürzt:\n\n```xml\n<plugin>\n    <groupId>io.github.astrapi69</groupId>\n    <artifactId>mutation-ratchet-maven-plugin</artifactId>\n    <version>1.3.0</version>\n</plugin>\n```\n\n```yaml\n- name: Ratchet against mutation-baseline.txt\n  run: mvn -B -ntp mutation-ratchet:check\n```\n\n`mvn mutation-ratchet:update` schreibt die Datei neu, nach Klassen geordnet und mit einer Kommentarzeile, die vor jeder Klasse ihren Namen nennt."
+    },
+    {
+      "id": "ex-mc-lenient",
+      "type": "exercise",
+      "theory_ref": "theory-werkzeug",
+      "title": "Die mildere Variante",
+      "exercise": {
+        "id": "ex-mc-lenient",
+        "stable_id": "ex-mxrm5yl5001xq",
+        "type": "multiple_choice",
+        "prompt": "Das Werkzeug mutation-ratchet verlangt in der Grundeinstellung, dass die Datei dem Lauf entspricht. Woran scheitert die Prüfung noch, wenn die Einstellung `strictness` auf `lenient` steht?",
+        "card_ids": [
+          "sperrklinke"
+        ],
+        "options": [
+          {
+            "text": "Nur an Mutanten, die nicht mehr erkannt werden",
+            "correct": true, "stable_id": "opt-mxrm5yl50022d"
+          },
+          {
+            "text": "An jedem Unterschied zwischen Datei und Lauf", "stable_id": "opt-mxrm5yl5003jg"
+          },
+          {
+            "text": "Nur an neuen erkannten Mutanten, die in der Datei fehlen", "stable_id": "opt-mxrm5yl5004cs"
+          },
+          {
+            "text": "An keinem Unterschied: Sie nennt alle bloß", "stable_id": "opt-mxrm5yl5005ne"
+          }
+        ]
+      }
+    },
+    {
       "id": "theory-12",
       "type": "theory",
       "title": "Nur geänderten Code prüfen",
@@ -600,34 +636,34 @@
       "id": "theory-13",
       "type": "theory",
       "title": "Die geänderten Klassen als Ziel",
-      "body": "# Die geänderten Klassen als Ziel\n\nGit weiß, welche Dateien sich geändert haben, und `targetClasses` nimmt eine Liste von Klassen. Dazwischen fehlt nur eine Übersetzung von Pfaden in Klassennamen. Im Begleitprojekt erledigt das ein Skript von zwanzig Zeilen:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nmvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\"\n```\n\nGemessen an einer Änderung, die einer Klasse eine Methode hinzufügt:\n\n| Lauf | Mutanten | Sekunden |\n| --- | --- | --- |\n| Ganzes Projekt | 18 | 11 |\n| Nur die geänderte Klasse | 5 | 5 |\n\nBei 18 Mutanten ist der Gewinn klein, weil der Start von Maven den Lauf bestimmt. Das Verhältnis der Mutanten zeigt, worauf es ankommt. Kapitel 7 hat gemessen, dass die Zeit der Zahl der Mutanten folgt."
+      "body": "# Die geänderten Klassen als Ziel\n\nGit weiß, welche Dateien sich geändert haben, und `targetClasses` nimmt eine Liste von Klassen. Dazwischen fehlt nur eine Übersetzung von Pfaden in Klassennamen. Im Begleitprojekt erledigt das ein Skript von zwanzig Zeilen:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nif [ -n \"${changed}\" ]; then\n    mvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\"\nfi\n```\n\nDie Abfrage um den Aufruf ist nötig. Ändert ein Pull Request keine Produktivklasse, bleibt die Liste leer, und mit einem leeren `targetClasses` mutiert PIT 1.30.2 das ganze Projekt.\n\nGemessen an einer Änderung, die einer Klasse eine Methode hinzufügt, in drei Runden auf einer Maschine; die Tabelle nennt den mittleren Wert:\n\n| Lauf | Mutanten | Sekunden |\n| --- | --- | --- |\n| Ganzes Projekt | 18 | 8,6 |\n| Nur die geänderte Klasse | 5 | 4,2 |\n\nDer Gewinn kommt fast ganz aus der Mutationsanalyse: Laut PIT fiel sie von 5 Sekunden auf unter eine. Was bleibt, ist vor allem der Start von Maven und PIT. Das Verhältnis der Mutanten zeigt, worauf es ankommt. Kapitel 7 hat gemessen, dass die Zeit der Zahl der Mutanten folgt."
     },
     {
       "id": "ex-mc-kleiner-gewinn",
       "type": "exercise",
       "theory_ref": "theory-13",
-      "title": "Warum der Gewinn klein ist",
+      "title": "Was vom Lauf bleibt",
       "exercise": {
         "id": "ex-mc-kleiner-gewinn",
         "stable_id": "ex-mxoolnlq00wg2",
         "type": "multiple_choice",
-        "prompt": "Eine Änderung fügt einer Klasse eine Methode hinzu. Der Lauf mit den geänderten Klassen als Ziel mutiert 5 statt 18 Mutanten und braucht 5 statt 11 Sekunden. Warum ist der Gewinn bei 18 Mutanten klein?",
+        "prompt": "Eine Änderung fügt einer Klasse eine Methode hinzu. Der Lauf mit den geänderten Klassen als Ziel erzeugt 5 statt 18 Mutanten und braucht 4,2 statt 8,6 Sekunden. Woraus besteht die Zeit, die bleibt, vor allem?",
         "card_ids": [
           "zielklassen"
         ],
         "options": [
           {
-            "text": "Weil der Start von Maven den Lauf bestimmt",
+            "text": "Aus dem Start von Maven und PIT",
             "correct": true, "stable_id": "opt-mxoolnlq00x0t"
           },
           {
-            "text": "Weil `targetClasses` bei so wenigen Klassen ignoriert wird", "stable_id": "opt-mxoolnlq00ydi"
+            "text": "Aus der Mutationsanalyse, die für 5 Mutanten so lang dauert wie für 18", "stable_id": "opt-mxoolnlq00ydi"
           },
           {
-            "text": "Weil Git die geänderten Dateien erst nach dem Lauf kennt", "stable_id": "opt-mxoolnlq00zll"
+            "text": "Aus der Übersetzung der Pfade in Klassennamen", "stable_id": "opt-mxoolnlq00zll"
           },
           {
-            "text": "Weil PIT die Mutanten der geänderten Klasse mehrfach prüft", "stable_id": "opt-mxoolnlq010nk"
+            "text": "Aus der Wiederholung der Mutanten der geänderten Klasse", "stable_id": "opt-mxoolnlq010nk"
           }
         ]
       }
@@ -636,7 +672,7 @@
       "id": "theory-14",
       "type": "theory",
       "title": "Die Lücke der Klassenliste",
-      "body": "# Die Lücke der Klassenliste\n\nDer Weg hat eine Lücke, und sie ist grundsätzlich. Geprüft werden die Mutanten der geänderten Klassen. Wer nur einen Test ändert oder löscht, ändert keine Produktivklasse, und der Lauf hat nichts zu tun. Der Schaden aus der Auflösung bliebe unbemerkt. Deshalb gehört zu diesem Weg immer ein voller Lauf auf dem Hauptzweig."
+      "body": "# Die Lücke der Klassenliste\n\nDer Weg hat eine Lücke, und sie ist grundsätzlich. Geprüft werden die Mutanten der geänderten Klassen. Wer nur einen Test ändert oder löscht, ändert keine Produktivklasse, die Liste bleibt leer, und der Lauf fällt aus. Der Schaden aus der Auflösung bliebe unbemerkt. Deshalb gehört zu diesem Weg immer ein voller Lauf auf dem Hauptzweig."
     },
     {
       "id": "ex-mc-luecke",
@@ -653,14 +689,14 @@
         ],
         "options": [
           {
-            "text": "Nichts: Er hat nichts zu tun, und der Schaden bleibt unbemerkt",
+            "text": "Nichts: Die Liste bleibt leer, der Lauf fällt aus, und der Schaden bleibt unbemerkt",
             "correct": true, "stable_id": "opt-mxoolnlq012fu"
           },
           {
             "text": "Den gelöschten Test, weil `targetClasses` ihn erkennt", "stable_id": "opt-mxoolnlq013o7"
           },
           {
-            "text": "Alle Mutanten des Projekts, weil die Liste leer ist", "stable_id": "opt-mxoolnlq014tq"
+            "text": "Die Mutanten aller Testklassen, weil sich ein Test geändert hat", "stable_id": "opt-mxoolnlq014tq"
           },
           {
             "text": "Nur die Mutanten, die vorher überlebt hatten", "stable_id": "opt-mxoolnlq0156q"
@@ -672,7 +708,7 @@
       "id": "theory-15",
       "type": "theory",
       "title": "Die Historie im Cache",
-      "body": "# Die Historie im Cache\n\nDer zweite Weg ist die inkrementelle Analyse aus Kapitel 7. PIT merkt sich in einer Datei, was es schon geprüft hat, und analysiert beim nächsten Lauf nur, was sich geändert hat. In einer Pipeline startet jeder Lauf auf einer frischen Maschine. Die Datei muss also zwischen den Läufen aufbewahrt werden. Dafür gibt es in GitHub Actions einen Cache.\n\nSo macht es eines der Projekte, an denen dieses Buch misst, die Bibliothek `silly-collection`. Der Ausschnitt ist um die Bindung der Action an einen festen Commit gekürzt:\n\n```yaml\n- name: PIT history of this pull request\n  if: ${{ github.event_name == 'pull_request' }}\n  uses: actions/cache@v6\n  with:\n    path: build/pitHistory.txt\n    key: pit-history-pr-${{ github.event.pull_request.number }}-${{ github.sha }}\n    restore-keys: |\n      pit-history-pr-${{ github.event.pull_request.number }}-\n```\n\nGemessen an 1.347 Mutanten: Der erste Lauf eines Pull Requests dauerte 80 Sekunden. Die Wiederholung übernahm alle Mutanten aus der Historie und brauchte 8."
+      "body": "# Die Historie im Cache\n\nDer zweite Weg ist die inkrementelle Analyse aus Kapitel 7. PIT merkt sich in einer Datei, was es schon geprüft hat, und analysiert beim nächsten Lauf nur, was sich geändert hat. In einer Pipeline startet jeder Lauf auf einer frischen Maschine. Die Datei muss also zwischen den Läufen aufbewahrt werden. Dafür gibt es in GitHub Actions einen Cache.\n\nSo hat es eines der Projekte gemacht, an denen dieses Buch misst, die Bibliothek `silly-collection`, bis Pull Request 216 die Historie abschaltete. Der Ausschnitt zeigt den Stand davor, Commit bae66b9, und ist um die Bindung der Action an einen festen Commit gekürzt:\n\n```yaml\n- name: PIT history of this pull request\n  if: ${{ github.event_name == 'pull_request' }}\n  uses: actions/cache@v6\n  with:\n    path: build/pitHistory.txt\n    key: pit-history-pr-${{ github.event.pull_request.number }}-${{ github.sha }}\n    restore-keys: |\n      pit-history-pr-${{ github.event.pull_request.number }}-\n```\n\nGemessen an 1.347 Mutanten: Im ersten Lauf eines Pull Requests analysierte PIT alle Mutanten. In der Wiederholung übernahm es alle aus der Historie und brauchte ein Zehntel der Zeit; der ganze Aufruf von Gradle dauerte weniger als halb so lang."
     },
     {
       "id": "ex-cloze-maschine",
@@ -718,7 +754,7 @@
         "id": "ex-mc-schluessel",
         "stable_id": "ex-mxoolnlq018xq",
         "type": "multiple_choice",
-        "prompt": "Im Cache-Schritt von `silly-collection` enthält der Schlüssel die Nummer des Pull Requests. Warum?",
+        "prompt": "Im Cache-Schritt, den `silly-collection` bis Pull Request 216 hatte, enthält der Schlüssel die Nummer des Pull Requests. Warum?",
         "card_ids": [
           "inkrementelle-analyse"
         ],
@@ -854,7 +890,7 @@
       "id": "theory-20",
       "type": "theory",
       "title": "Ein früherer Timeout bleibt stehen",
-      "body": "# Ein früherer Timeout bleibt stehen\n\n**Ein früherer Timeout bleibt stehen.** Lief ein Mutant im ersten Lauf in die Zeitgrenze, übernimmt die Historie das Ergebnis, solange die mutierte Klasse unverändert ist. Auf die Tests sieht sie dabei nicht. Im Versuch galten zwei Mutanten weiter als erkannt, obwohl ihre Testklasse gelöscht war und der volle Lauf sie ohne jede Abdeckung meldete.\n\nAlle Abweichungen gehen in dieselbe Richtung: Der Lauf mit Historie sieht besser aus als der volle. Ein Pull Request kann damit grüner wirken, als er ist. Deshalb zählen die beiden Entscheidungen von oben doppelt. Die Historie ist eine Abkürzung für den Pull Request, und der volle Lauf auf dem Hauptzweig bleibt der Maßstab."
+      "body": "# Ein früherer Timeout bleibt stehen\n\n**Ein früherer Timeout bleibt stehen.** Lief ein Mutant im ersten Lauf in die Zeitgrenze, übernimmt die Historie das Ergebnis, solange die mutierte Klasse unverändert ist. Auf die Tests sieht sie dabei nicht. Im Versuch galten zwei Mutanten weiter als erkannt, obwohl ihre Testklasse gelöscht war und der volle Lauf sie ohne jede Abdeckung meldete.\n\nAlle Abweichungen gehen in dieselbe Richtung: Der Lauf mit Historie sieht besser aus als der volle. Ein Pull Request kann damit grüner wirken, als er ist. Deshalb zählen die beiden Entscheidungen von oben doppelt. Die Historie ist eine Abkürzung für den Pull Request, und der volle Lauf auf dem Hauptzweig bleibt der Maßstab.\n\n`silly-collection` ist danach einen Schritt weiter gegangen und hat die Historie mit Pull Request 216 auch für Pull Requests abgeschaltet. Den Ausschlag gab die Sperrklinke aus dem Abschnitt über sie weiter oben. Sie vergleicht nur volle Läufe, weil ein Lauf mit Historie besser aussehen kann, als er ist."
     },
     {
       "id": "ex-cloze-hauptzweig",
@@ -890,7 +926,7 @@
       "id": "theory-21",
       "type": "theory",
       "title": "Kurz gefasst",
-      "body": "# Kurz gefasst\n\n- Eine Schwelle weit unter dem Ist-Stand schützt nicht vor Verfall. Setze sie knapp darunter.\n- Die Teststärke bemerkt gelöschte Tests nicht, die Zeilenabdeckung keine abgeschwächten. `mutationThreshold` und `maxSurviving` bemerken beides.\n- Eine Sperrklinke vergleicht mit dem Stand davor, hier einer Datei im Repository, und nennt die Mutanten, die nicht mehr sterben.\n- Nur geänderten Code zu prüfen geht frei über `targetClasses` aus dem Git-Diff oder über die Historie im Cache. Der volle Lauf auf dem Hauptzweig bleibt nötig.\n- Die Historie bemerkt Änderungen an der Testklasse selbst, wenn der Mutant zuvor getötet worden war oder überlebt hatte. Eine geschwächte Hilfsklasse, eine geänderte aufgerufene Klasse und einen früheren Timeout übersieht sie.\n- PIT verlangt eine grüne Testsuite. Ein wackliger Test hält auch den Mutationslauf an."
+      "body": "# Kurz gefasst\n\n- Eine Schwelle weit unter dem Ist-Stand schützt nicht vor Verfall. Setze sie knapp darunter.\n- Die Teststärke bemerkt nicht, wenn Code seine Tests ganz verliert, die Zeilenabdeckung keine abgeschwächten Tests. `mutationThreshold` und `maxSurviving` bemerken beides.\n- Eine Sperrklinke vergleicht mit dem Stand davor, hier einer Datei im Repository, und nennt die Mutanten, die nicht mehr sterben.\n- Nur geänderten Code zu prüfen geht frei über `targetClasses` aus dem Git-Diff oder über die Historie im Cache. Der volle Lauf auf dem Hauptzweig bleibt nötig.\n- Die Historie bemerkt Änderungen an der Testklasse selbst, wenn der Mutant zuvor getötet worden war oder überlebt hatte. Eine geschwächte Hilfsklasse, eine geänderte aufgerufene Klasse und einen früheren Timeout übersieht sie.\n- Eine Sperrklinke braucht volle Läufe. `silly-collection` hat die Historie deshalb auch bei Pull Requests abgeschaltet.\n- PIT verlangt eine grüne Testsuite. Ein wackliger Test hält auch den Mutationslauf an."
     },
     {
       "id": "ex-mc-kurz",
@@ -914,7 +950,7 @@
             "text": "Eine Schwelle weit unter dem Ist-Stand ist am sichersten", "stable_id": "opt-mxoolnlq01m06"
           },
           {
-            "text": "Die Teststärke bemerkt gelöschte Tests, die Zeilenabdeckung abgeschwächte", "stable_id": "opt-mxoolnlq01ncq"
+            "text": "Die Teststärke bemerkt, wenn Code seine Tests ganz verliert, die Zeilenabdeckung abgeschwächte Tests", "stable_id": "opt-mxoolnlq01ncq"
           },
           {
             "text": "Nur geänderten Code zu prüfen ersetzt den vollen Lauf auf dem Hauptzweig", "stable_id": "opt-mxoolnlq01opk"
@@ -977,7 +1013,7 @@
             "stable_id": "opt-mxach1i605bbx"
           },
           {
-            "text": "Ein `testStrengthThreshold`: Er bemerkt auch gelöschte Tests.",
+            "text": "Ein `testStrengthThreshold`: Er bemerkt auch, wenn Code seine Tests ganz verliert.",
             "stable_id": "opt-mxach1i605cuk"
           }
         ]
@@ -987,7 +1023,7 @@
       "id": "theory-aufloesung",
       "type": "theory",
       "title": "Die Auflösung",
-      "body": "# Die Auflösung\n\nDie Regel ist die Sperrklinke. Sie fragt nicht, wie gut das Projekt ist. Sie fragt, ob etwas verloren gegangen ist. Für ein Projekt bei 41 Prozent ist das die einzige Frage, die sich heute schon mit Ja oder Nein beantworten lässt.\n\nEine Prozentschwelle passt aus zwei Gründen nicht. Der erste steht schon in der Aufgabe: Bei 41 ist jeder Build grün, bei 80 jeder rot. Der zweite ist grundsätzlicher. Eine Prozentzahl hält den Stand als Zahl fest und nicht als Liste. Stirbt ein Mutant neu und überlebt dafür ein anderer, bleibt die Zahl gleich. In Kapitel 9 ist genau dieser Tausch gemessen.\n\nDie vierzig Minuten standen ebenfalls in der Aufgabe, auch wenn nach ihnen nicht gefragt war. Ein Lauf dieser Länge gehört nicht in jeden Pull Request. Kapitel 7 und 8 haben die Mittel dagegen gezeigt, und am Ende von Kapitel 9 stehen sie im Zusammenhang.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 8 und Anfang von Kapitel 9."
+      "body": "# Die Auflösung\n\nDie Regel ist die Sperrklinke. Sie fragt nicht, wie gut das Projekt ist. Sie fragt, ob etwas verloren gegangen ist. Für ein Projekt bei 41 Prozent ist das die einzige Frage, die sich heute schon mit Ja oder Nein beantworten lässt.\n\nEine Prozentschwelle passt aus zwei Gründen nicht. Der erste steht schon in der Aufgabe: Bei 41 ist jeder Build grün, solange nichts Grobes verloren geht, bei 80 ist jeder rot. Der zweite ist grundsätzlicher. Eine Prozentzahl hält den Stand als Zahl fest und nicht als Liste. Stirbt ein Mutant neu und überlebt dafür ein anderer, bleibt die Zahl gleich. In Kapitel 9 ist genau dieser Tausch gemessen.\n\nDie vierzig Minuten standen ebenfalls in der Aufgabe, auch wenn nach ihnen nicht gefragt war. Ein Lauf dieser Länge gehört nicht in jeden Pull Request. Kapitel 7 und 8 haben die Mittel dagegen gezeigt, und am Ende von Kapitel 9 stehen sie im Zusammenhang.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 8 und Anfang von Kapitel 9."
     }
   ]
 }

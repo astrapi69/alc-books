@@ -85,7 +85,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "When a Test Kills a Mutant",
-      "body": "# When a Test Kills a Mutant\n\nA test kills a mutant only if three things come together:\n\n1. It executes the changed location.\n2. With its input values, the change produces a different result.\n3. Its assertion is precise enough to notice the difference.\n\nCoverage measures only the first point. Mutation testing measures all three. In the research literature, these conditions are called reachability, infection, and propagation."
+      "body": "# When a Test Kills a Mutant\n\nA test kills a mutant only if three things come together:\n\n1. It executes the changed location.\n2. With its input values, the change produces a different result.\n3. Its assertion is precise enough to notice the difference.\n\nCoverage measures only the first point. Mutation testing measures all three. In the research literature, these conditions are called reachability, infection, propagation, and revealability. The third rule combines the last two."
     },
     {
       "id": "ex-mc-three-conditions",
@@ -342,7 +342,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "The Same Code, a Different Score",
-      "body": "# The Same Code, a Different Score\n\nThe same code and the same two tests yield the following, depending on the setting:\n\n| Setting | Mutants | Killed | Score |\n| --- | --- | --- | --- |\n| No setting | 4 | 3 | 75 percent |\n| Group STRONGER | 5 | 4 | 80 percent |\n\nThe tests are the same in both runs. They haven't gotten better in the second row. The only change is one added mutant that was easy to kill, and that raises the average.\n\n1. **Compare only like with like.** Two scores are comparable only if tool, version, operators, exclusions, and scope match.\n2. **Watch the direction, not the level.** A class's score rising from 60 to 80 percent says more than the 80 itself.\n3. **Read the list, not the number.** A project with 90 percent can have its survivors right in the billing code. Another with 70 percent has them in helper classes. The number alone doesn't reveal which is better tested."
+      "body": "# The Same Code, a Different Score\n\nThe same code and the same two tests yield the following, depending on the setting:\n\n| Setting | Mutants | Killed | Score |\n| --- | --- | --- | --- |\n| No setting | 4 | 3 | 75 percent |\n| Group STRONGER | 5 | 4 | 80 percent |\n\nThe tests are the same in both runs. They haven't gotten better in the second row. The group replaced the mutant that negates the condition with two that fix it to `true` and to `false`. Both were easy to kill, and that raises the average.\n\n1. **Compare only like with like.** Two scores are comparable only if tool, version, operators, exclusions, and scope match.\n2. **Watch the direction, not the level.** A class's score rising from 60 to 80 percent says more than the 80 itself.\n3. **Read the list, not the number.** A project with 90 percent can have its survivors right in the billing code. Another with 70 percent has them in helper classes. The number alone doesn't reveal which is better tested."
     },
     {
       "id": "ex-mc-score-stronger",
@@ -357,14 +357,14 @@
         "card_ids": [],
         "options": [
           {
-            "text": "One mutant was added that was easy to kill. The tests haven't gotten better.",
+            "text": "The group replaced one mutant with two that were easy to kill. The tests haven't gotten better.",
             "correct": true, "stable_id": "opt-mxooj8qs015mi"
           },
           {
             "text": "The tests got better with `STRONGER`.", "stable_id": "opt-mxooj8qs016ry"
           },
           {
-            "text": "STRONGER leaves out a mutant that is hard to kill.", "stable_id": "opt-mxooj8qs017xx"
+            "text": "STRONGER does not count the mutant that survives.", "stable_id": "opt-mxooj8qs017xx"
           },
           {
             "text": "PIT made the assertions of the tests stricter.", "stable_id": "opt-mxooj8qs018ne"

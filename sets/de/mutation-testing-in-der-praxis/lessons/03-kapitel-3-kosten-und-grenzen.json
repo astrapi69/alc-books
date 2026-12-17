@@ -23,7 +23,7 @@
       "id": "timeout",
       "stable_id": "card-mxach1i100s9z",
       "front": "Timeout",
-      "back": "Zustand `TIMED_OUT`: Der Mutant lief in eine Endlosschleife, und PIT hat nach einer Frist abgebrochen.",
+      "back": "Zustand `TIMED_OUT`: Ein Test lief gegen den Mutanten länger als die Zeitgrenze, etwa wegen einer Endlosschleife, und PIT hat abgebrochen.",
       "media_type": "text",
       "difficulty": 2,
       "tags": [
@@ -127,7 +127,7 @@
       "id": "theory-2",
       "type": "theory",
       "title": "Drei Hebel in deiner Hand",
-      "body": "# Drei Hebel in deiner Hand\n\n**Der Umfang.** Niemand zwingt dich, das ganze Projekt zu mutieren. Über `targetClasses` beschränkst du den Lauf auf ein Paket oder eine einzelne Klasse. Für die tägliche Arbeit ist das der wichtigste Hebel: Du änderst eine Klasse, also mutierst du diese eine Klasse.\n\n**Die Operatoren.** Mehr Operatoren erzeugen mehr Mutanten. Im Begleitprojekt waren es vier ohne Angabe und fünf mit der Gruppe STRONGER, also ein Viertel mehr Arbeit für denselben Code.\n\n**Die Tests.** Der größte Hebel liegt außerhalb des Werkzeugs. Schnelle, eng geschnittene Unit-Tests machen Mutation Testing billig. Langsame Tests, die eine Datenbank oder einen Anwendungskontext hochfahren, machen es teuer, und zwar mit jedem Mutanten aufs Neue."
+      "body": "# Drei Hebel in deiner Hand\n\n**Der Umfang.** Niemand zwingt dich, das ganze Projekt zu mutieren. Über `targetClasses` beschränkst du den Lauf auf ein Paket oder eine einzelne Klasse. Für die tägliche Arbeit ist das der wichtigste Hebel: Du änderst eine Klasse, also mutierst du diese eine Klasse.\n\n**Die Operatoren.** Mehr Operatoren erzeugen mehr Mutanten. Im Begleitprojekt waren es vier ohne Angabe und fünf mit der Gruppe STRONGER, also ein Viertel mehr Mutanten für denselben Code, und sieben Testläufe statt fünf.\n\n**Die Tests.** Der größte Hebel liegt außerhalb des Werkzeugs. Schnelle, eng geschnittene Unit-Tests machen Mutation Testing billig. Langsame Tests, die eine Datenbank oder einen Anwendungskontext hochfahren, machen es teuer, und zwar mit jedem Mutanten aufs Neue."
     },
     {
       "id": "ex-mc-operatoren-aufwand",
@@ -138,24 +138,24 @@
         "id": "ex-mc-operatoren-aufwand",
         "stable_id": "ex-mxooj8qt019sg",
         "type": "multiple_choice",
-        "prompt": "Im Begleitprojekt erzeugte derselbe Code vier Mutanten ohne Angabe und fünf mit der Gruppe STRONGER. Wie viel mehr Arbeit bedeutet das?",
+        "prompt": "Im Begleitprojekt erzeugte derselbe Code vier Mutanten ohne Angabe und fünf mit der Gruppe STRONGER. Wie viele Mutanten mehr sind das?",
         "card_ids": [],
         "options": [
           {
-            "text": "Ein Viertel mehr Arbeit",
+            "text": "Ein Viertel mehr Mutanten",
             "correct": true,
             "stable_id": "opt-mxooj8qt01a3o"
           },
           {
-            "text": "Doppelt so viel Arbeit",
+            "text": "Doppelt so viele Mutanten",
             "stable_id": "opt-mxooj8qt01bx1"
           },
           {
-            "text": "Ein Fünftel mehr Arbeit",
+            "text": "Ein Fünftel mehr Mutanten",
             "stable_id": "opt-mxooj8qt01cha"
           },
           {
-            "text": "Keine, denn die Tests bleiben dieselben",
+            "text": "Keine, denn der Code bleibt derselbe",
             "stable_id": "opt-mxooj8qt01d15"
           }
         ]
@@ -188,7 +188,7 @@
       "id": "theory-3",
       "type": "theory",
       "title": "Was Timeouts kosten",
-      "body": "# Was Timeouts kosten\n\nEin getöteter Mutant kostet wenig: Der erste rote Test beendet die Prüfung. Ein Mutant, der in eine Endlosschleife läuft, kostet am meisten.\n\nPIT misst im ersten Schritt, wie lange jeder Test gewöhnlich braucht. Gegen einen Mutanten darf er etwas länger laufen, bevor das Werkzeug abbricht. Dieser Spielraum besteht aus einem Faktor und einem festen Aufschlag. Jeder Timeout kostet deshalb mindestens den Aufschlag an Wartezeit, auch wenn der Test sonst in Millisekunden fertig wäre.\n\nDie Standardwerte: ein Faktor von 1,25 und ein Aufschlag von 4.000 Millisekunden. Ein Test, der gewöhnlich 20 Millisekunden braucht, darf gegen einen Mutanten also gut vier Sekunden laufen."
+      "body": "# Was Timeouts kosten\n\nEin getöteter Mutant kostet wenig: Der erste rote Test beendet die Prüfung. Ein Mutant, der in eine Endlosschleife läuft, kostet am meisten.\n\nPIT misst im ersten Schritt, wie lange jeder Test gewöhnlich braucht. Gegen einen Mutanten darf er etwas länger laufen, bevor das Werkzeug abbricht. Dieser Spielraum besteht aus einem Faktor und einem festen Aufschlag. Jeder Timeout kostet deshalb mindestens den Aufschlag an Wartezeit, auch wenn der Test sonst in Millisekunden fertig wäre.\n\nDie Standardwerte: ein Faktor von 1,25 und ein Aufschlag von 3.000 Millisekunden im Maven-Plugin; auf der Kommandozeile und mit dem Gradle-Plugin sind es 4.000. Ein Test, der gewöhnlich 20 Millisekunden braucht, darf gegen einen Mutanten mit Maven also gut drei Sekunden laufen."
     },
     {
       "id": "ex-mc-timeout-dauer",
@@ -199,11 +199,11 @@
         "id": "ex-mc-timeout-dauer",
         "stable_id": "ex-mxooj8qt01f0x",
         "type": "multiple_choice",
-        "prompt": "Ein Test braucht gewöhnlich 20 Millisekunden. Wie lange darf er mit den Standardwerten von PIT gegen einen Mutanten laufen, bevor das Werkzeug abbricht?",
+        "prompt": "Ein Test braucht gewöhnlich 20 Millisekunden. Wie lange darf er mit den Standardwerten des Maven-Plugins gegen einen Mutanten laufen, bevor das Werkzeug abbricht?",
         "card_ids": [],
         "options": [
           {
-            "text": "Gut vier Sekunden",
+            "text": "Gut drei Sekunden",
             "correct": true,
             "stable_id": "opt-mxooj8qt01gzc"
           },

@@ -11,7 +11,7 @@
       "id": "goodharts-law",
       "stable_id": "card-mxach1if0fzwa",
       "front": "Goodhart's law",
-      "back": "As soon as a measure becomes a target, it stops being a good measure.",
+      "back": "As soon as a measure becomes a target, it ceases to be a good measure.",
       "media_type": "text",
       "difficulty": 2,
       "tags": [
@@ -73,7 +73,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Why the Percentage Gives Way",
-      "body": "# Why the Percentage Gives Way\n\nThe mutation score is a fraction. The numerator holds the detected mutants, the denominator all generated ones. Each of the four ways from the solution at the end of Chapter 9 works on the denominator or on both at once, and none of them needs a test for it.\n\nChapter 2 named the conditions under which two scores can be compared: same tool, same version, same operators. Chapter 9 added one, same exclusions, and the measurement here adds another: same scope. Between two teams all of them are rarely met, and nobody has to hide anything for that. A team with a lot of generated code excludes more than one with pure business logic."
+      "body": "# Why the Percentage Gives Way\n\nThe mutation score is a fraction. The numerator holds the detected mutants, the denominator all generated ones. Each of the four ways from the solution at the end of Chapter 9 works on the denominator or on both at once, and none of them needs a test for it.\n\nChapter 2 named the conditions under which two scores can be compared: same tool, same version, same operators, same exclusions, same scope. Chapter 2 measured this for the operators, Chapter 9 for the exclusions, and the measurement here shows it for the scope. Between two teams all of them are rarely met, and nobody has to hide anything for that. A team with a lot of generated code excludes more than one with pure business logic."
     },
     {
       "id": "ex-mc-fraction",
@@ -212,7 +212,7 @@
             "stable_id": "opt-mxach1if0g9n4"
           },
           {
-            "text": "A test without assertion that calls the code",
+            "text": "A test without an assertion that calls the code",
             "stable_id": "opt-mxach1if0gasf"
           }
         ]
@@ -295,7 +295,7 @@
       "id": "ex-cloze-checks-nothing",
       "type": "exercise",
       "theory_ref": "theory-6",
-      "title": "A test without assertion",
+      "title": "A test without an assertion",
       "exercise": {
         "id": "ex-cloze-checks-nothing",
         "stable_id": "ex-mxoolnly053ci",
@@ -362,7 +362,7 @@
       "id": "ex-mc-no-assertion",
       "type": "exercise",
       "theory_ref": "theory-8",
-      "title": "The test without assertion",
+      "title": "The test without an assertion",
       "exercise": {
         "id": "ex-mc-no-assertion",
         "stable_id": "ex-mxach1if0gbi5",
@@ -421,7 +421,7 @@
       "id": "theory-9",
       "type": "theory",
       "title": "What You Offer Instead",
-      "body": "# What You Offer Instead\n\nFour metrics follow from the measurements. The classification is a recommendation.\n\n| Metric | What it shows | Cheap way to move it |\n| --- | --- | --- |\n| Lines of the baseline file, growth per quarter | How many mutants the tests newly detect | Tests without assertion: two more detected mutants, so two lines |\n| Undetected mutants in changed code, surviving or without coverage | Whether new code is checked from the start | A test without assertion or an exclusion; both are in the diff of the pull request |\n| Test strength, as a trend | Whether tests check or only execute | Leaving untested code untested |\n| Exclusions and scope of the run (target classes, operators), every change with a reason | How much was taken out of the question | None in these runs: all four ways from the start of the chapter change exclusions, target classes, or operators |"
+      "body": "# What You Offer Instead\n\nFour metrics follow from the measurements. The classification is a recommendation.\n\n| Metric | What it shows | Cheap way to move it |\n| --- | --- | --- |\n| Lines of the baseline file, growth per quarter | How many mutants the tests newly detect | Tests without assertions: two more detected mutants, so two lines |\n| Undetected mutants in changed code, surviving or without coverage | Whether new code is checked from the start | A test without an assertion or an exclusion; both are in the diff of the pull request |\n| Test strength, as a trend | Whether tests check or only execute | Leaving untested code untested |\n| Exclusions and scope of the run (target classes, operators), every change with a reason | How much was taken out of the question | None in these runs: all four ways from the start of the chapter change exclusions, target classes, or operators |"
     },
     {
       "id": "ex-free-test-strength",
@@ -604,7 +604,7 @@
       "id": "theory-14",
       "type": "theory",
       "title": "In Brief",
-      "body": "# In Brief\n\n- With the same tests, the score lay between 27 and 100 percent depending on the setting. A score without its configuration is not a statement.\n- Two scores are comparable only with the same tool, same version, same operators, same exclusions, and same scope.\n- The number of detected mutants did not rise through any setting in these runs. Exclusions and a smaller scope can't raise it, other operators can change it. With a fixed configuration it rises only when tests detect more.\n- It too has a cheap path: a test without assertion brought two detected mutants and let three survive. The test strength fell in the process.\n- No metric replaces looking into the test. Metrics belong to the team as a trend and not as a ranking between teams.\n- The strongest argument in the meeting is, in my assessment, a class from your own project with full coverage and surviving mutants.\n- The costs are minutes in the pipeline and working time for the evaluation. Name both.\n- Promise nothing you can't measure, and name the limits yourself."
+      "body": "# In Brief\n\n- With the same tests, the score lay between 27 and 100 percent depending on the setting. A score without its configuration is not a statement.\n- Two scores are comparable only with the same tool, same version, same operators, same exclusions, and same scope.\n- The number of detected mutants did not rise through any setting in these runs. Exclusions and a smaller scope can't raise it, other operators can change it. With a fixed configuration it rises only when tests detect more.\n- It too has a cheap path: a test without an assertion brought two detected mutants and let three survive. The test strength fell in the process.\n- No metric replaces looking into the test. Metrics belong to the team as a trend and not as a ranking between teams.\n- The strongest argument in the meeting is, in my assessment, a class from your own project with full coverage and surviving mutants.\n- The costs are minutes in the pipeline and working time for the evaluation. Name both.\n- Promise nothing you can't measure, and name the limits yourself."
     },
     {
       "id": "ex-mc-brief",
@@ -657,7 +657,7 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant of the Chapter",
-      "body": "# Mutant of the Chapter\n\nA colleague has found a shortcut. He asks an AI assistant to write tests for the project's 40 untested classes. By evening there are 600 new tests, all green. The line coverage has risen from 62 to 94 percent.\n\nBefore you read the pull request: Which two numbers from this chapter do you want to see, and what do you expect? Take the test without assertion as a hint. The solution is at the beginning of Chapter 11."
+      "body": "# Mutant of the Chapter\n\nA colleague has found a shortcut. He asks an AI assistant to write tests for the project's 40 untested classes. By evening there are 600 new tests, all green. The line coverage has risen from 62 to 94 percent.\n\nBefore you read the pull request: Which two numbers from this chapter do you want to see, and what do you expect? Take the test without an assertion as a hint. The solution is at the beginning of Chapter 11."
     },
     {
       "id": "ex-mc-mutant",

@@ -23,7 +23,7 @@
       "id": "timeout",
       "stable_id": "card-mxach1ib0ac8r",
       "front": "Timeout",
-      "back": "State `TIMED_OUT`: The mutant ran into an endless loop, and PIT canceled after a time limit.",
+      "back": "State `TIMED_OUT`: A test ran longer than the time limit against the mutant, for example because of an endless loop, and PIT canceled.",
       "media_type": "text",
       "difficulty": 2,
       "tags": [
@@ -127,7 +127,7 @@
       "id": "theory-2",
       "type": "theory",
       "title": "Three Levers in Your Hands",
-      "body": "# Three Levers in Your Hands\n\n**The scope.** Nobody forces you to mutate the whole project. With `targetClasses` you restrict the run to one package or a single class. For daily work, this is the most important lever: you change one class, so you mutate that one class.\n\n**The operators.** More operators generate more mutants. In the companion project there were four with no setting and five with the group STRONGER, so a quarter more work for the same code.\n\n**The tests.** The biggest lever lies outside the tool. Fast, narrowly scoped unit tests make mutation testing cheap. Slow tests that start up a database or an application context make it expensive, again and again, with every mutant."
+      "body": "# Three Levers in Your Hands\n\n**The scope.** Nobody forces you to mutate the whole project. With `targetClasses` you restrict the run to one package or a single class. For daily work, this is the most important lever: you change one class, so you mutate that one class.\n\n**The operators.** More operators generate more mutants. In the companion project there were four with no setting and five with the group STRONGER, so a quarter more mutants for the same code, and seven test runs instead of five.\n\n**The tests.** The biggest lever lies outside the tool. Fast, narrowly scoped unit tests make mutation testing cheap. Slow tests that start up a database or an application context make it expensive, again and again, with every mutant."
     },
     {
       "id": "ex-mc-operators-effort",
@@ -138,24 +138,24 @@
         "id": "ex-mc-operators-effort",
         "stable_id": "ex-mxooj8qu01u6g",
         "type": "multiple_choice",
-        "prompt": "In the companion project, the same code generated four mutants with no setting and five with the group STRONGER. How much more work is that?",
+        "prompt": "In the companion project, the same code generated four mutants with no setting and five with the group STRONGER. How many more mutants is that?",
         "card_ids": [],
         "options": [
           {
-            "text": "A quarter more work",
+            "text": "A quarter more mutants",
             "correct": true,
             "stable_id": "opt-mxooj8qu01vqb"
           },
           {
-            "text": "Twice as much work",
+            "text": "Twice as many mutants",
             "stable_id": "opt-mxooj8qu01wxf"
           },
           {
-            "text": "A fifth more work",
+            "text": "A fifth more mutants",
             "stable_id": "opt-mxooj8qu01xo1"
           },
           {
-            "text": "None, because the tests stay the same",
+            "text": "None, because the code stays the same",
             "stable_id": "opt-mxooj8qu01y93"
           }
         ]
@@ -189,7 +189,7 @@
       "id": "theory-3",
       "type": "theory",
       "title": "What Timeouts Cost",
-      "body": "# What Timeouts Cost\n\nA killed mutant costs little: the first red test ends the check. A mutant that runs into an infinite loop costs the most.\n\nIn its first step, PIT measures how long each test usually takes. Against a mutant it may run a little longer before the tool aborts. This margin consists of a factor and a fixed surcharge. Every timeout therefore costs at least the surcharge in waiting time, even if the test would otherwise be done in milliseconds.\n\nThe default values: a factor of 1.25 and a surcharge of 4,000 milliseconds. A test that usually takes 20 milliseconds may therefore run for a good four seconds against a mutant."
+      "body": "# What Timeouts Cost\n\nA killed mutant costs little: the first red test ends the check. A mutant that runs into an infinite loop costs the most.\n\nIn its first step, PIT measures how long each test usually takes. Against a mutant it may run a little longer before the tool aborts. This margin consists of a factor and a fixed surcharge. Every timeout therefore costs at least the surcharge in waiting time, even if the test would otherwise be done in milliseconds.\n\nThe default values: a factor of 1.25 and a surcharge of 3,000 milliseconds in the Maven plugin; on the command line and with the Gradle plugin it is 4,000. A test that usually takes 20 milliseconds may therefore run for a good three seconds against a mutant with Maven."
     },
     {
       "id": "ex-mc-timeout-duration",
@@ -200,11 +200,11 @@
         "id": "ex-mc-timeout-duration",
         "stable_id": "ex-mxooj8qu020tn",
         "type": "multiple_choice",
-        "prompt": "A test usually takes 20 milliseconds. With the default values of PIT, how long may it run against a mutant before the tool aborts?",
+        "prompt": "A test usually takes 20 milliseconds. With the default values of the Maven plugin, how long may it run against a mutant before the tool aborts?",
         "card_ids": [],
         "options": [
           {
-            "text": "A good four seconds",
+            "text": "A good three seconds",
             "correct": true,
             "stable_id": "opt-mxooj8qu021tp"
           },

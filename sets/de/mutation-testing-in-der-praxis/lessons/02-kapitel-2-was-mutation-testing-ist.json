@@ -85,7 +85,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Wann ein Test einen Mutanten tötet",
-      "body": "# Wann ein Test einen Mutanten tötet\n\nEin Test tötet einen Mutanten nur, wenn drei Dinge zusammenkommen:\n\n1. Er führt die veränderte Stelle aus.\n2. Die Veränderung führt bei seinen Eingabewerten zu einem anderen Ergebnis.\n3. Seine Assertion ist genau genug, um den Unterschied zu bemerken.\n\nCoverage misst nur den ersten Punkt. Mutation Testing misst alle drei. In der Fachliteratur heißen diese Bedingungen Reachability, Infection und Propagation."
+      "body": "# Wann ein Test einen Mutanten tötet\n\nEin Test tötet einen Mutanten nur, wenn drei Dinge zusammenkommen:\n\n1. Er führt die veränderte Stelle aus.\n2. Die Veränderung führt bei seinen Eingabewerten zu einem anderen Ergebnis.\n3. Seine Assertion ist genau genug, um den Unterschied zu bemerken.\n\nCoverage misst nur den ersten Punkt. Mutation Testing misst alle drei. In der Fachliteratur heißen diese Bedingungen Reachability, Infection, Propagation und Revealability. Die dritte Regel fasst die letzten beiden zusammen."
     },
     {
       "id": "ex-mc-drei-bedingungen",
@@ -342,7 +342,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "Derselbe Code, ein anderer Score",
-      "body": "# Derselbe Code, ein anderer Score\n\nDerselbe Code und dieselben zwei Tests ergeben je nach Einstellung:\n\n| Einstellung | Mutanten | Getötet | Score |\n| --- | --- | --- | --- |\n| Ohne Angabe | 4 | 3 | 75 Prozent |\n| Gruppe STRONGER | 5 | 4 | 80 Prozent |\n\nDie Tests sind in beiden Läufen dieselben. Sie sind in der zweiten Zeile nicht besser geworden. Es ist lediglich ein Mutant hinzugekommen, der leicht zu töten war, und das hebt den Schnitt.\n\n1. **Vergleiche nur Gleiches.** Zwei Scores sind nur vergleichbar, wenn Werkzeug, Version, Operatoren, Ausschlüsse und Umfang übereinstimmen.\n2. **Beobachte die Richtung, nicht den Stand.** Dass der Score einer Klasse von 60 auf 80 Prozent steigt, sagt mehr als die 80 selbst.\n3. **Lies die Liste, nicht die Zahl.** Ein Projekt mit 90 Prozent kann seine Überlebenden genau in der Abrechnung haben. Ein anderes mit 70 Prozent hat sie in Hilfsklassen. Die Zahl allein verrät nicht, welches besser getestet ist."
+      "body": "# Derselbe Code, ein anderer Score\n\nDerselbe Code und dieselben zwei Tests ergeben je nach Einstellung:\n\n| Einstellung | Mutanten | Getötet | Score |\n| --- | --- | --- | --- |\n| Ohne Angabe | 4 | 3 | 75 Prozent |\n| Gruppe STRONGER | 5 | 4 | 80 Prozent |\n\nDie Tests sind in beiden Läufen dieselben. Sie sind in der zweiten Zeile nicht besser geworden. Die Gruppe hat den Mutanten, der die Bedingung umkehrt, durch zwei ersetzt, die sie fest auf `true` und auf `false` setzen. Beide waren leicht zu töten, und das hebt den Schnitt.\n\n1. **Vergleiche nur Gleiches.** Zwei Scores sind nur vergleichbar, wenn Werkzeug, Version, Operatoren, Ausschlüsse und Umfang übereinstimmen.\n2. **Beobachte die Richtung, nicht den Stand.** Dass der Score einer Klasse von 60 auf 80 Prozent steigt, sagt mehr als die 80 selbst.\n3. **Lies die Liste, nicht die Zahl.** Ein Projekt mit 90 Prozent kann seine Überlebenden genau in der Abrechnung haben. Ein anderes mit 70 Prozent hat sie in Hilfsklassen. Die Zahl allein verrät nicht, welches besser getestet ist."
     },
     {
       "id": "ex-mc-score-stronger",
@@ -357,14 +357,14 @@
         "card_ids": [],
         "options": [
           {
-            "text": "Es ist ein Mutant hinzugekommen, der leicht zu töten war. Die Tests sind nicht besser geworden.",
+            "text": "Die Gruppe hat einen Mutanten durch zwei ersetzt, die leicht zu töten waren. Die Tests sind nicht besser geworden.",
             "correct": true, "stable_id": "opt-mxooj8qr00o9d"
           },
           {
             "text": "Die Tests sind mit `STRONGER` besser geworden.", "stable_id": "opt-mxooj8qr00pg1"
           },
           {
-            "text": "STRONGER lässt einen schwer zu tötenden Mutanten aus.", "stable_id": "opt-mxooj8qr00qod"
+            "text": "STRONGER zählt den Mutanten, der überlebt, nicht mit.", "stable_id": "opt-mxooj8qr00qod"
           },
           {
             "text": "PIT hat die Assertions der Tests verschärft.", "stable_id": "opt-mxooj8qr00rb5"

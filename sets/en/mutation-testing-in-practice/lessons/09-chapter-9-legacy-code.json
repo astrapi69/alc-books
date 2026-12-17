@@ -267,7 +267,7 @@
       "id": "theory-6",
       "type": "theory",
       "title": "The Ratchet Compares Lines",
-      "body": "# The Ratchet Compares Lines\n\nThe ratchet doesn't compute, it compares lines:\n\n```text\nreport: 4 of 12 mutants detected (33%)\nlegacy-baseline.txt: 4 detected mutants\nno longer detected: ...legacy.Vat | vat | MathMutator | Replaced integer division with multiplication\nnew and detected, not in the file: ...legacy.LateFee | fee | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 1 no longer detected, 0 gone from the report, 1 new and detected\n```\n\nFour of twelve before, four of twelve after, and still something was lost: the VAT may now be multiplied by 100 instead of divided by 100. In a project with twelve mutants the swap looks contrived. In a project with a few thousand it is the normal case, because there many hands change many tests every week, and the sum hides the individual movements. That is the second reason from the solution."
+      "body": "# The Ratchet Compares Lines\n\nThe ratchet doesn't compute, it compares lines:\n\n```text\nreport: 4 of 12 mutants detected (33%)\nlegacy-baseline.txt: 4 detected mutants\nno longer detected: ...legacy.Vat | vat | MathMutator | Replaced integer division with multiplication\nnew and detected, not in the file: ...legacy.LateFee | fee | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 1 no longer detected, 0 gone from the report, 1 new and detected\n```\n\nFour of twelve before, four of twelve after, and still something was lost: the VAT may now be multiplied by 100 instead of divided by 100. In a project with twelve mutants the swap looks contrived. In a project with a few thousand it is, in my assessment, the normal case, because there many hands change many tests every week, and the sum hides the individual movements. That is the second reason from the solution."
     },
     {
       "id": "ex-mc-swap",
@@ -435,7 +435,7 @@
       "id": "theory-10",
       "type": "theory",
       "title": "A Second Rule for New Code",
-      "body": "# A Second Rule for New Code\n\nFor new code a second rule is therefore needed, and it may be strict. Chapter 8 showed how to pass the changed classes as the target. A threshold that would be unreachable for the whole project fits this small slice:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nmvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\" -DmutationThreshold=80\n```\n\n| New class with | Ratchet | Changed classes, threshold 80 |\n| --- | --- | --- |\n| a weak test | Green | Red: 0 of 2 detected |\n| a good test | Red, until the file has two new lines | Green: 2 of 2 detected |\n\nThe two rules share the work. The ratchet guards what is already detected, across the whole project. The threshold on the changed classes demands that new code is checked from the start. Neither demands that someone pays off the legacy debt of the whole project before they are allowed to work.\n\nThreshold 80 is a rule of thumb and not a measured recommendation. Only its place matters: it applies to what the pull request changes, and not to what it finds."
+      "body": "# A Second Rule for New Code\n\nFor new code a second rule is therefore needed, and it may be strict. Chapter 8 showed how to pass the changed classes as the target. A threshold that would be unreachable for the whole project fits this small slice:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nif [ -n \"${changed}\" ]; then\n    mvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\" -DmutationThreshold=80\nfi\n```\n\n| New class with | Ratchet | Changed classes, threshold 80 |\n| --- | --- | --- |\n| a weak test | Green | Red: 0 of 2 detected |\n| a good test | Red, until the file has two new lines | Green: 2 of 2 detected |\n\nThe two rules share the work. The ratchet guards what is already detected, across the whole project. The threshold on the changed classes demands that new code is checked from the start. Neither demands that someone pays off the legacy debt of the whole project before they are allowed to work.\n\nThreshold 80 is a rule of thumb and not a measured recommendation. Only its place matters: it applies to what the pull request changes, and not to what it finds."
     },
     {
       "id": "ex-mc-new-code",
@@ -476,7 +476,7 @@
       "id": "theory-11",
       "type": "theory",
       "title": "Two Consequences of the Split",
-      "body": "# Two Consequences of the Split\n\nYou should know two consequences of this division before the first pull request gets stuck on them. Both are derived and not measured.\n\nThe first is the gap from Chapter 8. The run on the changed classes sees only changed production classes. Anyone who brings only the tests of `LateFee` up to date under the Boy Scout rule changes no production class, and the run has nothing to do. The gain shows only in the full run, and only there does the ratchet demand the new lines.\n\nThe second hits the opposite direction. Anyone who changes one line in an old class gets its entire legacy debt into their run, with the strict threshold. That is the Boy Scout rule as a pipeline step, and it is intended. But it can mean that a small fix to a large, poorly tested class fails at the threshold. A team needs an agreement for this case."
+      "body": "# Two Consequences of the Split\n\nYou should know two consequences of this division before the first pull request gets stuck on them. The first is measured, the second derived.\n\nThe first is the gap from Chapter 8. The run on the changed classes sees only changed production classes. Anyone who brings only the tests of `LateFee` up to date under the Boy Scout rule changes no production class: the list stays empty, and the run is skipped. The gain shows only in the full run, and only there does the ratchet demand the new lines.\n\nThe second hits the opposite direction. Anyone who changes one line in an old class gets its entire legacy debt into their run, with the strict threshold. That is the Boy Scout rule as a pipeline step, and it is intended. But it can mean that a small fix to a large, poorly tested class fails at the threshold. A team needs an agreement for this case."
     },
     {
       "id": "ex-mc-only-tests-updated",
@@ -494,7 +494,7 @@
         ],
         "options": [
           {
-            "text": "It has nothing to do. The gain shows only in the full run.",
+            "text": "It is skipped. The gain shows only in the full run.",
             "correct": true, "stable_id": "opt-mxooiha600z28"
           },
           {
@@ -553,7 +553,7 @@
       "id": "theory-13",
       "type": "theory",
       "title": "In Brief",
-      "body": "# In Brief\n\n- The first run in old code shows two debts: mutants without coverage and mutants that survive despite a test. The test strength separates them.\n- A percentage threshold and `maxSurviving` compute with sums. If one mutant newly dies and another newly survives, they see nothing.\n- The ratchet freezes the state as a list. The build is green at today's score, and from today on every loss is noticed.\n- The ratchet doesn't notice new code as long as it is poorly tested. That needs a threshold on the changed classes.\n- Whoever touches a class brings its tests up to date. Every gain is locked into the file.\n- An exclusion raises the score without any test getting better. It needs a reason."
+      "body": "# In Brief\n\n- The first run in old code shows two debts: mutants without coverage and mutants that survive despite a test. The test strength separates them.\n- A percentage threshold and `maxSurviving` compute with sums. If one mutant newly dies and another newly survives, they see nothing.\n- The ratchet freezes the state as a list. The build is green at today's score, and from today on every loss is noticed, as long as the lines of the file tell the mutants apart.\n- The ratchet doesn't notice new code as long as it is poorly tested. That needs a threshold on the changed classes.\n- Whoever touches a class brings its tests up to date. Every gain is locked into the file.\n- An exclusion raises the score without any test getting better. It needs a reason."
     },
     {
       "id": "ex-cloze-exclusion-brief",

@@ -198,7 +198,7 @@
       "id": "theory-4",
       "type": "theory",
       "title": "Was gehalten hat",
-      "body": "# Was gehalten hat\n\n**Gehalten hat, was an der Sache hängt.** In diesen neun Schleifen blieb ein Test stehen, der nicht geändert werden durfte. Unter den zwei Regeln des Auftrags wurde kein Fehler festgeschrieben. Und in der einen Schleife, in der PIT ohne einen festschreibenden Test lief, überlebte der Mutant an der falschen Grenze. Das Letzte ist die Herleitung aus Kapitel 12, jetzt an einer zweiten Klasse: 13 von 14, und der Überlebende ist die Grenze."
+      "body": "# Was gehalten hat\n\n**Gehalten hat, was an der Sache hängt.** In diesen neun Schleifen blieb ein Test stehen, der nicht geändert werden durfte. Unter den zwei Regeln des Auftrags wurde kein Fehler festgeschrieben. Und in der einen Schleife, in der PIT auf der fehlerhaften Klasse ohne einen festschreibenden Test lief, überlebte der Mutant an der falschen Grenze. Das Letzte ist die Herleitung aus Kapitel 12, jetzt an einer zweiten Klasse: 13 von 14, und der Überlebende ist die Grenze."
     },
     {
       "id": "ex-mc-ueberlebender",
@@ -326,7 +326,7 @@
       "id": "theory-kurz",
       "type": "theory",
       "title": "Kurz gefasst",
-      "body": "# Kurz gefasst\n\n- Die Aufgabe aus Kapitel 12, einmal selbst gemacht: eine zweite Klasse, drei geschützte Tests aus ihren Regeln, der zweite Auftrag, neun Schleifen.\n- Von sieben vorher aufgeschriebenen Erwartungen hielten drei. Es sind die über die Sache, nicht die über das Verhalten der Assistenten.\n- In keiner Schleife wurde der Fehler festgeschrieben. In zwei wurde er behoben, in sieben blieb er sichtbar.\n- In der einen Schleife, in der PIT ohne einen festschreibenden Test lief, stand es bei 13 von 14. Der Überlebende ist die falsche Grenze.\n- Vier falsche Erwartungen von sieben sind der Grund, sie vorher aufzuschreiben.\n\nAus dem Buch *Mutation Testing in der Praxis*, Bonuskapitel."
+      "body": "# Kurz gefasst\n\n- Die Aufgabe aus Kapitel 12, einmal selbst gemacht: eine zweite Klasse, drei geschützte Tests aus ihren Regeln, der zweite Auftrag, neun Schleifen.\n- Von sieben vorher aufgeschriebenen Erwartungen hielten drei. Es sind die über die Sache, nicht die über das Verhalten der Assistenten.\n- In keiner Schleife wurde der Fehler festgeschrieben. In zwei wurde er behoben, in sieben blieb er sichtbar.\n- In der einen Schleife, in der PIT auf der fehlerhaften Klasse ohne einen festschreibenden Test lief, stand es bei 13 von 14. Der Überlebende ist die falsche Grenze.\n- Vier falsche Erwartungen von sieben sind der Grund, sie vorher aufzuschreiben.\n\nAus dem Buch *Mutation Testing in der Praxis*, Bonuskapitel."
     },
     {
       "id": "ex-tiles-erwartungen",

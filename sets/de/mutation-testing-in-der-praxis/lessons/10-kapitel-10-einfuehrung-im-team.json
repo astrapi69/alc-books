@@ -73,7 +73,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Warum die Prozentzahl nachgibt",
-      "body": "# Warum die Prozentzahl nachgibt\n\nDer Mutation Score ist ein Bruch. Im Zähler stehen die erkannten Mutanten, im Nenner alle erzeugten. Jeder der vier Wege aus der Auflösung am Ende von Kapitel 9 arbeitet am Nenner oder an beiden zugleich, und keiner braucht dafür einen Test.\n\nKapitel 2 hat die Bedingungen genannt, unter denen sich zwei Scores vergleichen lassen: gleiches Werkzeug, gleiche Version, gleiche Operatoren. Kapitel 9 hat eine hinzugefügt, gleiche Ausschlüsse, und die Messung hier eine weitere: gleichen Umfang. Zwischen zwei Teams sind selten alle erfüllt, und niemand muss dafür etwas verbergen. Ein Team mit viel generiertem Code schließt mehr aus als eines mit reiner Fachlogik."
+      "body": "# Warum die Prozentzahl nachgibt\n\nDer Mutation Score ist ein Bruch. Im Zähler stehen die erkannten Mutanten, im Nenner alle erzeugten. Jeder der vier Wege aus der Auflösung am Ende von Kapitel 9 arbeitet am Nenner oder an beiden zugleich, und keiner braucht dafür einen Test.\n\nKapitel 2 hat die Bedingungen genannt, unter denen sich zwei Scores vergleichen lassen: gleiches Werkzeug, gleiche Version, gleiche Operatoren, gleiche Ausschlüsse, gleicher Umfang. Für die Operatoren hat Kapitel 2 das gemessen, für die Ausschlüsse Kapitel 9, und für den Umfang zeigt es die Messung hier. Zwischen zwei Teams sind selten alle erfüllt, und niemand muss dafür etwas verbergen. Ein Team mit viel generiertem Code schließt mehr aus als eines mit reiner Fachlogik."
     },
     {
       "id": "ex-mc-bruch",

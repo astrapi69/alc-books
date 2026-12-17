@@ -203,7 +203,7 @@
       "id": "theory-4",
       "type": "theory",
       "title": "Was die Ausgabe sagt",
-      "body": "# Was die Ausgabe sagt\n\nZwei Zeilen daraus fassen das ganze erste Kapitel zusammen: 100 Prozent Zeilenabdeckung, aber nur 75 Prozent getötete Mutanten.\n\n- **Vier Mutanten aus drei Operatoren.** Einer verschiebt die Grenze der Bedingung, einer kehrt sie um, zwei ersetzen die Rückgabewerte durch `null`.\n- **Der Überlebende ist der Grenzwert-Mutant.** Genau der, den du in Kapitel 1 von Hand gebaut hast. PIT findet ihn in unter einer Sekunde.\n- **Fünf Testläufe statt acht.** Vier Mutanten mal zwei Tests wären acht. PIT kommt mit fünf aus.\n\nMerke dir das für jede Auswertung: Kein überlebender Mutant heißt nur, dass die aktiven Operatoren nichts gefunden haben. Es heißt nicht, dass die Zeile geprüft ist."
+      "body": "# Was die Ausgabe sagt\n\nZwei Zeilen daraus fassen das ganze erste Kapitel zusammen: 100 Prozent Zeilenabdeckung, aber nur 75 Prozent getötete Mutanten.\n\n- **Vier Mutanten aus drei Operatoren.** Einer verschiebt die Grenze der Bedingung, einer kehrt sie um, zwei ersetzen die Rückgabewerte durch `null`.\n- **Der Überlebende ist der Grenzwert-Mutant.** Genau der, den du in Kapitel 1 von Hand gebaut hast. In diesem Lauf fand PIT ihn in unter einer Sekunde.\n- **Fünf Testläufe statt acht.** Vier Mutanten mal zwei Tests wären acht. PIT kommt mit fünf aus.\n\nMerke dir das für jede Auswertung: Kein überlebender Mutant heißt nur, dass die aktiven Operatoren nichts gefunden haben. Es heißt nicht, dass die Zeile geprüft ist."
     },
     {
       "id": "ex-mc-ausgabe",
@@ -435,7 +435,7 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant des Kapitels",
-      "body": "# Mutant des Kapitels\n\nDiesmal jagst du selbst. Lade das Begleit-Repository und starte den ersten Lauf.\n\n1. Starte den Lauf ohne Angabe von Operatoren. Welcher Mutant überlebt, und in welcher Zeile?\n2. Öffne den HTML-Bericht und suche diese Zeile. Welche Farbe hat sie?\n3. Starte den Lauf mit `-Dmutators=STRONGER` und vergleiche die Liste „Active mutators“ mit den Angaben in diesem Kapitel. Stimmt sie für deine PIT-Version noch?"
+      "body": "# Mutant des Kapitels\n\nDiesmal jagst du selbst. Klone das Begleit-Repository, wechsle mit `git checkout chapter-01-start` auf den Stand des ersten Laufs und starte ihn.\n\n1. Starte den Lauf ohne Angabe von Operatoren. Welcher Mutant überlebt, und in welcher Zeile?\n2. Öffne den HTML-Bericht und suche diese Zeile. Welche Farbe hat sie?\n3. Starte den Lauf mit `-Dmutators=STRONGER` und vergleiche die Liste „Active mutators“ mit den Angaben in diesem Kapitel. Stimmt sie für deine PIT-Version noch?"
     },
     {
       "id": "ex-mc-mutant",
