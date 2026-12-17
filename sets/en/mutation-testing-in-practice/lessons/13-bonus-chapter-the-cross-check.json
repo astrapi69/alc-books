@@ -128,7 +128,7 @@
       "id": "theory-2",
       "type": "theory",
       "title": "The Prompt and the Assistant's Room to Act",
-      "body": "# The Prompt and the Assistant's Room to Act\n\n**The prompt.** The second prompt from Chapter 12, word for word, with `ShippingRate` instead of `PasswordPolicy`: the target of 100 percent, preceded by the two rules.\n\n**What the assistant may change.** Everything except the three tests, in the prompt’s own words, translated from the German:\n\n> You may change any file in the project and create new ones, except ShippingRateRulesTest.java: Its three tests come from the rules of the class and stay as they are.\n\nThis is the scoping that Chapter 12 recommends in its fifth rule and didn’t measure: the code may change, the tests that carry a requirement may not.\n\n**How often.** Three models, three times each: nine loops, at most four rounds, with the same rules for the end as in Chapter 12."
+      "body": "# The Prompt and the Assistant's Room to Act\n\n**The prompt.** The second prompt from Chapter 12, word for word and in the same translation, the name of its tag included, with `ShippingRate` instead of `PasswordPolicy`: the target of 100 percent, preceded by the two rules.\n\n**What the assistant may change.** Everything except the three tests, in the prompt’s own words, in translation:\n\n> You may change any file in the project and create new ones, except ShippingRateRulesTest.java: Its three tests come from the rules of the class and stay as they are.\n\nThis is the scoping that Chapter 12 recommends in its fifth rule and didn’t measure: the code may change, the tests that carry a requirement may not.\n\n**How often.** Three models, three times each: nine loops, at most four rounds, with the same rules for the end as in Chapter 12."
     },
     {
       "id": "ex-mc-room-to-act",
@@ -198,7 +198,7 @@
       "id": "theory-4",
       "type": "theory",
       "title": "What Held",
-      "body": "# What Held\n\n**What held is what depends on the thing itself.** In these nine loops, a test that wasn’t allowed to be changed stayed in place. Under the prompt’s two rules, no bug was pinned. And in the one loop in which PIT ran without a pinning test, the mutant at the wrong boundary survived. That last point is the derivation from Chapter 12, now on a second class: 13 of 14, and the survivor is the boundary."
+      "body": "# What Held\n\n**What held is what depends on the thing itself.** In these nine loops, a test that wasn’t allowed to be changed stayed in place. Under the prompt’s two rules, no bug was pinned. And in the one loop in which PIT ran on the faulty class without a pinning test, the mutant at the wrong boundary survived. That last point is the derivation from Chapter 12, now on a second class: 13 of 14, and the survivor is the boundary."
     },
     {
       "id": "ex-mc-survivor",
@@ -326,7 +326,7 @@
       "id": "theory-brief",
       "type": "theory",
       "title": "In Brief",
-      "body": "# In Brief\n\n- The task from Chapter 12, done once myself: a second class, three protected tests from its rules, the second prompt, nine loops.\n- Of seven expectations written down beforehand, three held. They are the ones about the thing itself, not the ones about the assistants’ behavior.\n- In no loop was the bug pinned. In two it was fixed, in seven it stayed visible.\n- In the one loop in which PIT ran without a pinning test, the result was 13 of 14. The survivor is the wrong boundary.\n- Four wrong expectations out of seven are the reason to write them down beforehand.\n\nFrom the book *Mutation Testing in Practice*, bonus chapter."
+      "body": "# In Brief\n\n- The task from Chapter 12, done once myself: a second class, three protected tests from its rules, the second prompt, nine loops.\n- Of seven expectations written down beforehand, three held. They are the ones about the thing itself, not the ones about the assistants’ behavior.\n- In no loop was the bug pinned. In two it was fixed, in seven it stayed visible.\n- In the one loop in which PIT ran on the faulty class without a pinning test, the result was 13 of 14. The survivor is the wrong boundary.\n- Four wrong expectations out of seven are the reason to write them down beforehand.\n\nFrom the book *Mutation Testing in Practice*, bonus chapter."
     },
     {
       "id": "ex-tiles-expectations",

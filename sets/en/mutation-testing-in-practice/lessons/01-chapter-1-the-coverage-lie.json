@@ -328,7 +328,7 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant of the Chapter",
-      "body": "# Mutant of the Chapter\n\nIn the `DiscountCalculator`, the condition is replaced by `true`:\n\n```java\nif (true) {\n    return orderValue.multiply(RATE);\n}\n```\n\nThe chapter's two tests:\n\n- `grantsDiscountForLargeOrders`: 200 euros, expects a 20-euro discount.\n- `grantsNoDiscountForSmallOrders`: 50 euros, expects no discount."
+      "body": "# Mutant of the Chapter\n\nIn the `DiscountCalculator`, the condition is replaced by `true`:\n\n```java\nif (true) {\n    return orderValue.multiply(RATE);\n}\n```\n\nThe two tests from the opening example:\n\n- `grantsDiscountForLargeOrders`: 200 euros, expects a 20-euro discount.\n- `grantsNoDiscountForSmallOrders`: 50 euros, expects no discount."
     },
     {
       "id": "ex-mc-mutant",

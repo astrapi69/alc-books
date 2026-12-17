@@ -169,7 +169,7 @@
       "id": "theory-3",
       "type": "theory",
       "title": "The First Run",
-      "body": "# The First Run\n\nThe code still contains the error from Chapter 1, and there are only the two original tests. On the console, the run ends with this summary:\n\n```text\n- Mutators\n> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator\n>> Generated 1 Killed 0 (0%)\n> KILLED 0 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0\n> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator\n>> Generated 2 Killed 2 (100%)\n> KILLED 2 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0\n> org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator\n>> Generated 1 Killed 1 (100%)\n> KILLED 1 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0\n\n- Statistics\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> 2 tests examined\n>> Generated 4 mutations Killed 3 (75%)\n>> Mutations with no coverage 0. Test strength 75%\n>> Ran 5 tests (1.25 tests per mutation)\n```\n\nThe output comes from a real run of November 28, 2026 and is shortened: it leaves out the lines of the other states, which are all zero here, and the block with the times."
+      "body": "# The First Run\n\nThe code still contains the error from Chapter 1, and there are only the two original tests. On the console, the run ends with this summary:\n\n```text\n- Mutators\n> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator\n>> Generated 1 Killed 0 (0%)\n> KILLED 0 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0\n> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator\n>> Generated 2 Killed 2 (100%)\n> KILLED 2 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0\n> org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator\n>> Generated 1 Killed 1 (100%)\n> KILLED 1 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0\n\n- Statistics\n>> Line Coverage (for mutated classes only): 6/6 (100%)\n>> 2 tests examined\n>> Generated 4 mutations Killed 3 (75%)\n>> Mutations with no coverage 0. Test strength 75%\n>> Ran 5 tests (1.25 tests per mutation)\n```\n\nThe output comes from a real run of November 28, 2026, and is shortened: it leaves out the lines of the other states, which are all zero here, and the block with the times."
     },
     {
       "id": "ex-mc-summary",
@@ -203,7 +203,7 @@
       "id": "theory-4",
       "type": "theory",
       "title": "What the Output Says",
-      "body": "# What the Output Says\n\nTwo lines of it sum up the whole first chapter: 100 percent line coverage, but only 75 percent killed mutants.\n\n- **Four mutants from three operators.** One shifts the boundary of the condition, one negates it, two replace the return values with `null`.\n- **The survivor is the boundary mutant.** Exactly the one you built by hand in Chapter 1. PIT finds it in under a second.\n- **Five test runs instead of eight.** Four mutants times two tests would be eight. PIT gets by with five.\n\nRemember this whenever you evaluate a result: no surviving mutant only means that the active operators found nothing. It does not mean that the line is checked."
+      "body": "# What the Output Says\n\nTwo lines of it sum up the whole first chapter: 100 percent line coverage, but only 75 percent killed mutants.\n\n- **Four mutants from three operators.** One shifts the boundary of the condition, one negates it, two replace the return values with `null`.\n- **The survivor is the boundary mutant.** Exactly the one you built by hand in Chapter 1. In this run, PIT found it in under a second.\n- **Five test runs instead of eight.** Four mutants times two tests would be eight. PIT gets by with five.\n\nRemember this whenever you evaluate a result: no surviving mutant only means that the active operators found nothing. It does not mean that the line is checked."
     },
     {
       "id": "ex-mc-output",
@@ -462,7 +462,7 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant of the Chapter",
-      "body": "# Mutant of the Chapter\n\nThis time you hunt yourself. Download the companion repository and start the first run.\n\n1. Start the run without specifying operators. Which mutant survives, and in which line?\n2. Open the HTML report and find this line. What color is it?\n3. Start the run with `-Dmutators=STRONGER` and compare the list “Active mutators” with the statements in this chapter. Is it still correct for your PIT version?"
+      "body": "# Mutant of the Chapter\n\nThis time, you do the hunting yourself. Clone the companion repository, switch to the state of the first run with `git checkout chapter-01-start`, and start it.\n\n1. Start the run without specifying operators. Which mutant survives, and in which line?\n2. Open the HTML report and find this line. What color is it?\n3. Start the run with `-Dmutators=STRONGER` and compare the list “Active mutators” with the statements in this chapter. Is it still correct for your PIT version?"
     },
     {
       "id": "ex-mc-mutant",

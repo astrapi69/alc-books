@@ -109,7 +109,7 @@
       "id": "theory-2",
       "type": "theory",
       "title": "The Colors in the Class View",
-      "body": "# The Colors in the Class View\n\nIn the class view, every line is colored:\n\n| Color | Meaning |\n| --- | --- |\n| Light green | The line is executed by tests |\n| Dark green | The mutants of this line were killed |\n| Light pink | The line is executed by no test |\n| Dark pink | At least one mutant of this line survived |\n\nDark pink is the color you are looking for. It marks code that your tests execute without checking it."
+      "body": "# The Colors in the Class View\n\nIn the class view, every line is colored:\n\n| Color | Meaning |\n| --- | --- |\n| Light green | The line is executed by tests |\n| Dark green | The mutants of this line were killed |\n| Light pink | The line is executed by no test |\n| Dark pink | At least one mutant of this line was not detected: it survived, or no test executes the line |\n\nDark pink is the color you are looking for. On a light green background, it marks code that your tests execute without checking it. On a light pink background, it marks code with mutants that no test executes."
     },
     {
       "id": "ex-cloze-dark-pink",
@@ -124,7 +124,7 @@
         "card_ids": [
           "test-strength"
         ],
-        "sentence": "Dark pink is the color you are looking for. It marks code that your tests ___ without checking it.",
+        "sentence": "Dark pink is the color you are looking for. On a light green background, it marks code that your tests ___ without checking it.",
         "blanks": [
           {
             "accept": [
@@ -150,7 +150,7 @@
         "id": "ex-mc-colors",
         "stable_id": "ex-mxach1ic0bvwt",
         "type": "multiple_choice",
-        "prompt": "Which color in the PIT report means that at least one mutant of the line survived?",
+        "prompt": "Which color in the PIT report means that at least one mutant of the line was not detected?",
         "card_ids": [
           "mutation-coverage"
         ],
@@ -436,7 +436,7 @@
       "id": "theory-solution",
       "type": "theory",
       "title": "The Solution",
-      "body": "# The Solution\n\nAfter the correction, all mutants are dead. Measured: 4 of 4 without any operators specified, 5 of 5 with the group `STRONGER`.\n\nExactly one data row kills the boundary mutant, namely `100, 10.00`. The mutant turns `>= 0` back into `> 0` and gives no discount at 100 euros. The test expects 10 euros. Red. The XML report confirms it: as the killing test, it names the second call of the parameterized test, that is, the row with 100.\n\nThe third question has an uncomfortable answer: Of the four data rows, only this one is needed. The other three kill no mutant that the two original tests don't already kill. Measured: Without the row with 100, the boundary mutant survives, and three of four mutants are killed. Without any one of the other three rows, it stays at four of four.\n\nAre the three rows therefore superfluous? No. The row `99.99, 0` pins the other side of the boundary. It protects against an error that no standard operator reproduces: that someone changes the threshold value itself.\n\nFrom this follows the most important limitation of Chapter 6. Mutation testing reliably shows you which tests are missing. It does not reliably show you which tests you may delete.\n\nFrom the book *Mutation Testing in Practice*, Chapter 5 and the start of Chapter 6."
+      "body": "# The Solution\n\nAfter the correction, all mutants are dead. Measured: 4 of 4 without any operators specified, 5 of 5 with the group `STRONGER`.\n\nExactly one data row kills the boundary mutant, namely `100, 10.00`. The mutant turns `>= 0` back into `> 0` and gives no discount at 100 euros. The test expects 10 euros. Red. The XML report confirms it: as the killing test, it names the second call of the parameterized test, that is, the row with 100.\n\nThe third question has an uncomfortable answer: Of the four data rows, only this one is needed. The other three kill no mutant that the two original tests don't already kill. Measured: Without the row with 100, the boundary mutant survives, and three of four mutants are killed. Without any one of the other three rows, it stays at four of four.\n\nAre the three rows therefore superfluous? No. The row `99.99, 0` pins the other side of the boundary. It protects against an error that no standard operator reproduces: that someone changes the threshold value itself.\n\nFrom this follows the most important limitation of Chapter 6. A survivor shows you where a check is missing. A run without survivors does not show you which tests you may delete.\n\nFrom the book *Mutation Testing in Practice*, Chapter 5 and the start of Chapter 6."
     }
   ]
 }
