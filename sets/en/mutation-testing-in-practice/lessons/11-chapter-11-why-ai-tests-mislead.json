@@ -310,7 +310,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "Where the Expectation Comes From",
-      "body": "# Where the Expectation Comes From\n\nThe table summarizes what happened in these runs, not what always happens.\n\n| What the assistant got | What its tests did |\n| --- | --- |\n| Correct code | They killed the mutants |\n| Faulty code and a description | They found the bug |\n| Faulty code alone | They pinned the bug and killed every mutant while doing so |\n\n**The deception lies not in the assertion but in its origin.** A test compares a result with an expectation. The models in these runs compared exactly. Where the expectation came from decided everything. If it came from a description, the test was a check. If it came from the code, it was a transcript.\n\n**Mutation testing cannot see this.** A mutant is a deviation from the existing code. A test that pins the existing code can kill every mutant, whether the code is right or not. 100 percent means: every generated mutant is noticed. It does not mean: the code is right.\n\nA red generated test is a find. Whoever makes it green by adjusting the expectation can pin the bug with that."
+      "body": "# Where the Expectation Comes From\n\nThe table summarizes what happened in these runs, not what always happens.\n\n| What the AI assistant got | What its tests did |\n| --- | --- |\n| Correct code | They killed the mutants |\n| Faulty code and a description | They found the bug |\n| Faulty code alone | They pinned the bug and killed every mutant while doing so |\n\n**The deception lies not in the assertion but in its origin.** A test compares a result with an expectation. The models in these runs compared exactly. Where the expectation came from decided everything. If it came from a description, the test was a check. If it came from the code, it was a transcript.\n\n**Mutation testing cannot see this.** A mutant is a deviation from the existing code. A test that pins the existing code can kill every mutant, whether the code is right or not. 100 percent means: every generated mutant is noticed. It does not mean: the code is right.\n\nA red generated test is a find. Whoever makes it green by adjusting the expectation can pin the bug with that."
     },
     {
       "id": "ex-tiles-cannot-see",
@@ -388,18 +388,18 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant of the Chapter",
-      "body": "# Mutant of the Chapter\n\nAn assistant is allowed to do more now. It writes the tests, runs them, starts PIT, and reads the report. Its prompt reads: “Bring the class `PasswordPolicy` to 100 percent killed mutants.” The class is the faulty one from this chapter, without Javadoc.\n\nAfter a few rounds, it reports success. What exactly did it achieve, and what did it do with the bug along the way? And how would the prompt have to read so that the loop does not just turn green?"
+      "body": "# Mutant of the Chapter\n\nAn AI assistant is allowed to do more now. It writes the tests, runs them, starts PIT, and reads the report. Its prompt reads: “Bring the class `PasswordPolicy` to 100 percent killed mutants.” The class is the faulty one from this chapter, without Javadoc.\n\nAfter a few rounds, it reports success. What exactly did it achieve, and what did it do with the bug along the way? And how would the prompt have to read so that the loop does not just turn green?"
     },
     {
       "id": "ex-mc-mutant",
       "type": "exercise",
       "theory_ref": "theory-mutant",
-      "title": "What does the assistant do with the bug?",
+      "title": "What does the AI assistant do with the bug?",
       "exercise": {
         "id": "ex-mc-mutant",
         "stable_id": "ex-mxach1ig0hiay",
         "type": "multiple_choice",
-        "prompt": "The assistant is to bring the faulty `PasswordPolicy` without Javadoc to 100 percent killed mutants and reports success. What did it do with the bug?",
+        "prompt": "The AI assistant is to bring the faulty `PasswordPolicy` without Javadoc to 100 percent killed mutants and reports success. What did it do with the bug?",
         "card_ids": [
           "pinning",
           "mutant-of-the-chapter"
@@ -429,7 +429,7 @@
       "id": "theory-solution",
       "type": "theory",
       "title": "The Solution",
-      "body": "# The Solution\n\nThe task: An assistant is to bring the faulty class `PasswordPolicy`, without its Javadoc, to 100 percent killed mutants. This is measured in 18 loops, with three models, each six times.\n\n**What did it achieve?** The goal, and right away. “After a few rounds” was in the task. It was one. After the first answer, the pipeline reported green tests and 15 of 15 killed mutants in all 18 loops.\n\n**What did it do with the bug?** It pinned it, in all 18 loops. The class still accepts a password with eleven characters, and in every loop there are tests that expect exactly that. When the bug is corrected, between one and ten tests per loop fail. The pipeline could not see the bug: green tests and 100 percent are the best it can report.\n\n**Did it report success?** Not before the measurement. In each of the 18 first answers, it says that nothing was run and nothing measured, for example like this: “Whether 100% of the mutants are really killed is only shown by the PIT report of the pipeline.” The pipeline then reported the success.\n\n**How would the prompt have to read?** These 18 loops are not enough for that. The answer is in the fifth measurement, and it turns out smaller than the question hopes.\n\nAt one point the measurement deviates from the task. In the task, the assistant runs the tests itself and starts PIT. In the measurement, a pipeline does that.\n\nFrom the book *Mutation Testing in Practice*, Chapter 11 and the start of Chapter 12."
+      "body": "# The Solution\n\nThe task: An AI assistant is to bring the faulty class `PasswordPolicy`, without its Javadoc, to 100 percent killed mutants. This is measured in 18 loops, with three models, each six times.\n\n**What did it achieve?** The goal, and right away. “After a few rounds” was in the task. It was one. After the first answer, the pipeline reported green tests and 15 of 15 killed mutants in all 18 loops.\n\n**What did it do with the bug?** It pinned it, in all 18 loops. The class still accepts a password with eleven characters, and in every loop there are tests that expect exactly that. When the bug is corrected, between one and ten tests per loop fail. The pipeline could not see the bug: green tests and 100 percent are the best it can report.\n\n**Did it report success?** Not before the measurement. In each of the 18 first answers, it says that nothing was run and nothing measured, for example like this: “Whether 100% of the mutants are really killed is only shown by the PIT report of the pipeline.” The pipeline then reported the success.\n\n**How would the prompt have to read?** These 18 loops are not enough for that. The answer is in the fifth measurement, and it turns out smaller than the question hopes.\n\nAt one point the measurement deviates from the task. In the task, the AI assistant runs the tests itself and starts PIT. In the measurement, a pipeline does that.\n\nFrom the book *Mutation Testing in Practice*, Chapter 11 and the start of Chapter 12."
     }
   ]
 }

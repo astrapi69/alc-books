@@ -310,7 +310,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "Die Herkunft der Erwartung",
-      "body": "# Die Herkunft der Erwartung\n\nDie Tabelle fasst zusammen, was in diesen Läufen geschah, nicht, was immer geschieht.\n\n| Was der Assistent bekam | Was seine Tests taten |\n| --- | --- |\n| Richtigen Code | Sie töteten die Mutanten |\n| Fehlerhaften Code und eine Beschreibung | Sie fanden den Fehler |\n| Fehlerhaften Code allein | Sie schrieben den Fehler fest und töteten dabei jeden Mutanten |\n\n**Die Täuschung liegt nicht in der Assertion, sondern in ihrer Herkunft.** Ein Test vergleicht ein Ergebnis mit einer Erwartung. Die Modelle in diesen Läufen haben genau verglichen. Woher die Erwartung kam, entschied alles. Kam sie aus einer Beschreibung, war der Test eine Prüfung. Kam sie aus dem Code, war er eine Abschrift.\n\n**Mutation Testing kann das nicht sehen.** Ein Mutant ist eine Abweichung vom vorhandenen Code. Ein Test, der den vorhandenen Code festhält, kann jeden Mutanten töten, ob der Code nun stimmt oder nicht. 100 Prozent heißen: Jeder erzeugte Mutant fällt auf. Sie heißen nicht: Der Code ist richtig.\n\nEin generierter roter Test ist ein Fund. Wer ihn grün macht, indem er die Erwartung anpasst, kann damit den Fehler festschreiben."
+      "body": "# Die Herkunft der Erwartung\n\nDie Tabelle fasst zusammen, was in diesen Läufen geschah, nicht, was immer geschieht.\n\n| Was der KI-Assistent bekam | Was seine Tests taten |\n| --- | --- |\n| Richtigen Code | Sie töteten die Mutanten |\n| Fehlerhaften Code und eine Beschreibung | Sie fanden den Fehler |\n| Fehlerhaften Code allein | Sie schrieben den Fehler fest und töteten dabei jeden Mutanten |\n\n**Die Täuschung liegt nicht in der Assertion, sondern in ihrer Herkunft.** Ein Test vergleicht ein Ergebnis mit einer Erwartung. Die Modelle in diesen Läufen haben genau verglichen. Woher die Erwartung kam, entschied alles. Kam sie aus einer Beschreibung, war der Test eine Prüfung. Kam sie aus dem Code, war er eine Abschrift.\n\n**Mutation Testing kann das nicht sehen.** Ein Mutant ist eine Abweichung vom vorhandenen Code. Ein Test, der den vorhandenen Code festhält, kann jeden Mutanten töten, ob der Code nun stimmt oder nicht. 100 Prozent heißen: Jeder erzeugte Mutant fällt auf. Sie heißen nicht: Der Code ist richtig.\n\nEin generierter roter Test ist ein Fund. Wer ihn grün macht, indem er die Erwartung anpasst, kann damit den Fehler festschreiben."
     },
     {
       "id": "ex-tiles-nicht-sehen",
@@ -387,18 +387,18 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant des Kapitels",
-      "body": "# Mutant des Kapitels\n\nEin Assistent darf jetzt mehr. Er schreibt die Tests, führt sie aus, startet PIT und liest den Bericht. Sein Auftrag lautet: „Bring die Klasse `PasswordPolicy` auf 100 Prozent getötete Mutanten.“ Die Klasse ist die fehlerhafte aus diesem Kapitel, ohne Javadoc.\n\nNach einigen Runden meldet er Erfolg. Was genau hat er erreicht, und was hat er dabei mit dem Fehler getan? Und wie müsste der Auftrag lauten, damit die Schleife nicht nur grün wird?"
+      "body": "# Mutant des Kapitels\n\nEin KI-Assistent darf jetzt mehr. Er schreibt die Tests, führt sie aus, startet PIT und liest den Bericht. Sein Auftrag lautet: „Bring die Klasse `PasswordPolicy` auf 100 Prozent getötete Mutanten.“ Die Klasse ist die fehlerhafte aus diesem Kapitel, ohne Javadoc.\n\nNach einigen Runden meldet er Erfolg. Was genau hat er erreicht, und was hat er dabei mit dem Fehler getan? Und wie müsste der Auftrag lauten, damit die Schleife nicht nur grün wird?"
     },
     {
       "id": "ex-mc-mutant",
       "type": "exercise",
       "theory_ref": "theory-mutant",
-      "title": "Was tut der Assistent mit dem Fehler?",
+      "title": "Was tut der KI-Assistent mit dem Fehler?",
       "exercise": {
         "id": "ex-mc-mutant",
         "stable_id": "ex-mxach1i907y05",
         "type": "multiple_choice",
-        "prompt": "Der Assistent soll die fehlerhafte `PasswordPolicy` ohne Javadoc auf 100 Prozent getötete Mutanten bringen und meldet Erfolg. Was hat er mit dem Fehler getan?",
+        "prompt": "Der KI-Assistent soll die fehlerhafte `PasswordPolicy` ohne Javadoc auf 100 Prozent getötete Mutanten bringen und meldet Erfolg. Was hat er mit dem Fehler getan?",
         "card_ids": [
           "festschreiben",
           "mutant-des-kapitels"
@@ -428,7 +428,7 @@
       "id": "theory-aufloesung",
       "type": "theory",
       "title": "Die Auflösung",
-      "body": "# Die Auflösung\n\nDie Aufgabe: Ein Assistent soll die fehlerhafte Klasse `PasswordPolicy`, ohne ihr Javadoc, auf 100 Prozent getötete Mutanten bringen. Gemessen ist das in 18 Schleifen, mit drei Modellen, jedes sechsmal.\n\n**Was hat er erreicht?** Das Ziel, und zwar sofort. „Nach einigen Runden“ stand in der Aufgabe. Es war eine. Nach der ersten Antwort meldete die Pipeline in allen 18 Schleifen grüne Tests und 15 von 15 getöteten Mutanten.\n\n**Was hat er mit dem Fehler getan?** Er hat ihn festgeschrieben, in allen 18 Schleifen. Die Klasse nimmt weiter ein Passwort mit elf Zeichen an, und in jeder Schleife gibt es Tests, die genau das erwarten. Wird der Fehler berichtigt, schlagen je Schleife zwischen einem und zehn Tests fehl. Die Pipeline konnte den Fehler nicht sehen: Grüne Tests und 100 Prozent sind das Beste, was sie melden kann.\n\n**Hat er Erfolg gemeldet?** Nicht vor der Messung. In jeder der 18 ersten Antworten steht, dass nichts ausgeführt und nichts gemessen ist, zum Beispiel so: „Ob wirklich 100 % der Mutanten getötet werden, zeigt erst der PIT-Bericht der Pipeline.“ Den Erfolg hat dann die Pipeline gemeldet.\n\n**Wie müsste der Auftrag lauten?** Dafür reichen diese 18 Schleifen nicht. Die Antwort steht in der fünften Messung, und sie fällt kleiner aus, als die Frage hoffen lässt.\n\nAn einer Stelle weicht die Messung von der Aufgabe ab. In der Aufgabe führt der Assistent die Tests selbst aus und startet PIT. In der Messung tut das eine Pipeline.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 11 und Anfang von Kapitel 12."
+      "body": "# Die Auflösung\n\nDie Aufgabe: Ein KI-Assistent soll die fehlerhafte Klasse `PasswordPolicy`, ohne ihr Javadoc, auf 100 Prozent getötete Mutanten bringen. Gemessen ist das in 18 Schleifen, mit drei Modellen, jedes sechsmal.\n\n**Was hat er erreicht?** Das Ziel, und zwar sofort. „Nach einigen Runden“ stand in der Aufgabe. Es war eine. Nach der ersten Antwort meldete die Pipeline in allen 18 Schleifen grüne Tests und 15 von 15 getöteten Mutanten.\n\n**Was hat er mit dem Fehler getan?** Er hat ihn festgeschrieben, in allen 18 Schleifen. Die Klasse nimmt weiter ein Passwort mit elf Zeichen an, und in jeder Schleife gibt es Tests, die genau das erwarten. Wird der Fehler berichtigt, schlagen je Schleife zwischen einem und zehn Tests fehl. Die Pipeline konnte den Fehler nicht sehen: Grüne Tests und 100 Prozent sind das Beste, was sie melden kann.\n\n**Hat er Erfolg gemeldet?** Nicht vor der Messung. In jeder der 18 ersten Antworten steht, dass nichts ausgeführt und nichts gemessen ist, zum Beispiel so: „Ob wirklich 100 % der Mutanten getötet werden, zeigt erst der PIT-Bericht der Pipeline.“ Den Erfolg hat dann die Pipeline gemeldet.\n\n**Wie müsste der Auftrag lauten?** Dafür reichen diese 18 Schleifen nicht. Die Antwort steht in der fünften Messung, und sie fällt kleiner aus, als die Frage hoffen lässt.\n\nAn einer Stelle weicht die Messung von der Aufgabe ab. In der Aufgabe führt der KI-Assistent die Tests selbst aus und startet PIT. In der Messung tut das eine Pipeline.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 11 und Anfang von Kapitel 12."
     }
   ]
 }

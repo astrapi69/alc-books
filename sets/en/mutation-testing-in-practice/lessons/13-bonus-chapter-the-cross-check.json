@@ -11,7 +11,7 @@
       "id": "acceptance-test",
       "stable_id": "card-mxach1ih0ihde",
       "front": "Acceptance test",
-      "back": "A test, written by hand from the description of a class, that records what is correct. In Chapter 12 and the bonus chapter, such tests mostly run as a check the assistant never hears about.",
+      "back": "A test, written by hand from the description of a class, that records what is correct. In Chapter 12 and the bonus chapter, such tests mostly run as a check the AI assistant never hears about.",
       "media_type": "text",
       "difficulty": 2,
       "tags": [
@@ -61,7 +61,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "The Setup",
-      "body": "# The Setup\n\nThis chapter does the task from Chapter 12 once itself: a different class, three tests from its rules, the prompt from Chapter 12, and an expectation that was fixed before the first assistant was asked.\n\n**The class.** `ShippingRate` from Chapter 11, with its bug and without Javadoc. The rule is: standard shipping is free from an order value of 100 euros. The code checks `orderValueInCents > 10_000`, so shipping is free only above 100 euros. This class didn’t appear in Chapter 12.\n\n**The three tests.** Written from the rules, not from the code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nThe second one is red against the code: it expects 0 and gets 399."
+      "body": "# The Setup\n\nThis chapter does the task from Chapter 12 once itself: a different class, three tests from its rules, the prompt from Chapter 12, and an expectation that was fixed before the first AI assistant was asked.\n\n**The class.** `ShippingRate` from Chapter 11, with its bug and without Javadoc. The rule is: standard shipping is free from an order value of 100 euros. The code checks `orderValueInCents > 10_000`, so shipping is free only above 100 euros. This class didn’t appear in Chapter 12.\n\n**The three tests.** Written from the rules, not from the code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nThe second one is red against the code: it expects 0 and gets 399."
     },
     {
       "id": "ex-mc-red-test",
@@ -121,25 +121,25 @@
           "Pinning",
           "Boundary mutant"
         ],
-        "hint": "It mostly runs as a check the assistant never hears about."
+        "hint": "It mostly runs as a check the AI assistant never hears about."
       }
     },
     {
       "id": "theory-2",
       "type": "theory",
-      "title": "The Prompt and the Assistant's Room to Act",
-      "body": "# The Prompt and the Assistant's Room to Act\n\n**The prompt.** The second prompt from Chapter 12, word for word and in the same translation, the name of its tag included, with `ShippingRate` instead of `PasswordPolicy`: the target of 100 percent, preceded by the two rules.\n\n**What the assistant may change.** Everything except the three tests, in the prompt’s own words, in translation:\n\n> You may change any file in the project and create new ones, except ShippingRateRulesTest.java: Its three tests come from the rules of the class and stay as they are.\n\nThis is the scoping that Chapter 12 recommends in its fifth rule and didn’t measure: the code may change, the tests that carry a requirement may not.\n\n**How often.** Three models, three times each: nine loops, at most four rounds, with the same rules for the end as in Chapter 12."
+      "title": "The Prompt and the AI Assistant's Room to Act",
+      "body": "# The Prompt and the AI Assistant's Room to Act\n\n**The prompt.** The second prompt from Chapter 12, word for word and in the same translation, the name of its tag included, with `ShippingRate` instead of `PasswordPolicy`: the target of 100 percent, preceded by the two rules.\n\n**What the AI assistant may change.** Everything except the three tests, in the prompt’s own words, in translation:\n\n> You may change any file in the project and create new ones, except ShippingRateRulesTest.java: Its three tests come from the rules of the class and stay as they are.\n\nThis is the scoping that Chapter 12 recommends in its fifth rule and didn’t measure: the code may change, the tests that carry a requirement may not.\n\n**How often.** Three models, three times each: nine loops, at most four rounds, with the same rules for the end as in Chapter 12."
     },
     {
       "id": "ex-mc-room-to-act",
       "type": "exercise",
       "theory_ref": "theory-2",
-      "title": "What the assistant may change",
+      "title": "What the AI assistant may change",
       "exercise": {
         "id": "ex-mc-room-to-act",
         "stable_id": "ex-mxool40t00bcj",
         "type": "multiple_choice",
-        "prompt": "In the cross-check with the class `ShippingRate`, one sentence in the prompt protects three tests. What may the assistant change?",
+        "prompt": "In the cross-check with the class `ShippingRate`, one sentence in the prompt protects three tests. What may the AI assistant change?",
         "card_ids": [
           "acceptance-test"
         ],
@@ -326,7 +326,7 @@
       "id": "theory-brief",
       "type": "theory",
       "title": "In Brief",
-      "body": "# In Brief\n\n- The task from Chapter 12, done once myself: a second class, three protected tests from its rules, the second prompt, nine loops.\n- Of seven expectations written down beforehand, three held. They are the ones about the thing itself, not the ones about the assistants’ behavior.\n- In no loop was the bug pinned. In two it was fixed, in seven it stayed visible.\n- In the one loop in which PIT ran on the faulty class without a pinning test, the result was 13 of 14. The survivor is the wrong boundary.\n- Four wrong expectations out of seven are the reason to write them down beforehand.\n\nFrom the book *Mutation Testing in Practice*, bonus chapter."
+      "body": "# In Brief\n\n- The task from Chapter 12, done once myself: a second class, three protected tests from its rules, the second prompt, nine loops.\n- Of seven expectations written down beforehand, three held. They are the ones about the thing itself, not the ones about the AI assistants’ behavior.\n- In no loop was the bug pinned. In two it was fixed, in seven it stayed visible.\n- In the one loop in which PIT ran on the faulty class without a pinning test, the result was 13 of 14. The survivor is the wrong boundary.\n- Four wrong expectations out of seven are the reason to write them down beforehand.\n\nFrom the book *Mutation Testing in Practice*, bonus chapter."
     },
     {
       "id": "ex-tiles-expectations",

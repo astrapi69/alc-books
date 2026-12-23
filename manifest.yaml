@@ -79,7 +79,7 @@ sets:
     # Sachthema: bewusst ohne Sprachniveau (engine#127, level-Vertrag).
     level: none
     path: sets/de/mutation-testing-in-der-praxis
-    version: '1.1.0'
+    version: '1.1.1'
     lesson_count: 13
     # Aus dem Buch erzeugt und noch nicht fachlich geprüft: review_status
     # richtet sich nach der HERKUNFT, nicht nach der Qualität.
@@ -104,7 +104,7 @@ sets:
     # A subject, deliberately without a language level (engine#127).
     level: none
     path: sets/en/mutation-testing-in-practice
-    version: '1.1.0'
+    version: '1.1.1'
     lesson_count: 13
     # Generated from the book and not yet reviewed by an expert:
     # review_status states the ORIGIN, not the quality.
