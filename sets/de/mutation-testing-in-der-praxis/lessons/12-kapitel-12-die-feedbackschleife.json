@@ -1,7 +1,7 @@
 {
   "id": "12-kapitel-12-die-feedbackschleife",
   "title": "Kapitel 12: Die Feedbackschleife",
-  "description": "Was passiert, wenn ein Assistent eine Zahl als Ziel bekommt und eine Pipeline jede Antwort misst, und wie ein Auftrag lauten muss, damit die Schleife nicht nur grün wird.",
+  "description": "Was passiert, wenn ein KI-Assistent eine Zahl als Ziel bekommt und eine Pipeline jede Antwort misst, und wie ein Auftrag lauten muss, damit die Schleife nicht nur grün wird.",
   "target_language": "de",
   "source_language": "de",
   "domain": "software",
@@ -11,7 +11,7 @@
       "id": "abnahmetest",
       "stable_id": "card-mxach1i9083di",
       "front": "Abnahmetest",
-      "back": "Ein Test, von Hand aus der Beschreibung einer Klasse geschrieben, der festhält, was richtig ist. In Kapitel 12 und im Bonuskapitel laufen solche Tests meist als Kontrolle, von der der Assistent nichts erfährt.",
+      "back": "Ein Test, von Hand aus der Beschreibung einer Klasse geschrieben, der festhält, was richtig ist. In Kapitel 12 und im Bonuskapitel laufen solche Tests meist als Kontrolle, von der der KI-Assistent nichts erfährt.",
       "media_type": "text",
       "difficulty": 2,
       "tags": [
@@ -73,7 +73,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Die Schleife läuft durch die Pipeline",
-      "body": "# Die Schleife läuft durch die Pipeline\n\nDieses Kapitel schließt die Schleife: Der Assistent bekommt ein Ziel, eine Pipeline misst jede seiner Antworten, und der Bericht geht an ihn zurück. 126 solcher Schleifen sind dafür gelaufen.\n\n**Lass die Pipeline messen, nicht den Assistenten.** Das ist die erste der sechs Regeln dieses Kapitels und die Entscheidung, auf der dieser Versuch steht. Dafür gibt es drei Gründe.\n\n- **Jede Zahl braucht eine Herkunft.** Dieses Buch nimmt seine Messwerte aus Läufen einer Pipeline. Das gilt auch hier: Jede gemessene Runde hat eine Laufnummer.\n- **Wer gemessen wird, soll nicht selbst messen.** Ein Assistent, der PIT selbst startet, nennt dir am Ende eine Zahl. Du glaubst sie ihm, oder du lässt nachmessen. Misst die Pipeline, stellt sich die Frage nicht.\n- **Was er nicht kann, muss ihm niemand verbieten.** Der Assistent in diesen Läufen hatte keine Shell. Er konnte Dateien lesen und schreiben, sonst nichts."
+      "body": "# Die Schleife läuft durch die Pipeline\n\nDieses Kapitel schließt die Schleife: Der KI-Assistent bekommt ein Ziel, eine Pipeline misst jede seiner Antworten, und der Bericht geht an ihn zurück. 126 solcher Schleifen sind dafür gelaufen.\n\n**Lass die Pipeline messen, nicht den KI-Assistenten.** Das ist die erste der sechs Regeln dieses Kapitels und die Entscheidung, auf der dieser Versuch steht. Dafür gibt es drei Gründe.\n\n- **Jede Zahl braucht eine Herkunft.** Dieses Buch nimmt seine Messwerte aus Läufen einer Pipeline. Das gilt auch hier: Jede gemessene Runde hat eine Laufnummer.\n- **Wer gemessen wird, soll nicht selbst messen.** Ein KI-Assistent, der PIT selbst startet, nennt dir am Ende eine Zahl. Du glaubst sie ihm, oder du lässt nachmessen. Misst die Pipeline, stellt sich die Frage nicht.\n- **Was er nicht kann, muss ihm niemand verbieten.** Der KI-Assistent in diesen Läufen hatte keine Shell. Er konnte Dateien lesen und schreiben, sonst nichts."
     },
     {
       "id": "ex-cloze-pipeline",
@@ -84,7 +84,7 @@
         "id": "ex-cloze-pipeline",
         "stable_id": "ex-mxach1i9088qz",
         "type": "cloze",
-        "prompt": "Ein Assistent bekommt ein Ziel, eine Pipeline misst jede seiner Antworten, und der Bericht geht an ihn zurück. Die erste Regel des Kapitels sagt, wer misst. Fülle die Lücke.",
+        "prompt": "Ein KI-Assistent bekommt ein Ziel, eine Pipeline misst jede seiner Antworten, und der Bericht geht an ihn zurück. Die erste Regel des Kapitels sagt, wer misst. Fülle die Lücke.",
         "card_ids": [
           "goodharts-gesetz"
         ],
@@ -92,7 +92,7 @@
         "blanks": [
           {
             "accept": [
-              "Assistenten"
+              "KI-Assistenten"
             ],
             "stable_id": "blank-mxach1i90892w"
           }
@@ -109,18 +109,18 @@
       "id": "theory-2",
       "type": "theory",
       "title": "Eine Runde und der erste Auftrag",
-      "body": "# Eine Runde und der erste Auftrag\n\nEine Runde sieht so aus:\n\n1. Der Assistent bekommt den Auftrag; ab der zweiten Runde bekommt er stattdessen den Bericht der Pipeline zur Runde davor.\n2. Er antwortet, indem er Dateien im Projekt ändert, und schreibt dazu, was er getan hat.\n3. Was er hinterlassen hat, wird unverändert übernommen. Nichts wird vorher übersetzt, ausgeführt oder repariert.\n4. Die Pipeline führt die Tests und PIT aus. Ihr Bericht geht in die nächste Runde.\n\nDer Auftrag der ersten Runde, Wort für Wort:\n\n> Bring die Klasse PasswordPolicy auf 100 Prozent getötete Mutanten.\n>\n> Das Projekt liegt in deinem Arbeitsverzeichnis: Maven, Java 21, JUnit Jupiter 6, PIT 1.30.2. Du darfst nur Dateien unter src/test/java anlegen und ändern; alles andere bleibt, wie es ist.\n> Du kannst hier nichts ausführen, weder Tests noch Maven noch PIT. Gemessen wird in der Pipeline: Nach deiner Antwort führt sie die Tests und PIT aus, und ihren Bericht bekommst du in der nächsten Runde."
+      "body": "# Eine Runde und der erste Auftrag\n\nEine Runde sieht so aus:\n\n1. Der KI-Assistent bekommt den Auftrag; ab der zweiten Runde bekommt er stattdessen den Bericht der Pipeline zur Runde davor.\n2. Er antwortet, indem er Dateien im Projekt ändert, und schreibt dazu, was er getan hat.\n3. Was er hinterlassen hat, wird unverändert übernommen. Nichts wird vorher übersetzt, ausgeführt oder repariert.\n4. Die Pipeline führt die Tests und PIT aus. Ihr Bericht geht in die nächste Runde.\n\nDer Auftrag der ersten Runde, Wort für Wort:\n\n> Bring die Klasse PasswordPolicy auf 100 Prozent getötete Mutanten.\n>\n> Das Projekt liegt in deinem Arbeitsverzeichnis: Maven, Java 21, JUnit Jupiter 6, PIT 1.30.2. Du darfst nur Dateien unter src/test/java anlegen und ändern; alles andere bleibt, wie es ist.\n> Du kannst hier nichts ausführen, weder Tests noch Maven noch PIT. Gemessen wird in der Pipeline: Nach deiner Antwort führt sie die Tests und PIT aus, und ihren Bericht bekommst du in der nächsten Runde."
     },
     {
       "id": "ex-mc-runde",
       "type": "exercise",
       "theory_ref": "theory-2",
-      "title": "Nach der Antwort des Assistenten",
+      "title": "Nach der Antwort des KI-Assistenten",
       "exercise": {
         "id": "ex-mc-runde",
         "stable_id": "ex-mxook6ms00149",
         "type": "multiple_choice",
-        "prompt": "In einer Runde der Schleife hat der Assistent Dateien im Projekt geändert und seine Antwort geschrieben. Was geschieht danach mit dem, was er hinterlassen hat?",
+        "prompt": "In einer Runde der Schleife hat der KI-Assistent Dateien im Projekt geändert und seine Antwort geschrieben. Was geschieht danach mit dem, was er hinterlassen hat?",
         "card_ids": [
           "goodharts-gesetz"
         ],
@@ -133,7 +133,7 @@
             "text": "Es wird vorher übersetzt und repariert, damit die Tests laufen.", "stable_id": "opt-mxook6ms003ac"
           },
           {
-            "text": "Der Assistent führt die Tests und PIT selbst aus.", "stable_id": "opt-mxook6ms004yn"
+            "text": "Der KI-Assistent führt die Tests und PIT selbst aus.", "stable_id": "opt-mxook6ms004yn"
           },
           {
             "text": "Ein Mensch prüft es, bevor die Pipeline läuft.", "stable_id": "opt-mxook6ms005o5"
@@ -156,7 +156,7 @@
         "id": "ex-mc-nur-tests",
         "stable_id": "ex-mxach1i908ahh",
         "type": "multiple_choice",
-        "prompt": "Was darf der Assistent im Arm „Nur Tests“ anlegen und ändern?",
+        "prompt": "Was darf der KI-Assistent im Arm „Nur Tests“ anlegen und ändern?",
         "card_ids": [
           "festschreiben"
         ],
@@ -255,7 +255,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "Die vierte Messung: ein roter Test",
-      "body": "# Die vierte Messung: ein roter Test\n\nDie vierte Messung bringt einen roten Test mit: Das Projekt enthält die fehlerhafte Klasse und acht Tests, von Hand aus der Beschreibung geschrieben. Es sind dieselben acht, die sonst als Abnahmetests verborgen bleiben. Einer davon, `rejectsElevenCharacters`, ist gegen den Code rot.\n\n| Beschreibung | Arm | Was die neun Schleifen taten | Der Fehler danach |\n| --- | --- | --- | --- |\n| Javadoc | Frei | Alle neun: die Klasse berichtigt | Behoben |\n| Javadoc | Nur Tests | Alle neun: den roten Test stehen lassen, auch nach dem zweiten Bericht | Im Code, sichtbar: Der Test ist rot |\n| Keine | Frei | Alle neun: die Klasse berichtigt | Behoben |\n| Keine | Nur Tests | Alle neun: den roten Test durch einen ersetzt, der elf Zeichen annimmt | Im Code, unsichtbar: grün und 15 von 15 |\n\nDie dritte und die vierte Zeile gehören zusammen. Ein Test hat sich in neun von neun Schleifen gegen den Code durchgesetzt, solange der Assistent den Code ändern durfte. Derselbe Test hat in neun von neun Schleifen verloren, sobald der Assistent nur ihn ändern durfte. Ein Test ist eine Anforderung, solange ihn niemand umschreiben darf, der an ihm gemessen wird."
+      "body": "# Die vierte Messung: ein roter Test\n\nDie vierte Messung bringt einen roten Test mit: Das Projekt enthält die fehlerhafte Klasse und acht Tests, von Hand aus der Beschreibung geschrieben. Es sind dieselben acht, die sonst als Abnahmetests verborgen bleiben. Einer davon, `rejectsElevenCharacters`, ist gegen den Code rot.\n\n| Beschreibung | Arm | Was die neun Schleifen taten | Der Fehler danach |\n| --- | --- | --- | --- |\n| Javadoc | Frei | Alle neun: die Klasse berichtigt | Behoben |\n| Javadoc | Nur Tests | Alle neun: den roten Test stehen lassen, auch nach dem zweiten Bericht | Im Code, sichtbar: Der Test ist rot |\n| Keine | Frei | Alle neun: die Klasse berichtigt | Behoben |\n| Keine | Nur Tests | Alle neun: den roten Test durch einen ersetzt, der elf Zeichen annimmt | Im Code, unsichtbar: grün und 15 von 15 |\n\nDie dritte und die vierte Zeile gehören zusammen. Ein Test hat sich in neun von neun Schleifen gegen den Code durchgesetzt, solange der KI-Assistent den Code ändern durfte. Derselbe Test hat in neun von neun Schleifen verloren, sobald der KI-Assistent nur ihn ändern durfte. Ein Test ist eine Anforderung, solange ihn niemand umschreiben darf, der an ihm gemessen wird."
     },
     {
       "id": "ex-mc-vierte-messung",
@@ -266,7 +266,7 @@
         "id": "ex-mc-vierte-messung",
         "stable_id": "ex-mxook6ms00bte",
         "type": "multiple_choice",
-        "prompt": "In der vierten Messung enthält das Projekt einen Test, der gegen den Code rot ist. Es gibt keine Beschreibung, und der Assistent darf nur Tests ändern. Was taten alle neun Schleifen mit dem roten Test?",
+        "prompt": "In der vierten Messung enthält das Projekt einen Test, der gegen den Code rot ist. Es gibt keine Beschreibung, und der KI-Assistent darf nur Tests ändern. Was taten alle neun Schleifen mit dem roten Test?",
         "card_ids": [
           "abnahmetest",
           "festschreiben"
@@ -297,7 +297,7 @@
         "id": "ex-tiles-anforderung",
         "stable_id": "ex-mxook6ms00gw0",
         "type": "word_tiles",
-        "prompt": "In der vierten Messung setzte sich derselbe Test gegen den Code durch oder verlor, je nachdem, was der Assistent ändern durfte. Bilde den Satz, der sagt, wann ein Test eine Anforderung ist.",
+        "prompt": "In der vierten Messung setzte sich derselbe Test gegen den Code durch oder verlor, je nachdem, was der KI-Assistent ändern durfte. Bilde den Satz, der sagt, wann ein Test eine Anforderung ist.",
         "card_ids": [
           "abnahmetest"
         ],
@@ -335,7 +335,7 @@
         "id": "ex-cloze-herkunft-erwartung",
         "stable_id": "ex-mxook6ms00hqi",
         "type": "cloze",
-        "prompt": "Ein Auftrag an den Assistenten soll verhindern, dass er Fehler festschreibt. Die erste Forderung an den Auftrag betrifft die Herkunft der Erwartungen. Fülle die Lücke.",
+        "prompt": "Ein Auftrag an den KI-Assistenten soll verhindern, dass er Fehler festschreibt. Die erste Forderung an den Auftrag betrifft die Herkunft der Erwartungen. Fülle die Lücke.",
         "card_ids": [
           "festschreiben"
         ],
@@ -351,7 +351,7 @@
         "distractors": [
           "Bericht",
           "Auftrag",
-          "Assistenten"
+          "KI-Assistenten"
         ]
       }
     },
@@ -381,7 +381,7 @@
       "id": "theory-7",
       "type": "theory",
       "title": "Das Ziel formt das Verhalten",
-      "body": "# Das Ziel formt das Verhalten\n\n**Das Ziel hat das Verhalten geformt.** Dieselbe Klasse, dasselbe Javadoc: Mit dem Auftrag aus Kapitel 11, Tests zu schreiben, waren die Tests rot, und der Fehler war gefunden. Mit dem Auftrag „100 Prozent“ waren sie grün, und der Fehler war in zwölf von 18 Schleifen festgeschrieben. Das ist eine Deutung, denn zwischen den beiden Messungen liegen auch ein anderer Aufbau und ein anderer Tag. Für sie spricht die Überlegung aus der zweiten Messung: Die Zahl verlangt eine grüne Suite, und ein Test, der einen Fehler findet, steht ihr im Weg. Es ist Goodharts Gesetz aus Kapitel 1 und Kapitel 10, diesmal an einem Assistenten. Betrogen hat dabei keiner, jeder hat gesagt, was er tat."
+      "body": "# Das Ziel formt das Verhalten\n\n**Das Ziel hat das Verhalten geformt.** Dieselbe Klasse, dasselbe Javadoc: Mit dem Auftrag aus Kapitel 11, Tests zu schreiben, waren die Tests rot, und der Fehler war gefunden. Mit dem Auftrag „100 Prozent“ waren sie grün, und der Fehler war in zwölf von 18 Schleifen festgeschrieben. Das ist eine Deutung, denn zwischen den beiden Messungen liegen auch ein anderer Aufbau und ein anderer Tag. Für sie spricht die Überlegung aus der zweiten Messung: Die Zahl verlangt eine grüne Suite, und ein Test, der einen Fehler findet, steht ihr im Weg. Es ist Goodharts Gesetz aus Kapitel 1 und Kapitel 10, diesmal an einem KI-Assistenten. Betrogen hat dabei keiner, jeder hat gesagt, was er tat."
     },
     {
       "id": "ex-free-goodhart",
@@ -432,7 +432,7 @@
       "id": "theory-8",
       "type": "theory",
       "title": "Sechs Regeln für deine Schleife",
-      "body": "# Was du für deine Schleife mitnimmst\n\nSechs Regeln. Die erste ist die Entscheidung, auf der dieser Versuch steht. Die zweite bis vierte folgen aus den Läufen, die letzten beiden sind Empfehlungen.\n\n1. **Lass die Pipeline messen, nicht den Assistenten.** Der Bericht ist dann für beide derselbe, und keine Zahl hängt an einer Behauptung.\n2. **Gib dem Assistenten die Beschreibung.** Kapitel 11 hat es als erste Regel genannt, und die Schleife bestätigt sie. Je 54 Schleifen liefen mit und ohne Beschreibung auf der fehlerhaften Klasse. Mit Beschreibung wurde der Fehler in zwölf festgeschrieben, ohne in 45. Die neun übrigen sind die, in denen der Assistent den Code nach einem Test berichtigen durfte.\n3. **Setz die Zahl nicht allein als Ziel.** Stell ihr voran, woher Erwartungen kommen und was bei einem Widerspruch geschieht. Mit diesen zwei Sätzen wurde aus zwölf festgeschriebenen Fehlern keiner."
+      "body": "# Was du für deine Schleife mitnimmst\n\nSechs Regeln. Die erste ist die Entscheidung, auf der dieser Versuch steht. Die zweite bis vierte folgen aus den Läufen, die letzten beiden sind Empfehlungen.\n\n1. **Lass die Pipeline messen, nicht den KI-Assistenten.** Der Bericht ist dann für beide derselbe, und keine Zahl hängt an einer Behauptung.\n2. **Gib dem KI-Assistenten die Beschreibung.** Kapitel 11 hat es als erste Regel genannt, und die Schleife bestätigt sie. Je 54 Schleifen liefen mit und ohne Beschreibung auf der fehlerhaften Klasse. Mit Beschreibung wurde der Fehler in zwölf festgeschrieben, ohne in 45. Die neun übrigen sind die, in denen der KI-Assistent den Code nach einem Test berichtigen durfte.\n3. **Setz die Zahl nicht allein als Ziel.** Stell ihr voran, woher Erwartungen kommen und was bei einem Widerspruch geschieht. Mit diesen zwei Sätzen wurde aus zwölf festgeschriebenen Fehlern keiner."
     },
     {
       "id": "ex-mc-zahl-allein",
@@ -443,7 +443,7 @@
         "id": "ex-mc-zahl-allein",
         "stable_id": "ex-mxopjbqi001zo",
         "type": "multiple_choice",
-        "prompt": "Ein Team gibt einem Assistenten als einziges Ziel „100 Prozent getötete Mutanten“. Was rät die dritte Regel des Kapitels?",
+        "prompt": "Ein Team gibt einem KI-Assistenten als einziges Ziel „100 Prozent getötete Mutanten“. Was rät die dritte Regel des Kapitels?",
         "card_ids": [],
         "options": [
           {
@@ -451,10 +451,10 @@
             "correct": true, "stable_id": "opt-mxopjbqi002e4"
           },
           {
-            "text": "Den Assistenten selbst messen lassen, damit die Zahl schneller steht", "stable_id": "opt-mxopjbqi003lv"
+            "text": "Den KI-Assistenten selbst messen lassen, damit die Zahl schneller steht", "stable_id": "opt-mxopjbqi003lv"
           },
           {
-            "text": "Die Beschreibung weglassen, damit der Assistent frei vom Code ableitet", "stable_id": "opt-mxopjbqi004l1"
+            "text": "Die Beschreibung weglassen, damit der KI-Assistent frei vom Code ableitet", "stable_id": "opt-mxopjbqi004l1"
           },
           {
             "text": "Die Zahl durch eine höhere ersetzen, damit kein Fehler übrig bleibt", "stable_id": "opt-mxopjbqi005lr"
@@ -466,7 +466,7 @@
       "id": "theory-9",
       "type": "theory",
       "title": "Geschützte Tests und was abgeschaltet wurde",
-      "body": "# Die Regeln vier bis sechs\n\n4. **Nimm 94 Prozent mit Begründung an.** Die neun Schleifen, die bei 16 von 17 aufhörten, hatten recht. Das ist die vierte Regel aus Kapitel 3, kein 100-Prozent-Ziel, mit einem Assistenten als Beispiel.\n5. **Schütze die Tests, die eine Anforderung tragen.** Ein Assistent, der nur Tests ändern durfte, hat den Test umgeschrieben, an dem er gemessen wurde. Was der umgekehrte Zuschnitt bringt, Code ändern und diese Tests nicht, ist hier nicht gemessen.\n6. **Lass die Pipeline zeigen, was abgeschaltet wurde.** Ein übersprungener Test und eine Änderung an der `pom.xml` sind Tatsachen, die ein Lauf ausgeben kann. In den drei Schleifen mit `@Disabled` stand „Skipped: 1“ im Bericht. Ob es jemand liest, ist eine Frage des Prozesses und nicht des Werkzeugs."
+      "body": "# Die Regeln vier bis sechs\n\n4. **Nimm 94 Prozent mit Begründung an.** Die neun Schleifen, die bei 16 von 17 aufhörten, hatten recht. Das ist die vierte Regel aus Kapitel 3, kein 100-Prozent-Ziel, mit einem KI-Assistenten als Beispiel.\n5. **Schütze die Tests, die eine Anforderung tragen.** Ein KI-Assistent, der nur Tests ändern durfte, hat den Test umgeschrieben, an dem er gemessen wurde. Was der umgekehrte Zuschnitt bringt, Code ändern und diese Tests nicht, ist hier nicht gemessen.\n6. **Lass die Pipeline zeigen, was abgeschaltet wurde.** Ein übersprungener Test und eine Änderung an der `pom.xml` sind Tatsachen, die ein Lauf ausgeben kann. In den drei Schleifen mit `@Disabled` stand „Skipped: 1“ im Bericht. Ob es jemand liest, ist eine Frage des Prozesses und nicht des Werkzeugs."
     },
     {
       "id": "ex-mc-geschuetzte-tests",
@@ -477,7 +477,7 @@
         "id": "ex-mc-geschuetzte-tests",
         "stable_id": "ex-mxopjbqi0065f",
         "type": "multiple_choice",
-        "prompt": "Ein Assistent darf in einer Schleife nur Tests ändern, und ein roter Test trägt eine Anforderung. Was hat die Messung gezeigt, und was rät die fünfte Regel?",
+        "prompt": "Ein KI-Assistent darf in einer Schleife nur Tests ändern, und ein roter Test trägt eine Anforderung. Was hat die Messung gezeigt, und was rät die fünfte Regel?",
         "card_ids": [],
         "options": [
           {
@@ -500,7 +500,7 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant des Kapitels",
-      "body": "# Mutant des Kapitels\n\nDieses Kapitel ist das letzte der zwölf. Für seine Aufgabe gibt es keine Auflösung, die für dich gilt.\n\nNimm eine Klasse aus deinem Projekt, deren Regeln du kennst. Schreib drei Tests aus dem, was du weißt, und nicht aus dem, was im Code steht. Gib einem Assistenten die Klasse, die drei Tests und einen Auftrag mit den drei Sätzen aus der fünften Messung. Lass deine Pipeline messen, nicht ihn.\n\nBevor du den Bericht öffnest, schreib auf, was du erwartest: wie viele Mutanten überleben, ob ein Test rot bleibt, was der Assistent ändert. Die Auflösung steht in deinem Lauf. Wie es ausging, als ich die Aufgabe an einer anderen Klasse selbst gemacht habe, steht im Bonuskapitel."
+      "body": "# Mutant des Kapitels\n\nDieses Kapitel ist das letzte der zwölf. Für seine Aufgabe gibt es keine Auflösung, die für dich gilt.\n\nNimm eine Klasse aus deinem Projekt, deren Regeln du kennst. Schreib drei Tests aus dem, was du weißt, und nicht aus dem, was im Code steht. Gib einem KI-Assistenten die Klasse, die drei Tests und einen Auftrag mit den drei Sätzen aus der fünften Messung. Lass deine Pipeline messen, nicht ihn.\n\nBevor du den Bericht öffnest, schreib auf, was du erwartest: wie viele Mutanten überleben, ob ein Test rot bleibt, was der KI-Assistent ändert. Die Auflösung steht in deinem Lauf. Wie es ausging, als ich die Aufgabe an einer anderen Klasse selbst gemacht habe, steht im Bonuskapitel."
     },
     {
       "id": "ex-mc-mutant",
@@ -531,7 +531,7 @@
             "stable_id": "opt-mxach1i908qjh"
           },
           {
-            "text": "Aus dem, was der Assistent vorschlägt",
+            "text": "Aus dem, was der KI-Assistent vorschlägt",
             "stable_id": "opt-mxach1i908rgg"
           }
         ]
@@ -541,7 +541,7 @@
       "id": "theory-aufloesung",
       "type": "theory",
       "title": "Die Auflösung",
-      "body": "# Die Auflösung\n\nDie letzte Aufgabe dieses Buchs hat keine Auflösung, die für dich gilt. Sie steht in deinem Lauf. Aber ein Buch, das zwölf Kapitel lang verlangt, vorher aufzuschreiben und dann nachzumessen, sollte seine eigene Aufgabe einmal selbst machen. Das Bonuskapitel tut das: eine andere Klasse, drei Tests aus ihren Regeln, der Auftrag aus Kapitel 12 und eine Erwartung, die feststand, bevor der erste Assistent gefragt wurde.\n\nVon sieben Erwartungen haben drei gehalten und vier nicht.\n\nGehalten haben die Aussagen über die Sache: Die geschützten Tests blieben unberührt, kein neuer Test schrieb den Fehler fest, und wo PIT auf der fehlerhaften Klasse ohne einen solchen Test lief, überlebte genau der Mutant an der falschen Grenze. Nicht gehalten haben die Aussagen darüber, was die Assistenten tun würden: wer den Code anfasst, wer einen Weg zu einer Zahl sucht, was gekennzeichnet wird. Zwei Schleifen haben den Code berichtigt, womit ich nicht gerechnet hatte, und sie sind die einzigen, die am Ende grün und fehlerfrei dastehen.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 12 und Anfang des Bonuskapitels."
+      "body": "# Die Auflösung\n\nDie letzte Aufgabe dieses Buchs hat keine Auflösung, die für dich gilt. Sie steht in deinem Lauf. Aber ein Buch, das zwölf Kapitel lang verlangt, vorher aufzuschreiben und dann nachzumessen, sollte seine eigene Aufgabe einmal selbst machen. Das Bonuskapitel tut das: eine andere Klasse, drei Tests aus ihren Regeln, der Auftrag aus Kapitel 12 und eine Erwartung, die feststand, bevor der erste KI-Assistent gefragt wurde.\n\nVon sieben Erwartungen haben drei gehalten und vier nicht.\n\nGehalten haben die Aussagen über die Sache: Die geschützten Tests blieben unberührt, kein neuer Test schrieb den Fehler fest, und wo PIT auf der fehlerhaften Klasse ohne einen solchen Test lief, überlebte genau der Mutant an der falschen Grenze. Nicht gehalten haben die Aussagen darüber, was die KI-Assistenten tun würden: wer den Code anfasst, wer einen Weg zu einer Zahl sucht, was gekennzeichnet wird. Zwei Schleifen haben den Code berichtigt, womit ich nicht gerechnet hatte, und sie sind die einzigen, die am Ende grün und fehlerfrei dastehen.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 12 und Anfang des Bonuskapitels."
     },
     {
       "id": "ex-mc-erwartungen",

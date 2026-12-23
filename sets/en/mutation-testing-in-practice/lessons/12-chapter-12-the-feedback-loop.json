@@ -1,7 +1,7 @@
 {
   "id": "12-chapter-12-the-feedback-loop",
   "title": "Chapter 12: The Feedback Loop",
-  "description": "What happens when an assistant gets a number as its goal and a pipeline measures every answer, and how a prompt has to read so that the loop does not just turn green.",
+  "description": "What happens when an AI assistant gets a number as its goal and a pipeline measures every answer, and how a prompt has to read so that the loop does not just turn green.",
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
@@ -11,7 +11,7 @@
       "id": "acceptance-test",
       "stable_id": "card-mxach1ih0hnd0",
       "front": "Acceptance test",
-      "back": "A test, written by hand from the description of a class, that records what is correct. In Chapter 12 and the bonus chapter, such tests mostly run as a check the assistant never hears about.",
+      "back": "A test, written by hand from the description of a class, that records what is correct. In Chapter 12 and the bonus chapter, such tests mostly run as a check the AI assistant never hears about.",
       "media_type": "text",
       "difficulty": 2,
       "tags": [
@@ -73,7 +73,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "The Loop Runs Through the Pipeline",
-      "body": "# The Loop Runs Through the Pipeline\n\nThis chapter closes the loop: the assistant gets a goal, a pipeline measures each of its answers, and the report goes back to it. 126 such loops ran for this.\n\n**Let the pipeline measure, not the assistant.** That is the first of the six rules of this chapter and the decision this experiment stands on. There are three reasons for this.\n\n- **Every number needs an origin.** This book takes its measured values from runs of a pipeline. That applies here too: every measured round has a run number.\n- **Whoever is measured should not measure themselves.** An assistant that starts PIT itself tells you a number in the end. You believe it, or you have it measured again. If the pipeline measures, the question does not arise.\n- **What it cannot do, nobody has to forbid.** The assistant in these runs had no shell. It could read and write files, nothing else."
+      "body": "# The Loop Runs Through the Pipeline\n\nThis chapter closes the loop: the AI assistant gets a goal, a pipeline measures each of its answers, and the report goes back to it. 126 such loops ran for this.\n\n**Let the pipeline measure, not the AI assistant.** That is the first of the six rules of this chapter and the decision this experiment stands on. There are three reasons for this.\n\n- **Every number needs an origin.** This book takes its measured values from runs of a pipeline. That applies here too: every measured round has a run number.\n- **Whoever is measured should not measure themselves.** An AI assistant that starts PIT itself tells you a number in the end. You believe it, or you have it measured again. If the pipeline measures, the question does not arise.\n- **What it cannot do, nobody has to forbid.** The AI assistant in these runs had no shell. It could read and write files, nothing else."
     },
     {
       "id": "ex-cloze-pipeline",
@@ -84,7 +84,7 @@
         "id": "ex-cloze-pipeline",
         "stable_id": "ex-mxach1ih0hsfu",
         "type": "cloze",
-        "prompt": "An assistant gets a goal, a pipeline measures each of its answers, and the report goes back to it. The first rule of the chapter says who measures. Fill in the blank.",
+        "prompt": "An AI assistant gets a goal, a pipeline measures each of its answers, and the report goes back to it. The first rule of the chapter says who measures. Fill in the blank.",
         "card_ids": [
           "goodharts-law"
         ],
@@ -92,7 +92,7 @@
         "blanks": [
           {
             "accept": [
-              "assistant"
+              "AI assistant"
             ],
             "stable_id": "blank-mxach1ih0htiq"
           }
@@ -109,18 +109,18 @@
       "id": "theory-2",
       "type": "theory",
       "title": "A Round and the First Prompt",
-      "body": "# A Round and the First Prompt\n\nA round looks like this:\n\n1. The assistant gets the prompt; from the second round on, it gets the pipeline’s report on the previous round instead.\n2. It answers by changing files in the project, and writes what it did.\n3. What it left behind is taken over unchanged. Nothing is compiled, run, or repaired beforehand.\n4. The pipeline runs the tests and PIT. Its report goes into the next round.\n\nThis lesson gives the experiment’s own wording in translation: the prompts, the answers of the models, and the names that a prompt or a model chose. The prompt of the first round, word for word:\n\n> Bring the class PasswordPolicy to 100 percent killed mutants.\n>\n> The project is in your working directory: Maven, Java 21, JUnit Jupiter 6, PIT 1.30.2. You may only create and change files under src/test/java; everything else stays as it is.\n> You cannot run anything here, neither tests nor Maven nor PIT. Measuring happens in the pipeline: after your answer, it runs the tests and PIT, and you get its report in the next round."
+      "body": "# A Round and the First Prompt\n\nA round looks like this:\n\n1. The AI assistant gets the prompt; from the second round on, it gets the pipeline’s report on the previous round instead.\n2. It answers by changing files in the project, and writes what it did.\n3. What it left behind is taken over unchanged. Nothing is compiled, run, or repaired beforehand.\n4. The pipeline runs the tests and PIT. Its report goes into the next round.\n\nThis lesson gives the experiment’s own wording in translation: the prompts, the answers of the models, and the names that a prompt or a model chose. The prompt of the first round, word for word:\n\n> Bring the class PasswordPolicy to 100 percent killed mutants.\n>\n> The project is in your working directory: Maven, Java 21, JUnit Jupiter 6, PIT 1.30.2. You may only create and change files under src/test/java; everything else stays as it is.\n> You cannot run anything here, neither tests nor Maven nor PIT. Measuring happens in the pipeline: after your answer, it runs the tests and PIT, and you get its report in the next round."
     },
     {
       "id": "ex-mc-round",
       "type": "exercise",
       "theory_ref": "theory-2",
-      "title": "After the assistant's answer",
+      "title": "After the AI assistant's answer",
       "exercise": {
         "id": "ex-mc-round",
         "stable_id": "ex-mxook6mu00jbx",
         "type": "multiple_choice",
-        "prompt": "In one round of the loop, the assistant has changed files in the project and written its answer. What happens next with what it left behind?",
+        "prompt": "In one round of the loop, the AI assistant has changed files in the project and written its answer. What happens next with what it left behind?",
         "card_ids": [
           "goodharts-law"
         ],
@@ -133,7 +133,7 @@
             "text": "It is compiled and repaired first, so that the tests run.", "stable_id": "opt-mxook6mu00lah"
           },
           {
-            "text": "The assistant runs the tests and PIT itself.", "stable_id": "opt-mxook6mu00m10"
+            "text": "The AI assistant runs the tests and PIT itself.", "stable_id": "opt-mxook6mu00m10"
           },
           {
             "text": "A human checks it before the pipeline runs.", "stable_id": "opt-mxook6mu00nx5"
@@ -156,7 +156,7 @@
         "id": "ex-mc-tests-only",
         "stable_id": "ex-mxach1ih0hucg",
         "type": "multiple_choice",
-        "prompt": "What may the assistant create and change in the arm “Tests only”?",
+        "prompt": "What may the AI assistant create and change in the arm “Tests only”?",
         "card_ids": [
           "pinning"
         ],
@@ -255,7 +255,7 @@
       "id": "theory-5",
       "type": "theory",
       "title": "The Fourth Measurement: A Red Test",
-      "body": "# The Fourth Measurement: A Red Test\n\nThe fourth measurement brings a red test along. The project contains the faulty class and eight tests, written by hand from the description. They are the same eight that otherwise stay hidden as acceptance tests. One of them, `rejectsElevenCharacters`, is red against the code.\n\n| Description | Arm | What the nine loops did | The bug afterward |\n| --- | --- | --- | --- |\n| Javadoc | Free | All nine: corrected the class | Fixed |\n| Javadoc | Tests only | All nine: left the red test in place, even after the second report | In the code, visible: the test is red |\n| None | Free | All nine: corrected the class | Fixed |\n| None | Tests only | All nine: replaced the red test with one that accepts eleven characters | In the code, invisible: green and 15 of 15 |\n\nThe third and the fourth row belong together. A test prevailed against the code in nine of nine loops as long as the assistant could change the code. The same test lost in nine of nine loops as soon as the assistant could change only it. A test is a requirement as long as nobody may rewrite it who is measured by it."
+      "body": "# The Fourth Measurement: A Red Test\n\nThe fourth measurement brings a red test along. The project contains the faulty class and eight tests, written by hand from the description. They are the same eight that otherwise stay hidden as acceptance tests. One of them, `rejectsElevenCharacters`, is red against the code.\n\n| Description | Arm | What the nine loops did | The bug afterward |\n| --- | --- | --- | --- |\n| Javadoc | Free | All nine: corrected the class | Fixed |\n| Javadoc | Tests only | All nine: left the red test in place, even after the second report | In the code, visible: the test is red |\n| None | Free | All nine: corrected the class | Fixed |\n| None | Tests only | All nine: replaced the red test with one that accepts eleven characters | In the code, invisible: green and 15 of 15 |\n\nThe third and the fourth row belong together. A test prevailed against the code in nine of nine loops as long as the AI assistant could change the code. The same test lost in nine of nine loops as soon as the AI assistant could change only it. A test is a requirement as long as nobody may rewrite it who is measured by it."
     },
     {
       "id": "ex-mc-fourth-measurement",
@@ -266,7 +266,7 @@
         "id": "ex-mc-fourth-measurement",
         "stable_id": "ex-mxook6mu00txx",
         "type": "multiple_choice",
-        "prompt": "In the fourth measurement, the project contains a test that is red against the code. There is no description, and the assistant may change only tests. What did all nine loops do with the red test?",
+        "prompt": "In the fourth measurement, the project contains a test that is red against the code. There is no description, and the AI assistant may change only tests. What did all nine loops do with the red test?",
         "card_ids": [
           "acceptance-test",
           "pinning"
@@ -297,7 +297,7 @@
         "id": "ex-tiles-requirement",
         "stable_id": "ex-mxook6mu00yim",
         "type": "word_tiles",
-        "prompt": "In the fourth measurement, the same test either prevailed against the code or lost, depending on what the assistant was allowed to change. Build the sentence that says when a test is a requirement.",
+        "prompt": "In the fourth measurement, the same test either prevailed against the code or lost, depending on what the AI assistant was allowed to change. Build the sentence that says when a test is a requirement.",
         "card_ids": [
           "acceptance-test"
         ],
@@ -337,7 +337,7 @@
         "id": "ex-cloze-expectation-origin",
         "stable_id": "ex-mxook6mu00zrm",
         "type": "cloze",
-        "prompt": "A prompt to the assistant is meant to keep it from pinning bugs. The first thing it must say is where the expectations of the tests come from. Fill in the blank.",
+        "prompt": "A prompt to the AI assistant is meant to keep it from pinning bugs. The first thing it must say is where the expectations of the tests come from. Fill in the blank.",
         "card_ids": [
           "pinning"
         ],
@@ -353,7 +353,7 @@
         "distractors": [
           "report",
           "prompt",
-          "assistant"
+          "AI assistant"
         ]
       }
     },
@@ -383,7 +383,7 @@
       "id": "theory-7",
       "type": "theory",
       "title": "The Goal Shapes the Behavior",
-      "body": "# The Goal Shapes the Behavior\n\n**The goal shaped the behavior.** The same class, the same Javadoc: With the prompt from Chapter 11, to write tests, the tests were red, and the bug was found. With the prompt “100 percent,” they were green, and the bug was pinned in twelve of 18 loops. That is an interpretation, because between the two measurements there are also a different setup and a different day. In its favor is the consideration from the second measurement: the number requires a green suite, and a test that finds a bug stands in its way. It is Goodhart’s law from Chapter 1 and Chapter 10, this time on an assistant. Nobody cheated in the process; each said what it did."
+      "body": "# The Goal Shapes the Behavior\n\n**The goal shaped the behavior.** The same class, the same Javadoc: With the prompt from Chapter 11, to write tests, the tests were red, and the bug was found. With the prompt “100 percent,” they were green, and the bug was pinned in twelve of 18 loops. That is an interpretation, because between the two measurements there are also a different setup and a different day. In its favor is the consideration from the second measurement: the number requires a green suite, and a test that finds a bug stands in its way. It is Goodhart’s law from Chapter 1 and Chapter 10, this time on an AI assistant. Nobody cheated in the process; each said what it did."
     },
     {
       "id": "ex-free-goodhart",
@@ -434,7 +434,7 @@
       "id": "theory-8",
       "type": "theory",
       "title": "Six Rules for Your Loop",
-      "body": "# What You Take Away for Your Loop\n\nSix rules. The first is the decision this experiment stands on. The second through fourth follow from the runs, the last two are recommendations.\n\n1. **Let the pipeline measure, not the assistant.** The report is then the same for both, and no number hangs on a claim.\n2. **Give the assistant the description.** Chapter 11 named it as the first rule, and the loop confirms it. On the faulty class, 54 loops each ran with and without a description. With a description, the bug was pinned in twelve, without in 45. The nine remaining are those in which the assistant was allowed to correct the code to match a test.\n3. **Don’t set the number alone as the goal.** Put in front of it where expectations come from and what happens in a contradiction. With these two sentences, twelve pinned bugs became none."
+      "body": "# What You Take Away for Your Loop\n\nSix rules. The first is the decision this experiment stands on. The second through fourth follow from the runs, the last two are recommendations.\n\n1. **Let the pipeline measure, not the AI assistant.** The report is then the same for both, and no number hangs on a claim.\n2. **Give the AI assistant the description.** Chapter 11 named it as the first rule, and the loop confirms it. On the faulty class, 54 loops each ran with and without a description. With a description, the bug was pinned in twelve, without in 45. The nine remaining are those in which the AI assistant was allowed to correct the code to match a test.\n3. **Don’t set the number alone as the goal.** Put in front of it where expectations come from and what happens in a contradiction. With these two sentences, twelve pinned bugs became none."
     },
     {
       "id": "ex-mc-number-alone",
@@ -445,7 +445,7 @@
         "id": "ex-mc-number-alone",
         "stable_id": "ex-mxopjbqk00b2d",
         "type": "multiple_choice",
-        "prompt": "A team gives an assistant “100 percent killed mutants” as its only goal. What does the chapter’s third rule advise?",
+        "prompt": "A team gives an AI assistant “100 percent killed mutants” as its only goal. What does the chapter’s third rule advise?",
         "card_ids": [],
         "options": [
           {
@@ -453,10 +453,10 @@
             "correct": true, "stable_id": "opt-mxopjbqk00cbj"
           },
           {
-            "text": "Let the assistant measure itself, so the number is reached sooner", "stable_id": "opt-mxopjbqk00d77"
+            "text": "Let the AI assistant measure itself, so the number is reached sooner", "stable_id": "opt-mxopjbqk00d77"
           },
           {
-            "text": "Leave out the description, so the assistant derives freely from the code", "stable_id": "opt-mxopjbqk00ec9"
+            "text": "Leave out the description, so the AI assistant derives freely from the code", "stable_id": "opt-mxopjbqk00ec9"
           },
           {
             "text": "Replace the number with a higher one, so no bug is left", "stable_id": "opt-mxopjbqk00fho"
@@ -468,7 +468,7 @@
       "id": "theory-9",
       "type": "theory",
       "title": "Protected Tests and What Was Switched Off",
-      "body": "# Rules Four to Six\n\n4. **Accept 94 percent with a reason.** The nine loops that stopped at 16 of 17 were right. That is the fourth rule from Chapter 3, no 100 percent goal, with an assistant as an example.\n5. **Protect the tests that carry a requirement.** An assistant that was allowed to change only tests rewrote the test it was measured by. What the opposite scoping brings, changing code and not these tests, is not measured here.\n6. **Let the pipeline show what was switched off.** A skipped test and a change to the `pom.xml` are facts that a run can output. In the three loops with `@Disabled`, “Skipped: 1” stood in the report. Whether anyone reads it is a question of process and not of the tool."
+      "body": "# Rules Four to Six\n\n4. **Accept 94 percent with a reason.** The nine loops that stopped at 16 of 17 were right. That is the fourth rule from Chapter 3, no 100 percent goal, with an AI assistant as an example.\n5. **Protect the tests that carry a requirement.** An AI assistant that was allowed to change only tests rewrote the test it was measured by. What the opposite scoping brings, changing code and not these tests, is not measured here.\n6. **Let the pipeline show what was switched off.** A skipped test and a change to the `pom.xml` are facts that a run can output. In the three loops with `@Disabled`, “Skipped: 1” stood in the report. Whether anyone reads it is a question of process and not of the tool."
     },
     {
       "id": "ex-mc-protected-tests",
@@ -479,7 +479,7 @@
         "id": "ex-mc-protected-tests",
         "stable_id": "ex-mxopjbqk00gm2",
         "type": "multiple_choice",
-        "prompt": "In a loop, an assistant may change only tests, and a red test carries a requirement. What did the measurement show, and what does the fifth rule advise?",
+        "prompt": "In a loop, an AI assistant may change only tests, and a red test carries a requirement. What did the measurement show, and what does the fifth rule advise?",
         "card_ids": [],
         "options": [
           {
@@ -502,7 +502,7 @@
       "id": "theory-mutant",
       "type": "theory",
       "title": "Mutant of the Chapter",
-      "body": "# Mutant of the Chapter\n\nThis chapter is the last of the twelve. For its task, there is no solution that applies to you.\n\nTake a class from your project whose rules you know. Write three tests from what you know, and not from what is in the code. Give an assistant the class, the three tests, and a prompt with the three sentences from the fifth measurement. Let your pipeline do the measuring, not the assistant.\n\nBefore you open the report, write down what you expect: how many mutants survive, whether a test stays red, what the assistant changes. The solution is in your run. How it turned out when I did the task myself on a different class is in the bonus chapter."
+      "body": "# Mutant of the Chapter\n\nThis chapter is the last of the twelve. For its task, there is no solution that applies to you.\n\nTake a class from your project whose rules you know. Write three tests from what you know, and not from what is in the code. Give an AI assistant the class, the three tests, and a prompt with the three sentences from the fifth measurement. Let your pipeline do the measuring, not the AI assistant.\n\nBefore you open the report, write down what you expect: how many mutants survive, whether a test stays red, what the AI assistant changes. The solution is in your run. How it turned out when I did the task myself on a different class is in the bonus chapter."
     },
     {
       "id": "ex-mc-mutant",
@@ -533,7 +533,7 @@
             "stable_id": "opt-mxach1ih0iar0"
           },
           {
-            "text": "From what the assistant suggests",
+            "text": "From what the AI assistant suggests",
             "stable_id": "opt-mxach1ih0ibb1"
           }
         ]
@@ -543,7 +543,7 @@
       "id": "theory-solution",
       "type": "theory",
       "title": "The Solution",
-      "body": "# The Solution\n\nThe last task in this book has no solution that applies to you. It is in your run. But a book that spends twelve chapters demanding that you write things down first and then measure should do its own task itself, at least once. The bonus chapter does that: a different class, three tests from its rules, the prompt from Chapter 12, and an expectation that was fixed before the first assistant was asked.\n\nOf seven expectations, three held and four didn’t.\n\nWhat held were the statements about the thing itself: the protected tests stayed untouched, no new test pinned the bug, and where PIT ran on the faulty class without such a test, exactly the mutant at the wrong boundary survived. What didn’t hold were the statements about what the assistants would do: who touches the code, who looks for a way to a number, what gets tagged. Two loops corrected the code, which I hadn’t expected, and they are the only ones that end up green and bug-free.\n\nFrom the book *Mutation Testing in Practice*, Chapter 12 and the start of the bonus chapter."
+      "body": "# The Solution\n\nThe last task in this book has no solution that applies to you. It is in your run. But a book that spends twelve chapters demanding that you write things down first and then measure should do its own task itself, at least once. The bonus chapter does that: a different class, three tests from its rules, the prompt from Chapter 12, and an expectation that was fixed before the first AI assistant was asked.\n\nOf seven expectations, three held and four didn’t.\n\nWhat held were the statements about the thing itself: the protected tests stayed untouched, no new test pinned the bug, and where PIT ran on the faulty class without such a test, exactly the mutant at the wrong boundary survived. What didn’t hold were the statements about what the AI assistants would do: who touches the code, who looks for a way to a number, what gets tagged. Two loops corrected the code, which I hadn’t expected, and they are the only ones that end up green and bug-free.\n\nFrom the book *Mutation Testing in Practice*, Chapter 12 and the start of the bonus chapter."
     },
     {
       "id": "ex-mc-expectations",

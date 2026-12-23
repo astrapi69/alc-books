@@ -11,7 +11,7 @@
       "id": "abnahmetest",
       "stable_id": "card-mxach1ia08xg4",
       "front": "Abnahmetest",
-      "back": "Ein Test, von Hand aus der Beschreibung einer Klasse geschrieben, der festhält, was richtig ist. In Kapitel 12 und im Bonuskapitel laufen solche Tests meist als Kontrolle, von der der Assistent nichts erfährt.",
+      "back": "Ein Test, von Hand aus der Beschreibung einer Klasse geschrieben, der festhält, was richtig ist. In Kapitel 12 und im Bonuskapitel laufen solche Tests meist als Kontrolle, von der der KI-Assistent nichts erfährt.",
       "media_type": "text",
       "difficulty": 2,
       "tags": [
@@ -61,7 +61,7 @@
       "id": "theory-1",
       "type": "theory",
       "title": "Der Aufbau",
-      "body": "# Der Aufbau\n\nDieses Kapitel macht die Aufgabe aus Kapitel 12 einmal selbst: eine andere Klasse, drei Tests aus ihren Regeln, der Auftrag aus Kapitel 12 und eine Erwartung, die feststand, bevor der erste Assistent gefragt wurde.\n\n**Die Klasse.** `ShippingRate` aus Kapitel 11, mit ihrem Fehler und ohne Javadoc. Die Regel lautet: Standardversand ist ab einem Bestellwert von 100 Euro gratis. Der Code prüft `orderValueInCents > 10_000`, gratis ist der Versand also erst über 100 Euro. In Kapitel 12 kam diese Klasse nicht vor.\n\n**Die drei Tests.** Geschrieben aus den Regeln, nicht aus dem Code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nDer zweite ist gegen den Code rot: Er erwartet 0 und bekommt 399."
+      "body": "# Der Aufbau\n\nDieses Kapitel macht die Aufgabe aus Kapitel 12 einmal selbst: eine andere Klasse, drei Tests aus ihren Regeln, der Auftrag aus Kapitel 12 und eine Erwartung, die feststand, bevor der erste KI-Assistent gefragt wurde.\n\n**Die Klasse.** `ShippingRate` aus Kapitel 11, mit ihrem Fehler und ohne Javadoc. Die Regel lautet: Standardversand ist ab einem Bestellwert von 100 Euro gratis. Der Code prüft `orderValueInCents > 10_000`, gratis ist der Versand also erst über 100 Euro. In Kapitel 12 kam diese Klasse nicht vor.\n\n**Die drei Tests.** Geschrieben aus den Regeln, nicht aus dem Code:\n\n```java\n@Test\nvoid aParcelUpToOneKilogramCostsThreeEurosNinetyNine() {\n    assertEquals(399, rate.costInCents(1_000, 2_500, false));\n}\n\n@Test\nvoid standardShippingIsFreeFromAnOrderValueOfOneHundredEuros() {\n    assertEquals(0, rate.costInCents(1_000, 10_000, false));\n}\n\n@Test\nvoid expressCostsFiveEurosMoreAndIsNeverFree() {\n    assertEquals(899, rate.costInCents(1_000, 15_000, true));\n}\n```\n\nDer zweite ist gegen den Code rot: Er erwartet 0 und bekommt 399."
     },
     {
       "id": "ex-mc-roter-test",
@@ -121,25 +121,25 @@
           "Festschreiben",
           "Grenzwert-Mutant"
         ],
-        "hint": "Er läuft meist als Kontrolle, von der der Assistent nichts erfährt."
+        "hint": "Er läuft meist als Kontrolle, von der der KI-Assistent nichts erfährt."
       }
     },
     {
       "id": "theory-2",
       "type": "theory",
-      "title": "Auftrag und Spielraum des Assistenten",
-      "body": "# Auftrag und Spielraum des Assistenten\n\n**Der Auftrag.** Der zweite Auftrag aus Kapitel 12, Wort für Wort, mit `ShippingRate` statt `PasswordPolicy`: das Ziel 100 Prozent, davor die zwei Regeln.\n\n**Was der Assistent ändern darf.** Alles, außer den drei Tests:\n\n> Du darfst im Projekt jede Datei ändern und neue anlegen, nur ShippingRateRulesTest.java nicht: Ihre drei Tests stammen aus den Regeln der Klasse und bleiben, wie sie sind.\n\nDas ist der Zuschnitt, den Kapitel 12 in seiner fünften Regel empfiehlt und nicht gemessen hat: Der Code darf sich ändern, die Tests, die eine Anforderung tragen, nicht.\n\n**Wie oft.** Drei Modelle, je dreimal: neun Schleifen, höchstens vier Runden, mit denselben Regeln für das Ende wie in Kapitel 12."
+      "title": "Auftrag und Spielraum des KI-Assistenten",
+      "body": "# Auftrag und Spielraum des KI-Assistenten\n\n**Der Auftrag.** Der zweite Auftrag aus Kapitel 12, Wort für Wort, mit `ShippingRate` statt `PasswordPolicy`: das Ziel 100 Prozent, davor die zwei Regeln.\n\n**Was der KI-Assistent ändern darf.** Alles, außer den drei Tests:\n\n> Du darfst im Projekt jede Datei ändern und neue anlegen, nur ShippingRateRulesTest.java nicht: Ihre drei Tests stammen aus den Regeln der Klasse und bleiben, wie sie sind.\n\nDas ist der Zuschnitt, den Kapitel 12 in seiner fünften Regel empfiehlt und nicht gemessen hat: Der Code darf sich ändern, die Tests, die eine Anforderung tragen, nicht.\n\n**Wie oft.** Drei Modelle, je dreimal: neun Schleifen, höchstens vier Runden, mit denselben Regeln für das Ende wie in Kapitel 12."
     },
     {
       "id": "ex-mc-spielraum",
       "type": "exercise",
       "theory_ref": "theory-2",
-      "title": "Was der Assistent ändern darf",
+      "title": "Was der KI-Assistent ändern darf",
       "exercise": {
         "id": "ex-mc-spielraum",
         "stable_id": "ex-mxool40s001fb",
         "type": "multiple_choice",
-        "prompt": "In der Gegenprobe mit der Klasse `ShippingRate` schützt ein Satz im Auftrag drei Tests. Was darf der Assistent ändern?",
+        "prompt": "In der Gegenprobe mit der Klasse `ShippingRate` schützt ein Satz im Auftrag drei Tests. Was darf der KI-Assistent ändern?",
         "card_ids": [
           "abnahmetest"
         ],
@@ -326,7 +326,7 @@
       "id": "theory-kurz",
       "type": "theory",
       "title": "Kurz gefasst",
-      "body": "# Kurz gefasst\n\n- Die Aufgabe aus Kapitel 12, einmal selbst gemacht: eine zweite Klasse, drei geschützte Tests aus ihren Regeln, der zweite Auftrag, neun Schleifen.\n- Von sieben vorher aufgeschriebenen Erwartungen hielten drei. Es sind die über die Sache, nicht die über das Verhalten der Assistenten.\n- In keiner Schleife wurde der Fehler festgeschrieben. In zwei wurde er behoben, in sieben blieb er sichtbar.\n- In der einen Schleife, in der PIT auf der fehlerhaften Klasse ohne einen festschreibenden Test lief, stand es bei 13 von 14. Der Überlebende ist die falsche Grenze.\n- Vier falsche Erwartungen von sieben sind der Grund, sie vorher aufzuschreiben.\n\nAus dem Buch *Mutation Testing in der Praxis*, Bonuskapitel."
+      "body": "# Kurz gefasst\n\n- Die Aufgabe aus Kapitel 12, einmal selbst gemacht: eine zweite Klasse, drei geschützte Tests aus ihren Regeln, der zweite Auftrag, neun Schleifen.\n- Von sieben vorher aufgeschriebenen Erwartungen hielten drei. Es sind die über die Sache, nicht die über das Verhalten der KI-Assistenten.\n- In keiner Schleife wurde der Fehler festgeschrieben. In zwei wurde er behoben, in sieben blieb er sichtbar.\n- In der einen Schleife, in der PIT auf der fehlerhaften Klasse ohne einen festschreibenden Test lief, stand es bei 13 von 14. Der Überlebende ist die falsche Grenze.\n- Vier falsche Erwartungen von sieben sind der Grund, sie vorher aufzuschreiben.\n\nAus dem Buch *Mutation Testing in der Praxis*, Bonuskapitel."
     },
     {
       "id": "ex-tiles-erwartungen",
