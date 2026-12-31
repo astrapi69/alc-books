@@ -9,8 +9,9 @@
 # solution comes at the end of the lesson, in the book at the start of the
 # next chapter.
 #
-# Order: the lexicographic sort of the lesson ids, hence the NN prefixes
-# zero-padded to two digits.
+# Order: the list metadata.lessons. The lexicographic sort of the lesson
+# ids gives the same sequence, hence the NN prefixes zero-padded to two
+# digits and the ending -part-N.
 schema_version: "1.5"
 name: Mutation Testing in Practice
 description: >-
@@ -18,8 +19,8 @@ description: >-
   Measuring Test Quality with Java and PIT": why coverage misleads, how PIT
   generates and judges mutants, how to turn surviving mutants into tests,
   and how to bring mutation testing into the pipeline, legacy code, the
-  team and AI-assisted work. One lesson per chapter, with the chapter's
-  mutant as an exercise.
+  team and AI-assisted work. One lesson per chapter, the longest chapters
+  in two or three parts, with the chapter's mutant as an exercise.
 sets:
   - id: mutation-testing-in-practice
     title: Mutation Testing in Practice
@@ -30,8 +31,8 @@ sets:
     # A subject, deliberately without a language level (engine#127).
     level: none
     path: sets/en/mutation-testing-in-practice
-    version: "1.1.2"
-    lesson_count: 13
+    version: "1.2.0"
+    lesson_count: 18
     # Generated from the book and not yet reviewed by an expert:
     # review_status states the ORIGIN, not the quality.
     review_status: generated
@@ -58,18 +59,177 @@ metadata:
     - 06-chapter-6-tests-that-kill-mutants.json
     - 07-chapter-7-performance.json
     - 08-chapter-8-ci-integration.json
+    - 08-chapter-8-ci-integration-part-2.json
+    - 08-chapter-8-ci-integration-part-3.json
     - 09-chapter-9-legacy-code.json
+    - 09-chapter-9-legacy-code-part-2.json
     - 10-chapter-10-rolling-it-out-to-the-team.json
+    - 10-chapter-10-rolling-it-out-to-the-team-part-2.json
     - 11-chapter-11-why-ai-tests-mislead.json
     - 12-chapter-12-the-feedback-loop.json
+    - 12-chapter-12-the-feedback-loop-part-2.json
     - 13-bonus-chapter-the-cross-check.json
-  # Retired (alc-books#65): the exercise ex-mc-tests-per-mutant of lesson 7
-  # with its four options. It asked what ex-mc-five-test-runs of lesson 2
-  # already asks. The learning history is kept; the rows leave review
-  # scheduling.
+  # Retired (alc-books#65). The first five: the exercise
+  # ex-mc-tests-per-mutant of lesson 7 with its four options; it asked what
+  # ex-mc-five-test-runs of lesson 2 already asks. All others: the
+  # exercises, options and cards that moved into a new file when chapters
+  # 8, 9, 10 and 12 were split. The app keys progress on the lesson file, so
+  # they carry new ids there. The learning history is kept; the rows leave
+  # review scheduling.
   retired_ids:
     - ex-mxooj9rn00h2f
     - opt-mxooj9rn00ic9
     - opt-mxooj9rn00j07
     - opt-mxooj9rn00k9n
     - opt-mxooj9rn00l7o
+    - card-mxach1ie0e1cj
+    - card-mxach1ie0e2sr
+    - card-mxach1ie0e4wd
+    - card-mxach1ie0e5gn
+    - ex-mxach1ie0eih2
+    - ex-mxach1ie0ejqe
+    - ex-mxoolnlu029s3
+    - ex-mxoolnlu02afd
+    - opt-mxoolnlu02b6z
+    - opt-mxoolnlu02cwc
+    - opt-mxoolnlu02d58
+    - opt-mxoolnlu02e9c
+    - ex-mxoolnlu02fps
+    - blank-mxoolnlu02g59
+    - ex-mxoolnlu02hyf
+    - ex-mxrm5yl9006i6
+    - opt-mxrm5yl9007qw
+    - opt-mxrm5yl9008pl
+    - opt-mxrm5yl9009f7
+    - opt-mxrm5yl900ax7
+    - ex-mxoolnlu02int
+    - blank-mxoolnlu02jds
+    - ex-mxoolnlu02kbq
+    - opt-mxoolnlu02lfr
+    - opt-mxoolnlu02moy
+    - opt-mxoolnlu02n9r
+    - opt-mxoolnlu02ogx
+    - ex-mxoolnlu02pkr
+    - opt-mxoolnlu02qoa
+    - opt-mxoolnlu02ryp
+    - opt-mxoolnlu02sw3
+    - opt-mxoolnlu02t6v
+    - ex-mxoolnlu02uqw
+    - blank-mxoolnlu02vt8
+    - ex-mxoolnlu02wma
+    - opt-mxoolnlu02x1y
+    - opt-mxoolnlu02yqq
+    - opt-mxoolnlu02zlu
+    - opt-mxoolnlu0304u
+    - ex-mxoolnlu031ut
+    - opt-mxoolnlu0328i
+    - opt-mxoolnlu033vo
+    - opt-mxoolnlu034l3
+    - opt-mxoolnlu0357q
+    - ex-mxoolnlu036w6
+    - blank-mxoolnlu0374g
+    - ex-mxach1ie0emxc
+    - opt-mxach1ie0ens4
+    - opt-mxach1ie0eowv
+    - opt-mxach1ie0eprj
+    - opt-mxach1ie0eqsz
+    - ex-mxach1ie0ekkz
+    - blank-mxach1ie0el28
+    - ex-mxoolnlu038zy
+    - opt-mxoolnlu039lx
+    - opt-mxoolnlu03atx
+    - opt-mxoolnlu03bu7
+    - opt-mxoolnlu03cm3
+    - ex-mxach1ie0er9t
+    - ex-mxach1ie0esjs
+    - opt-mxach1ie0etqi
+    - opt-mxach1ie0eugm
+    - opt-mxach1ie0ev52
+    - opt-mxach1ie0ew19
+    - card-mxach1if0f08b
+    - card-mxach1if0f1al
+    - ex-mxach1if0fhen
+    - ex-mxooiha600tec
+    - opt-mxooiha600uwm
+    - opt-mxooiha600vum
+    - opt-mxooiha600wba
+    - opt-mxooiha600xas
+    - ex-mxach1if0firq
+    - opt-mxach1if0fjum
+    - opt-mxach1if0fk53
+    - opt-mxach1if0fl0j
+    - opt-mxach1if0fmy7
+    - ex-mxooiha600ygt
+    - opt-mxooiha600z28
+    - opt-mxooiha6010jb
+    - opt-mxooiha60119a
+    - opt-mxooiha6012om
+    - ex-mxach1if0fnlo
+    - opt-mxach1if0folb
+    - opt-mxach1if0fpz0
+    - opt-mxach1if0fqir
+    - opt-mxach1if0fr15
+    - ex-mxooiha6013ky
+    - blank-mxooiha6014ax
+    - ex-mxach1if0ftg2
+    - ex-mxach1if0fusj
+    - opt-mxach1if0fv2a
+    - opt-mxach1if0fw8u
+    - opt-mxach1if0fxf9
+    - opt-mxach1if0fy7l
+    - ex-mxach1if0ggx5
+    - ex-mxoolnly05ak9
+    - opt-mxoolnly05bxc
+    - opt-mxoolnly05cz3
+    - opt-mxoolnly05dpz
+    - opt-mxoolnly05e4y
+    - ex-mxach1if0gnrf
+    - opt-mxach1if0gob2
+    - opt-mxach1if0gp1n
+    - opt-mxach1if0gq0o
+    - opt-mxach1if0grwh
+    - ex-mxoolnly05f3v
+    - opt-mxoolnly05ge6
+    - opt-mxoolnly05hkd
+    - opt-mxoolnly05iel
+    - opt-mxoolnly05jl2
+    - ex-mxach1if0giim
+    - opt-mxach1if0gjwa
+    - opt-mxach1if0gknq
+    - opt-mxach1if0gl8c
+    - opt-mxach1if0gmo0
+    - ex-mxoolnly05kdx
+    - opt-mxoolnly05l1c
+    - opt-mxoolnly05mky
+    - opt-mxoolnly05nty
+    - opt-mxoolnly05oxt
+    - ex-mxach1if0gs61
+    - ex-mxach1if0gtvo
+    - opt-mxach1if0gu48
+    - opt-mxach1if0gvsk
+    - opt-mxach1if0gwwe
+    - opt-mxach1if0gxxp
+    - card-mxach1ih0hoyj
+    - card-mxach1ih0hr2o
+    - ex-mxach1ih0i5uc
+    - ex-mxach1ih0i692
+    - ex-mxopjbqk00b2d
+    - opt-mxopjbqk00cbj
+    - opt-mxopjbqk00d77
+    - opt-mxopjbqk00ec9
+    - opt-mxopjbqk00fho
+    - ex-mxopjbqk00gm2
+    - opt-mxopjbqk00hou
+    - opt-mxopjbqk00irm
+    - opt-mxopjbqk00jhk
+    - opt-mxopjbqk00kvo
+    - ex-mxach1ih0i7tu
+    - opt-mxach1ih0i8wa
+    - opt-mxach1ih0i9jb
+    - opt-mxach1ih0iar0
+    - opt-mxach1ih0ibb1
+    - ex-mxach1ih0icky
+    - opt-mxach1ih0id5w
+    - opt-mxach1ih0ietd
+    - opt-mxach1ih0ifwv
+    - opt-mxach1ih0igzv

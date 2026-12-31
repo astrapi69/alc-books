@@ -1,0 +1,397 @@
+{
+  "id": "08-chapter-8-ci-integration-part-3",
+  "title": "Chapter 8: CI Integration (3/3)",
+  "description": "Third of three parts: what the history of earlier runs saves and what it overlooks, plus In Brief, the terms and the mutant of the chapter.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 15,
+  "cards": [
+    {
+      "id": "threshold",
+      "stable_id": "card-mybbkelf05mhp",
+      "front": "Threshold",
+      "back": "A value at which the build fails: With the percentage thresholds the project is below it, with `maxSurviving` above it. `mutationThreshold` applies to the share of detected mutants, `testStrengthThreshold` to test strength, `coverageThreshold` to line coverage. `maxSurviving` limits the number of undetected mutants.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    },
+    {
+      "id": "ratchet",
+      "stable_id": "card-mybbkelf05nc6",
+      "front": "Ratchet",
+      "back": "The rule: What was detected before must stay detected. It moves in one direction only.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    },
+    {
+      "id": "baseline-file",
+      "stable_id": "card-mybbkelf05oxc",
+      "front": "Baseline file",
+      "back": "The file the ratchet compares against, with one line per detected mutant. In Chapter 8 it is called `mutation-baseline.txt`, in Chapter 9 `legacy-baseline.txt`.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    },
+    {
+      "id": "test-strength",
+      "stable_id": "card-mybbkelf05pgt",
+      "front": "Test strength",
+      "back": "The share of killed mutants among those that tests reach.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    },
+    {
+      "id": "incremental-analysis",
+      "stable_id": "card-mybbkelf05qfk",
+      "front": "Incremental analysis",
+      "back": "PIT reuses results from earlier runs. It is switched on through `withHistory`, and since PIT 1.23.0 it needs a plugin of its own.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    },
+    {
+      "id": "target-classes",
+      "stable_id": "card-mybbkelf05rea",
+      "front": "Target classes",
+      "back": "The classes that are mutated (`targetClasses`). Without a setting, PIT takes all packages it finds.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-15",
+      "type": "theory",
+      "title": "The History in the Cache",
+      "body": "# The History in the Cache\n\nThe second way is the incremental analysis from Chapter 7. PIT remembers in a file what it has already checked and, on the next run, analyzes only what has changed. In a pipeline, every run starts on a fresh machine. So the file has to be kept between runs. GitHub Actions has a cache for that.\n\nOne of the projects this book measures on, the library `silly-collection`, did it this way until pull request 216 switched the history off. The excerpt shows the state before, commit bae66b9, and leaves out the pinning of the action to a fixed commit:\n\n```yaml\n- name: PIT history of this pull request\n  if: ${{ github.event_name == 'pull_request' }}\n  uses: actions/cache@v6\n  with:\n    path: build/pitHistory.txt\n    key: pit-history-pr-${{ github.event.pull_request.number }}-${{ github.sha }}\n    restore-keys: |\n      pit-history-pr-${{ github.event.pull_request.number }}-\n```\n\nMeasured on 1,347 mutants: in the first run of a pull request, PIT analyzed all mutants. In the repetition, it took all of them from the history and needed a tenth of the time; the whole Gradle call took less than half as long."
+    },
+    {
+      "id": "ex-cloze-machine",
+      "type": "exercise",
+      "theory_ref": "theory-15",
+      "title": "A fresh machine",
+      "exercise": {
+        "id": "ex-cloze-machine",
+        "stable_id": "ex-mybbkelf05so1",
+        "type": "cloze",
+        "prompt": "PIT remembers in a history file what it has already checked. In a pipeline, this file has to be kept between runs. Fill in the blank.",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "sentence": "In a pipeline, every run starts on a fresh ___.",
+        "blanks": [
+          {
+            "accept": [
+              "machine"
+            ], "stable_id": "blank-mybbkelf05t99"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "file",
+          "history",
+          "class"
+        ]
+      }
+    },
+    {
+      "id": "theory-16",
+      "type": "theory",
+      "title": "Two Decisions in the Cache",
+      "body": "# Two Decisions in the Cache\n\nTwo decisions are packed into these few lines.\n\n**The history belongs to the pull request.** The key contains its number. A pull request reads only what it wrote itself. Its first run is therefore always a full one.\n\n**The main branch never reads a history.** The condition limits the step to pull requests. The number a release depends on always comes from a full run. A faulty history can make a pull request look too good, but never a release."
+    },
+    {
+      "id": "ex-mc-key",
+      "type": "exercise",
+      "theory_ref": "theory-16",
+      "title": "The key of the cache",
+      "exercise": {
+        "id": "ex-mc-key",
+        "stable_id": "ex-mybbkelf05uh6",
+        "type": "multiple_choice",
+        "prompt": "In the cache step that `silly-collection` had until pull request 216, the key contains the number of the pull request. Why?",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "options": [
+          {
+            "text": "Because the history belongs to the pull request: it reads only what it wrote itself",
+            "correct": true, "stable_id": "opt-mybbkelf05vbn"
+          },
+          {
+            "text": "So that every pull request takes over the history of the others", "stable_id": "opt-mybbkelf05w4l"
+          },
+          {
+            "text": "So that the main branch can read the history", "stable_id": "opt-mybbkelf05xr7"
+          },
+          {
+            "text": "So that the first run of a pull request doesn't have to be a full one", "stable_id": "opt-mybbkelf05yc6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-17",
+      "type": "theory",
+      "title": "What the History Overlooks",
+      "body": "# What the History Overlooks\n\nThe question remains whether the history notices when someone damages the tests. The companion project measured this, with Maven and, for this experiment, extended by five small classes and their tests. A first run writes the history: 27 of 28 mutants detected. Then, per row, exactly one change follows, and after it two runs on the same machine, a full one and one that reads the history. If the two reports differ, the history has taken over a result that is no longer correct.\n\n| The one change | Full run | Run with history |\n| --- | --- | --- |\n| None | 27 of 28 detected | 27, same |\n| A test class deleted | 25 | 25, same |\n| One test deleted from a test class | 26 | 26, same |\n| New test class that kills a survivor | 28 | 28, same |\n| The assertion lives in a helper class, and only that one gets weaker | 25 | 27, two mutants killed wrongly |\n| A called class returns a different boundary value | 26 | 27, one killed wrongly |\n| The test class deleted whose tests triggered two timeouts | 22 | 24, both timeouts taken over |\n| Only one test deleted from this test class | 24 | 25, one timeout taken over |"
+    },
+    {
+      "id": "ex-mc-deviation",
+      "type": "exercise",
+      "theory_ref": "theory-17",
+      "title": "What a deviation means",
+      "exercise": {
+        "id": "ex-mc-deviation",
+        "stable_id": "ex-mybbkelf05zh9",
+        "type": "multiple_choice",
+        "prompt": "In the experiment with the history, a full run and a run that reads the history follow each change. The two reports differ. What does that mean?",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "options": [
+          {
+            "text": "The history has taken over a result that is no longer correct",
+            "correct": true, "stable_id": "opt-mybbkelf060r9"
+          },
+          {
+            "text": "The full run created mutants wrongly", "stable_id": "opt-mybbkelf061vp"
+          },
+          {
+            "text": "The run with history found additional mutants", "stable_id": "opt-mybbkelf0624k"
+          },
+          {
+            "text": "The tests were red in both runs", "stable_id": "opt-mybbkelf063dr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-18",
+      "type": "theory",
+      "title": "What Happens to the Test Class",
+      "body": "# What Happens to the Test Class\n\nThe table has three lessons.\n\n**The history notices what happens to the test class itself, except for earlier timeouts.** A deleted test class, a deleted test, a new test class: in these three cases, the run with history matched the full one mutant for mutant. The mutants concerned had been killed in the first run or had survived."
+    },
+    {
+      "id": "ex-cloze-timeouts",
+      "type": "exercise",
+      "theory_ref": "theory-18",
+      "title": "What the history notices",
+      "exercise": {
+        "id": "ex-cloze-timeouts",
+        "stable_id": "ex-mybbkelf0643v",
+        "type": "cloze",
+        "prompt": "In the experiment, a first run was followed each time by exactly one change, then by a full run and one that reads the history, and the two reports were compared. Fill in the blank.",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "sentence": "The history notices what happens to the test class itself, except for earlier ___.",
+        "blanks": [
+          {
+            "accept": [
+              "timeouts"
+            ], "stable_id": "blank-mybbkelf065js"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "survivors",
+          "helper classes",
+          "test classes"
+        ]
+      }
+    },
+    {
+      "id": "theory-19",
+      "type": "theory",
+      "title": "Around the Next Corner, the History Is Blind",
+      "body": "# Around the Next Corner, the History Is Blind\n\n**Around the next corner, it is blind.** In the fifth row of the table, the test calls a helper class that does the comparing for it. If only the helper class gets weaker, the test class stays identical byte for byte, and the history takes over “killed.” The same happens when it is not the mutated class that changes but a class that it calls. The source code explains it: PIT detects a change by a hash over the class, its superclass, and its outer class. What a class calls doesn't go in. PIT's documentation doesn't hide this. It calls the incremental analysis experimental and the assumption about dependencies “currently unproven.”"
+    },
+    {
+      "id": "ex-mc-history",
+      "type": "exercise",
+      "theory_ref": "theory-19",
+      "title": "What the history overlooks",
+      "exercise": {
+        "id": "ex-mc-history",
+        "stable_id": "ex-mybbkelf066s8",
+        "type": "multiple_choice",
+        "prompt": "Which change does the run with history not notice?",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "options": [
+          {
+            "text": "Only the helper class that holds the assertion gets weaker.",
+            "correct": true, "stable_id": "opt-mybbkelf067iz"
+          },
+          {
+            "text": "A test class is deleted, and its mutants had been killed or had survived in the first run.", "stable_id": "opt-mybbkelf068vb"
+          },
+          {
+            "text": "A single test is deleted from a test class, and its mutants had been killed or had survived in the first run.", "stable_id": "opt-mybbkelf0691p"
+          },
+          {
+            "text": "A new test class kills a survivor.", "stable_id": "opt-mybbkelf06avs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-20",
+      "type": "theory",
+      "title": "An Earlier Timeout Stays Put",
+      "body": "# An Earlier Timeout Stays Put\n\n**An earlier timeout stays put.** If a mutant ran into the time limit in the first run, the history takes over the result as long as the mutated class is unchanged. It doesn't look at the tests in doing so. In the experiment, two mutants still counted as detected although their test class was deleted and the full run reported them with no coverage at all.\n\nAll discrepancies go in the same direction: the run with history looks better than the full one. A pull request can thus look greener than it is. That is why the two decisions from above count double. The history is a shortcut for the pull request, and the full run on the main branch remains the yardstick.\n\n`silly-collection` later went one step further and, with pull request 216, switched the history off for pull requests too. The deciding factor was the ratchet from the second part of this chapter. It compares full runs only, because a run with history can look better than it is."
+    },
+    {
+      "id": "ex-cloze-main-branch",
+      "type": "exercise",
+      "theory_ref": "theory-20",
+      "title": "The yardstick",
+      "exercise": {
+        "id": "ex-cloze-main-branch",
+        "stable_id": "ex-mybbkelf06bh4",
+        "type": "cloze",
+        "prompt": "The history in the cache makes the run of a pull request faster, but it can make it look better than it is. Fill in the blank.",
+        "card_ids": [
+          "incremental-analysis"
+        ],
+        "sentence": "The history is a shortcut for the pull request, and the full run on the ___ remains the yardstick.",
+        "blanks": [
+          {
+            "accept": [
+              "main branch"
+            ], "stable_id": "blank-mybbkelf06cw3"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "developer machine",
+          "cache",
+          "server"
+        ]
+      }
+    },
+    {
+      "id": "theory-21",
+      "type": "theory",
+      "title": "In Brief",
+      "body": "# In Brief\n\n- A threshold far below the current level doesn't protect against decay. Set it just below.\n- Test strength doesn't notice when code loses its tests altogether, line coverage doesn't notice weakened tests. `mutationThreshold` and `maxSurviving` notice both.\n- A ratchet compares with the previous state, here a file in the repository, and names the mutants that no longer die.\n- Checking only changed code works for free via `targetClasses` from the Git diff or via the history in the cache. The full run on the main branch remains necessary.\n- The history notices changes to the test class itself if the mutant had been killed or had survived before. It overlooks a weakened helper class, a changed called class, and an earlier timeout.\n- A ratchet needs full runs. That is why `silly-collection` switched the history off for pull requests too.\n- PIT requires a green test suite. A flaky test also stops the mutation run."
+    },
+    {
+      "id": "ex-mc-brief",
+      "type": "exercise",
+      "theory_ref": "theory-21",
+      "title": "Threshold and current level",
+      "exercise": {
+        "id": "ex-mc-brief",
+        "stable_id": "ex-mybbkelf06d4j",
+        "type": "multiple_choice",
+        "prompt": "A team sets a threshold for the mutation run. Which statement sums up the chapter on this?",
+        "card_ids": [
+          "threshold"
+        ],
+        "options": [
+          {
+            "text": "A threshold far below the current level doesn't protect against decay: set it just below",
+            "correct": true, "stable_id": "opt-mybbkelf06eam"
+          },
+          {
+            "text": "A threshold far below the current level is the safest", "stable_id": "opt-mybbkelf06fj5"
+          },
+          {
+            "text": "Test strength notices when code loses its tests altogether, line coverage notices weakened tests", "stable_id": "opt-mybbkelf06gaf"
+          },
+          {
+            "text": "Checking only changed code replaces the full run on the main branch", "stable_id": "opt-mybbkelf06hjw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "The terms of the chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mybbkelf06ibp",
+        "type": "matching",
+        "prompt": "Match each term to its meaning.",
+        "card_ids": [
+          "threshold",
+          "ratchet",
+          "baseline-file",
+          "test-strength",
+          "incremental-analysis",
+          "target-classes"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant of the Chapter",
+      "body": "# Mutant of the Chapter\n\nA team takes over a ten-year-old project. The first mutation run takes forty minutes and ends at 41 percent detected mutants. The team lead wants to put a threshold into the pipeline.\n\nAt 41 percent, every build is green, and the number says nothing. At 80 percent, every build is red, and nobody can work anymore. Which rule from this chapter fits this project, and why isn't it a percentage threshold? The solution is at the start of Chapter 9."
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Which rule fits?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mybbkelf06jsv",
+        "type": "multiple_choice",
+        "prompt": "A ten-year-old project stands at 41 percent detected mutants, and the full run takes forty minutes. Which rule do you put into the pipeline?",
+        "card_ids": [
+          "ratchet",
+          "threshold"
+        ],
+        "options": [
+          {
+            "text": "The ratchet: it holds the state as a list and asks whether anything has been lost.",
+            "correct": true, "stable_id": "opt-mybbkelf06k06"
+          },
+          {
+            "text": "A `mutationThreshold` of 80: it shows the team where to go.", "stable_id": "opt-mybbkelf06l3l"
+          },
+          {
+            "text": "A `mutationThreshold` just below 41: it notices every swap of two mutants.", "stable_id": "opt-mybbkelf06m0b"
+          },
+          {
+            "text": "A `testStrengthThreshold`: it also notices when code loses its tests altogether.", "stable_id": "opt-mybbkelf06nzz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-solution",
+      "type": "theory",
+      "title": "The Solution",
+      "body": "# The Solution\n\nThe rule is the ratchet. It doesn't ask how good the project is. It asks whether anything has been lost. For a project at 41 percent, that is the only question that can already be answered with yes or no today.\n\nA percentage threshold doesn't fit, for two reasons. The first is already in the task: at 41 every build is green as long as nothing gross is lost, at 80 every build is red. The second is more fundamental. A percentage holds the state as a number and not as a list. If one mutant newly dies and another newly survives, the number stays the same. This exact swap is measured in Chapter 9.\n\nThe forty minutes were also in the task, even though nobody asked about them. A run of that length doesn't belong in every pull request. Chapters 7 and 8 showed the means against it, and at the end of Chapter 9 they appear in context.\n\nFrom the book *Mutation Testing in Practice*, Chapter 8 and the start of Chapter 9."
+    }
+  ]
+}
