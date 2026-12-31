@@ -1,0 +1,360 @@
+{
+  "id": "09-chapter-9-legacy-code-part-2",
+  "title": "Chapter 9: Legacy Code (2/2)",
+  "description": "Second of two parts: improve old code when you touch it, check new code strictly and the temptation to exclude code, plus In Brief, the terms and the mutant of the chapter.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 14,
+  "cards": [
+    {
+      "id": "test-strength",
+      "stable_id": "card-mybbkelf06or7",
+      "front": "Test strength",
+      "back": "The share of killed mutants among those that tests reach.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-9",
+        "terms"
+      ]
+    },
+    {
+      "id": "ratchet",
+      "stable_id": "card-mybbkelf06pqk",
+      "front": "Ratchet",
+      "back": "The rule: What was detected before must stay detected. It moves in one direction only.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-9",
+        "terms"
+      ]
+    },
+    {
+      "id": "baseline-file",
+      "stable_id": "card-mybbkelf06qrd",
+      "front": "Baseline file",
+      "back": "The file the ratchet compares against, with one line per detected mutant. In Chapter 8 it is called `mutation-baseline.txt`, in Chapter 9 `legacy-baseline.txt`.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-9",
+        "terms"
+      ]
+    },
+    {
+      "id": "boy-scout-rule",
+      "stable_id": "card-mybbkelf06ro2",
+      "front": "Boy Scout rule",
+      "back": "Whoever touches a class leaves its tests better than they found them.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-9",
+        "terms"
+      ]
+    },
+    {
+      "id": "exclusion",
+      "stable_id": "card-mybbkelf06six",
+      "front": "Exclusion",
+      "back": "A setting that exempts classes, methods, or calls from mutation (`excludedClasses`, `excludedMethods`, `avoidCallsTo`). An exclusion describes a kind of code, not an inconvenient location, and needs a reason.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-9",
+        "terms"
+      ]
+    },
+    {
+      "id": "threshold",
+      "stable_id": "card-mybbkelf06t8y",
+      "front": "Threshold",
+      "back": "A value at which the build fails: With the percentage thresholds the project is below it, with `maxSurviving` above it. `mutationThreshold` applies to the share of detected mutants, `testStrengthThreshold` to test strength, `coverageThreshold` to line coverage. `maxSurviving` limits the number of undetected mutants.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-9",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-8",
+      "type": "theory",
+      "title": "The Boy Scout Rule",
+      "body": "# The Boy Scout Rule\n\nThe legacy debt doesn't shrink by itself. It shrinks when a simple rule applies: whoever touches a class leaves its tests better than they were when found.\n\nSuppose the late fee is to change. Before anyone touches `LateFee`, they bring the tests up to date: the exact value for 60 days, plus the two values on either side of the limit, 30 and 31 days. That is the craft from Chapter 6. The run afterward:\n\n```text\n>> Generated 12 mutations Killed 7 (58%)\n>> Mutations with no coverage 5. Test strength 100%\n```\n\nAll four mutants of `LateFee` die. The ratchet reports three additions and fails, as described in Chapter 8. The pull request rewrites the file, and the diff shows three new lines:\n\n```text\n> ...legacy.LateFee | fee | ConditionalsBoundaryMutator | changed conditional boundary\n> ...legacy.LateFee | fee | MathMutator | Replaced integer division with multiplication\n> ...legacy.LateFee | fee | PrimitiveReturnsMutator | replaced int return with 0 ...\n```\n\nNow there are seven lines, and the three new ones are protected from this moment just like the four old ones. That is the difference from a cleanup campaign. After a cleanup campaign a better number sits in a report, and nothing stops it from falling again. Here every gain locks in.\n\nThe test strength is at 100 percent, the mutation score at 58. The five mutants of `InvoiceNumber` are still there. They wait until someone touches this class."
+    },
+    {
+      "id": "ex-free-boy-scout",
+      "type": "exercise",
+      "theory_ref": "theory-8",
+      "title": "The rule for old code",
+      "exercise": {
+        "id": "ex-free-boy-scout",
+        "stable_id": "ex-mybbkelf06u6r",
+        "type": "free_text",
+        "prompt": "Whoever touches a class leaves its tests better than they were when found. What is this rule called?",
+        "card_ids": [
+          "boy-scout-rule"
+        ],
+        "accept": [
+          "Boy Scout rule",
+          "the Boy Scout rule",
+          "Boy-Scout rule"
+        ],
+        "distractors": [
+          "ratchet",
+          "threshold"
+        ],
+        "hint": "It applies to every class you touch anyway."
+      }
+    },
+    {
+      "id": "theory-9",
+      "type": "theory",
+      "title": "New Code",
+      "body": "# New Code\n\nThe ratchet has a limit that Chapter 8 already named: its file contains only detected mutants. In old code this limit becomes a problem, because new code is added every week, and it shouldn't look like the old code.\n\nMeasured on a new class `Reminder` with one method and a test that only checks `>= 0`:\n\n```text\n>> Generated 14 mutations Killed 4 (29%)\n>> Mutations with no coverage 5. Test strength 44%\n```\n\nTwo new mutants, both survive. The score falls from 33 to 29 percent, and the ratchet is green. From its point of view nothing was lost: the four mutants in the file still die."
+    },
+    {
+      "id": "ex-mc-ratchet-new-code",
+      "type": "exercise",
+      "theory_ref": "theory-9",
+      "title": "Why the ratchet stays green",
+      "exercise": {
+        "id": "ex-mc-ratchet-new-code",
+        "stable_id": "ex-mybbkelf06vgb",
+        "type": "multiple_choice",
+        "prompt": "A new class `Reminder` has a test that only checks `>= 0`. Two new mutants survive, the score falls from 33 to 29 percent, and the ratchet stays green. Why?",
+        "card_ids": [
+          "ratchet"
+        ],
+        "options": [
+          {
+            "text": "Its file contains only detected mutants, and the four in the file still die.",
+            "correct": true, "stable_id": "opt-mybbkelf06weu"
+          },
+          {
+            "text": "It checks only the class `LateFee`.", "stable_id": "opt-mybbkelf06xom"
+          },
+          {
+            "text": "It computes from the score, and that is far above threshold 80.", "stable_id": "opt-mybbkelf06y03"
+          },
+          {
+            "text": "It never includes new classes in the run.", "stable_id": "opt-mybbkelf06z96"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-10",
+      "type": "theory",
+      "title": "A Second Rule for New Code",
+      "body": "# A Second Rule for New Code\n\nFor new code a second rule is therefore needed, and it may be strict. Chapter 8 showed how to pass the changed classes as the target. A threshold that would be unreachable for the whole project fits this small slice:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nif [ -n \"${changed}\" ]; then\n    mvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\" -DmutationThreshold=80\nfi\n```\n\n| New class with | Ratchet | Changed classes, threshold 80 |\n| --- | --- | --- |\n| a weak test | Green | Red: 0 of 2 detected |\n| a good test | Red, until the file has two new lines | Green: 2 of 2 detected |\n\nThe two rules share the work. The ratchet guards what is already detected, across the whole project. The threshold on the changed classes demands that new code is checked from the start. Neither demands that someone pays off the legacy debt of the whole project before they are allowed to work.\n\nThreshold 80 is a rule of thumb and not a measured recommendation. Only its place matters: it applies to what the pull request changes, and not to what it finds."
+    },
+    {
+      "id": "ex-mc-new-code",
+      "type": "exercise",
+      "theory_ref": "theory-10",
+      "title": "New code",
+      "exercise": {
+        "id": "ex-mc-new-code",
+        "stable_id": "ex-mybbkelf070wj",
+        "type": "multiple_choice",
+        "prompt": "A new class with a weak test: the ratchet stays green, the score falls from 33 to 29 percent. What does new code need in addition?",
+        "card_ids": [
+          "ratchet",
+          "threshold"
+        ],
+        "options": [
+          {
+            "text": "A threshold on the changed classes, 80 in the book.",
+            "correct": true, "stable_id": "opt-mybbkelf071wa"
+          },
+          {
+            "text": "A percentage threshold of 80 for the whole project.", "stable_id": "opt-mybbkelf072wg"
+          },
+          {
+            "text": "Nothing, because the ratchet also notices poorly tested new code.", "stable_id": "opt-mybbkelf073hq"
+          },
+          {
+            "text": "An exclusion for the new class.", "stable_id": "opt-mybbkelf074kl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-11",
+      "type": "theory",
+      "title": "Two Consequences of the Split",
+      "body": "# Two Consequences of the Split\n\nYou should know two consequences of this division before the first pull request gets stuck on them. The first is measured, the second derived.\n\nThe first is the gap from Chapter 8. The run on the changed classes sees only changed production classes. Anyone who brings only the tests of `LateFee` up to date under the Boy Scout rule changes no production class: the list stays empty, and the run is skipped. The gain shows only in the full run, and only there does the ratchet demand the new lines.\n\nThe second hits the opposite direction. Anyone who changes one line in an old class gets its entire legacy debt into their run, with the strict threshold. That is the Boy Scout rule as a pipeline step, and it is intended. But it can mean that a small fix to a large, poorly tested class fails at the threshold. A team needs an agreement for this case."
+    },
+    {
+      "id": "ex-mc-only-tests-updated",
+      "type": "exercise",
+      "theory_ref": "theory-11",
+      "title": "Only the tests updated",
+      "exercise": {
+        "id": "ex-mc-only-tests-updated",
+        "stable_id": "ex-mybbkelf075zm",
+        "type": "multiple_choice",
+        "prompt": "Someone brings only the tests of `LateFee` up to date under the Boy Scout rule and changes no production class. What happens in the run on the changed classes?",
+        "card_ids": [
+          "boy-scout-rule",
+          "threshold"
+        ],
+        "options": [
+          {
+            "text": "It is skipped. The gain shows only in the full run.",
+            "correct": true, "stable_id": "opt-mybbkelf0764n"
+          },
+          {
+            "text": "It checks `LateFee` with threshold 80 and fails.", "stable_id": "opt-mybbkelf077d8"
+          },
+          {
+            "text": "It reports three new lines for the baseline file.", "stable_id": "opt-mybbkelf078vr"
+          },
+          {
+            "text": "It checks the whole project with threshold 80.", "stable_id": "opt-mybbkelf079de"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-12",
+      "type": "theory",
+      "title": "The Temptation to Exclude",
+      "body": "# The Temptation to Exclude\n\nThere is a faster way to a better number. PIT can exclude classes, and Chapter 5 showed what that is meant for: generated code, pure data classes. The same switch also works for code that is merely inconvenient.\n\nMeasured with `-DexcludedClasses` for the untested class `InvoiceNumber`:\n\n| Run | Mutants | Detected | Score | Line coverage |\n| --- | --- | --- | --- | --- |\n| Whole package | 12 | 4 | 33% | 6 of 11 |\n| Without `InvoiceNumber` | 7 | 4 | 57% | 6 of 6 |\n\nFrom 33 to 57 percent, and the line coverage rises to 100. No test got better. Fewer questions were asked, that's all.\n\nAn exclusion is therefore a decision that belongs in the review like a code change, with a reason next to it. “Generated” is a reason. “Has no tests” is not. And anyone who compares two projects or two states by score must first compare the exclusions."
+    },
+    {
+      "id": "ex-mc-exclusion",
+      "type": "exercise",
+      "theory_ref": "theory-12",
+      "title": "From 33 to 57 percent",
+      "exercise": {
+        "id": "ex-mc-exclusion",
+        "stable_id": "ex-mybbkelf07ayv",
+        "type": "multiple_choice",
+        "prompt": "With `-DexcludedClasses` for `InvoiceNumber`, the score rises from 33 to 57 percent. What follows?",
+        "card_ids": [
+          "exclusion"
+        ],
+        "options": [
+          {
+            "text": "No test got better, fewer questions were asked.",
+            "correct": true, "stable_id": "opt-mybbkelf07b69"
+          },
+          {
+            "text": "The tests of `InvoiceNumber` got better.", "stable_id": "opt-mybbkelf07cko"
+          },
+          {
+            "text": "The legacy debt is paid off.", "stable_id": "opt-mybbkelf07dtm"
+          },
+          {
+            "text": "An exclusion has no consequences for comparing two scores.", "stable_id": "opt-mybbkelf07ehr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-13",
+      "type": "theory",
+      "title": "In Brief",
+      "body": "# In Brief\n\n- The first run in old code shows two debts: mutants without coverage and mutants that survive despite a test. The test strength separates them.\n- A percentage threshold and `maxSurviving` compute with sums. If one mutant newly dies and another newly survives, they see nothing.\n- The ratchet freezes the state as a list. The build is green at today's score, and from today on every loss is noticed, as long as the lines of the file tell the mutants apart.\n- The ratchet doesn't notice new code as long as it is poorly tested. That needs a threshold on the changed classes.\n- Whoever touches a class brings its tests up to date. Every gain is locked into the file.\n- An exclusion raises the score without any test getting better. It needs a reason."
+    },
+    {
+      "id": "ex-cloze-exclusion-brief",
+      "type": "exercise",
+      "theory_ref": "theory-13",
+      "title": "What an exclusion does not change",
+      "exercise": {
+        "id": "ex-cloze-exclusion-brief",
+        "stable_id": "ex-mybbkelf07fwd",
+        "type": "cloze",
+        "prompt": "An exclusion in PIT makes the score rise without any change to the tests. Fill in the blank.",
+        "card_ids": [
+          "exclusion"
+        ],
+        "sentence": "An exclusion raises the score without any test getting ___.",
+        "blanks": [
+          {
+            "accept": [
+              "better"
+            ], "stable_id": "blank-mybbkelf07ghi"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "worse",
+          "faster",
+          "shorter"
+        ]
+      }
+    },
+    {
+      "id": "ex-match-terms",
+      "type": "exercise",
+      "title": "The terms of the chapter",
+      "exercise": {
+        "id": "ex-match-terms",
+        "stable_id": "ex-mybbkelf07him",
+        "type": "matching",
+        "prompt": "Match each term to its meaning.",
+        "card_ids": [
+          "test-strength",
+          "ratchet",
+          "baseline-file",
+          "boy-scout-rule",
+          "exclusion",
+          "threshold"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant of the Chapter",
+      "body": "# Mutant of the Chapter\n\nHalf a year later the procedure works. The file has grown from 4,100 to 5,300 lines. The department head has heard of it and wants more: from next quarter on, the mutation score of every team is to appear on a shared overview, as a ranking, and to feed into the performance targets.\n\nWhat will happen to the number in the months after? Take the measurement from the section on exclusions as a hint. And which metric would you offer the department head instead? The solution is at the beginning of Chapter 10."
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "What happens to the number?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mybbkelf07i6i",
+        "type": "multiple_choice",
+        "prompt": "The mutation score of every team is to appear as a ranking and feed into the performance targets. What will happen to the number in the months after?",
+        "card_ids": [
+          "exclusion",
+          "baseline-file"
+        ],
+        "options": [
+          {
+            "text": "It will very likely rise, and not a single test has to get better for that.",
+            "correct": true, "stable_id": "opt-mybbkelf07j21"
+          },
+          {
+            "text": "It rises only when the teams' tests get better.", "stable_id": "opt-mybbkelf07ktj"
+          },
+          {
+            "text": "It stays the same because the ratchet prevents every change.", "stable_id": "opt-mybbkelf07lov"
+          },
+          {
+            "text": "It falls because the teams generate more mutants.", "stable_id": "opt-mybbkelf07m4e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-solution",
+      "type": "theory",
+      "title": "The Solution",
+      "body": "# The Solution\n\nThe number will very likely rise, and not a single test has to get better for that. This is no accusation against the teams. It is what Goodhart's law from Chapter 1 warns about: when a metric becomes a target, the cheapest way to it is close at hand.\n\nHow cheap the ways are can be measured. The package `legacy` from Chapter 9 stands at 33 percent. The following runs change not a single test. They change only what is asked.\n\n| Run | Mutants | Detected | Score |\n|----------------------------------------------------|-----------------|----------------|---------------|\n| As it is | 12 | 4 | 33% |\n| The group `STRONGER` instead of the default operators | 15 | 4 | 27% |\n| The untested class excluded | 7 | 4 | 57% |\n| Only the Math operator | 3 | 2 | 67% |\n| Only the well-tested class as target | 3 | 3 | 100% |\n\nFive runs, the same tests, and the score lies between 27 and 100 percent. Every row is a setting for which a reason can be given. Exclusions are allowed, and Chapter 5 itself names generated code and pure data classes as the typical use, even if “has no tests” is expressly no reason according to Chapter 9. The choice of operators is configuration. Restricting the run to “the core” sounds like sensible prioritization.\n\nOn a ranking, team A then stands at 100 percent ahead of team B at 27. Team B has the same tests and asks more, and differently.\n\nThe second question of the task, which metric instead, is answered by the column “Detected.” That is the metric the department head can get: how many lines have been added.\n\nFrom the book *Mutation Testing in Practice*, Chapter 9 and the start of Chapter 10."
+    }
+  ]
+}

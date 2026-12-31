@@ -1,0 +1,360 @@
+{
+  "id": "09-kapitel-9-legacy-code-teil-2",
+  "title": "Kapitel 9: Legacy-Code (2/2)",
+  "description": "Zweiter von zwei Teilen: Altes beim Anfassen verbessern, Neues streng prüfen und die Versuchung, Code auszuschließen, dazu Kurz gefasst, die Begriffe und der Mutant des Kapitels.",
+  "target_language": "de",
+  "source_language": "de",
+  "domain": "software",
+  "estimated_minutes": 14,
+  "cards": [
+    {
+      "id": "teststaerke",
+      "stable_id": "card-mybbkelb01zz6",
+      "front": "Teststärke",
+      "back": "Anteil der getöteten Mutanten an denen, die von Tests erreicht werden.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-9",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "sperrklinke",
+      "stable_id": "card-mybbkelb020ea",
+      "front": "Sperrklinke",
+      "back": "Die Regel: Was vorher erkannt wurde, muss weiter erkannt werden. Sie bewegt sich nur in eine Richtung.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-9",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "vergleichsdatei",
+      "stable_id": "card-mybbkelb021i2",
+      "front": "Vergleichsdatei",
+      "back": "Die Datei, mit der die Sperrklinke vergleicht, mit einer Zeile je erkannten Mutanten. In Kapitel 8 heißt sie `mutation-baseline.txt`, in Kapitel 9 `legacy-baseline.txt`.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-9",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "pfadfinderregel",
+      "stable_id": "card-mybbkelb022qh",
+      "front": "Pfadfinderregel",
+      "back": "Wer eine Klasse anfasst, hinterlässt ihre Tests besser, als er sie vorgefunden hat.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "kapitel-9",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "ausschluss",
+      "stable_id": "card-mybbkelb023yl",
+      "front": "Ausschluss",
+      "back": "Eine Einstellung, die Klassen, Methoden oder Aufrufe von der Mutation ausnimmt (`excludedClasses`, `excludedMethods`, `avoidCallsTo`). Ein Ausschluss beschreibt eine Art von Code, nicht eine unbequeme Stelle, und braucht einen Grund.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-9",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "schwelle",
+      "stable_id": "card-mybbkelb0245o",
+      "front": "Schwelle",
+      "back": "Ein Wert, an dem der Build scheitert: Bei den Prozentschwellen liegt das Projekt darunter, bei `maxSurviving` darüber. `mutationThreshold` gilt dem Anteil erkannter Mutanten, `testStrengthThreshold` der Teststärke, `coverageThreshold` der Zeilenabdeckung. `maxSurviving` begrenzt die Zahl der nicht erkannten Mutanten.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-9",
+        "begriffe"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-8",
+      "type": "theory",
+      "title": "Die Pfadfinderregel",
+      "body": "# Die Pfadfinderregel\n\nDie Altlast schrumpft nicht von selbst. Sie schrumpft, wenn eine einfache Regel gilt: Wer eine Klasse anfasst, hinterlässt ihre Tests besser, als er sie vorgefunden hat.\n\nAngenommen, die Mahngebühr soll sich ändern. Bevor jemand `LateFee` anfasst, zieht er die Tests nach: den genauen Wert für 60 Tage, dazu die beiden Werte links und rechts der Grenze, 30 und 31 Tage. Das ist das Handwerk aus Kapitel 6. Der Lauf danach:\n\n```text\n>> Generated 12 mutations Killed 7 (58%)\n>> Mutations with no coverage 5. Test strength 100%\n```\n\nAlle vier Mutanten von `LateFee` sterben. Die Sperrklinke meldet drei Zugänge und schlägt fehl, wie in Kapitel 8 beschrieben. Der Pull Request schreibt die Datei neu, und im Diff stehen drei neue Zeilen:\n\n```text\n> ...legacy.LateFee | fee | ConditionalsBoundaryMutator | changed conditional boundary\n> ...legacy.LateFee | fee | MathMutator | Replaced integer division with multiplication\n> ...legacy.LateFee | fee | PrimitiveReturnsMutator | replaced int return with 0 ...\n```\n\nJetzt sind es sieben Zeilen, und die drei neuen sind ab diesem Moment so geschützt wie die vier alten. Darin liegt der Unterschied zu einer Aufräumaktion. Nach einer Aufräumaktion steht eine bessere Zahl in einem Bericht, und nichts hindert sie daran, wieder zu fallen. Hier rastet jeder Gewinn ein.\n\nDie Teststärke steht bei 100 Prozent, der Mutation Score bei 58. Die fünf Mutanten von `InvoiceNumber` sind weiter da. Sie warten, bis jemand diese Klasse anfasst."
+    },
+    {
+      "id": "ex-free-pfadfinder",
+      "type": "exercise",
+      "theory_ref": "theory-8",
+      "title": "Die Regel für alten Code",
+      "exercise": {
+        "id": "ex-free-pfadfinder",
+        "stable_id": "ex-mybbkelb025ul",
+        "type": "free_text",
+        "prompt": "Wer eine Klasse anfasst, hinterlässt ihre Tests besser, als er sie vorgefunden hat. Wie heißt diese Regel?",
+        "card_ids": [
+          "pfadfinderregel"
+        ],
+        "accept": [
+          "Pfadfinderregel",
+          "die Pfadfinderregel",
+          "Pfadfinder-Regel"
+        ],
+        "distractors": [
+          "Sperrklinke",
+          "Schwelle"
+        ],
+        "hint": "Sie gilt für jede Klasse, die du ohnehin anfasst."
+      }
+    },
+    {
+      "id": "theory-9",
+      "type": "theory",
+      "title": "Neuer Code",
+      "body": "# Neuer Code\n\nDie Sperrklinke hat eine Grenze, die Kapitel 8 schon genannt hat: In ihrer Datei stehen nur erkannte Mutanten. In altem Code wird diese Grenze zum Problem, denn dort kommt jede Woche neuer Code hinzu, und er soll nicht so aussehen wie der alte.\n\nGemessen an einer neuen Klasse `Reminder` mit einer Methode und einem Test, der nur `>= 0` prüft:\n\n```text\n>> Generated 14 mutations Killed 4 (29%)\n>> Mutations with no coverage 5. Test strength 44%\n```\n\nZwei neue Mutanten, beide überleben. Der Score fällt von 33 auf 29 Prozent, und die Sperrklinke ist grün. Aus ihrer Sicht ist nichts verloren gegangen: Die vier Mutanten der Datei sterben noch."
+    },
+    {
+      "id": "ex-mc-sperrklinke-neuer-code",
+      "type": "exercise",
+      "theory_ref": "theory-9",
+      "title": "Warum die Sperrklinke grün bleibt",
+      "exercise": {
+        "id": "ex-mc-sperrklinke-neuer-code",
+        "stable_id": "ex-mybbkelb0261c",
+        "type": "multiple_choice",
+        "prompt": "Eine neue Klasse `Reminder` hat einen Test, der nur `>= 0` prüft. Zwei neue Mutanten überleben, der Score fällt von 33 auf 29 Prozent, und die Sperrklinke bleibt grün. Warum?",
+        "card_ids": [
+          "sperrklinke"
+        ],
+        "options": [
+          {
+            "text": "In ihrer Datei stehen nur erkannte Mutanten, und die vier der Datei sterben noch.",
+            "correct": true, "stable_id": "opt-mybbkelb027bp"
+          },
+          {
+            "text": "Sie prüft nur die Klasse `LateFee`.", "stable_id": "opt-mybbkelb028wo"
+          },
+          {
+            "text": "Sie rechnet mit dem Score, und der liegt weit über der Schwelle 80.", "stable_id": "opt-mybbkelb029kj"
+          },
+          {
+            "text": "Neue Klassen nimmt sie nie in den Lauf auf.", "stable_id": "opt-mybbkelb02ayl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-10",
+      "type": "theory",
+      "title": "Eine zweite Regel für neuen Code",
+      "body": "# Eine zweite Regel für neuen Code\n\nFür neuen Code braucht es deshalb eine zweite Regel, und sie darf streng sein. Kapitel 8 hat gezeigt, wie sich die geänderten Klassen als Ziel übergeben lassen. Auf diesen kleinen Ausschnitt passt eine Schwelle, die für das ganze Projekt unerreichbar wäre:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nif [ -n \"${changed}\" ]; then\n    mvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\" -DmutationThreshold=80\nfi\n```\n\n| Neue Klasse mit | Sperrklinke | Geänderte Klassen, Schwelle 80 |\n| --- | --- | --- |\n| schwachem Test | Grün | Rot: 0 von 2 erkannt |\n| gutem Test | Rot, bis die Datei zwei neue Zeilen hat | Grün: 2 von 2 erkannt |\n\nDie beiden Regeln teilen sich die Arbeit. Die Sperrklinke bewacht, was schon erkannt wird, im ganzen Projekt. Die Schwelle auf den geänderten Klassen verlangt, dass Neues von Anfang an geprüft ist. Keine der beiden verlangt, dass jemand die Altlast des ganzen Projekts abträgt, bevor er arbeiten darf.\n\nDie Schwelle 80 ist ein Erfahrungswert und keine gemessene Empfehlung. Wichtig ist nur ihr Ort: Sie gilt für das, was der Pull Request ändert, und nicht für das, was er vorfindet."
+    },
+    {
+      "id": "ex-mc-neuer-code",
+      "type": "exercise",
+      "theory_ref": "theory-10",
+      "title": "Neuer Code",
+      "exercise": {
+        "id": "ex-mc-neuer-code",
+        "stable_id": "ex-mybbkelb02bxu",
+        "type": "multiple_choice",
+        "prompt": "Eine neue Klasse mit einem schwachen Test: Die Sperrklinke bleibt grün, der Score fällt von 33 auf 29 Prozent. Was braucht neuer Code zusätzlich?",
+        "card_ids": [
+          "sperrklinke",
+          "schwelle"
+        ],
+        "options": [
+          {
+            "text": "Eine Schwelle auf den geänderten Klassen, im Buch 80.",
+            "correct": true, "stable_id": "opt-mybbkelb02cho"
+          },
+          {
+            "text": "Eine Prozentschwelle von 80 für das ganze Projekt.", "stable_id": "opt-mybbkelb02dhp"
+          },
+          {
+            "text": "Nichts, denn die Sperrklinke bemerkt auch schwach getesteten neuen Code.", "stable_id": "opt-mybbkelb02e1g"
+          },
+          {
+            "text": "Einen Ausschluss für die neue Klasse.", "stable_id": "opt-mybbkelb02faj"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-11",
+      "type": "theory",
+      "title": "Zwei Folgen der Aufteilung",
+      "body": "# Zwei Folgen der Aufteilung\n\nZwei Folgen dieser Aufteilung solltest du kennen, bevor der erste Pull Request an ihnen hängen bleibt. Die erste ist gemessen, die zweite hergeleitet.\n\nDie erste ist die Lücke aus Kapitel 8. Der Lauf auf den geänderten Klassen sieht nur geänderte Produktivklassen. Wer nach der Pfadfinderregel allein die Tests von `LateFee` nachzieht, ändert keine Produktivklasse: Die Liste bleibt leer, und der Lauf fällt aus. Der Gewinn zeigt sich erst im vollen Lauf, und erst dort verlangt die Sperrklinke die neuen Zeilen.\n\nDie zweite trifft die Gegenrichtung. Wer in einer alten Klasse eine Zeile ändert, bekommt deren ganze Altlast in seinen Lauf, mit der strengen Schwelle. Das ist die Pfadfinderregel als Pipeline-Schritt, und es ist gewollt. Es kann aber bedeuten, dass eine kleine Korrektur an einer großen, schlecht getesteten Klasse an der Schwelle scheitert. Für diesen Fall braucht ein Team eine Absprache."
+    },
+    {
+      "id": "ex-mc-nur-tests-nachgezogen",
+      "type": "exercise",
+      "theory_ref": "theory-11",
+      "title": "Nur die Tests nachgezogen",
+      "exercise": {
+        "id": "ex-mc-nur-tests-nachgezogen",
+        "stable_id": "ex-mybbkelb02ge8",
+        "type": "multiple_choice",
+        "prompt": "Jemand zieht nach der Pfadfinderregel nur die Tests von `LateFee` nach und ändert keine Produktivklasse. Was geschieht im Lauf auf den geänderten Klassen?",
+        "card_ids": [
+          "pfadfinderregel",
+          "schwelle"
+        ],
+        "options": [
+          {
+            "text": "Er fällt aus. Der Gewinn zeigt sich erst im vollen Lauf.",
+            "correct": true, "stable_id": "opt-mybbkelb02h6d"
+          },
+          {
+            "text": "Er prüft `LateFee` mit der Schwelle 80 und schlägt fehl.", "stable_id": "opt-mybbkelb02iua"
+          },
+          {
+            "text": "Er meldet drei neue Zeilen für die Vergleichsdatei.", "stable_id": "opt-mybbkelb02jtq"
+          },
+          {
+            "text": "Er prüft das ganze Projekt mit der Schwelle 80.", "stable_id": "opt-mybbkelb02k91"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-12",
+      "type": "theory",
+      "title": "Die Versuchung, auszuschließen",
+      "body": "# Die Versuchung, auszuschließen\n\nEs gibt einen schnelleren Weg zu einer besseren Zahl. PIT kann Klassen ausschließen, und Kapitel 5 hat gezeigt, wofür das gedacht ist: generierter Code, reine Datenklassen. Derselbe Schalter funktioniert auch bei Code, der bloß unbequem ist.\n\nGemessen mit `-DexcludedClasses` für die ungetestete Klasse `InvoiceNumber`:\n\n| Lauf | Mutanten | Erkannt | Score | Zeilenabdeckung |\n| --- | --- | --- | --- | --- |\n| Ganzes Paket | 12 | 4 | 33 % | 6 von 11 |\n| Ohne `InvoiceNumber` | 7 | 4 | 57 % | 6 von 6 |\n\nVon 33 auf 57 Prozent, und die Zeilenabdeckung steigt auf 100. Kein Test ist besser geworden. Es wurde nur weniger gefragt.\n\nEin Ausschluss ist deshalb eine Entscheidung, die in den Review gehört wie eine Codeänderung, mit einem Grund, der daneben steht. „Generiert“ ist ein Grund. „Hat keine Tests“ ist keiner. Und wer zwei Projekte oder zwei Stände am Score vergleicht, muss zuerst die Ausschlüsse vergleichen."
+    },
+    {
+      "id": "ex-mc-ausschluss",
+      "type": "exercise",
+      "theory_ref": "theory-12",
+      "title": "Von 33 auf 57 Prozent",
+      "exercise": {
+        "id": "ex-mc-ausschluss",
+        "stable_id": "ex-mybbkelb02lct",
+        "type": "multiple_choice",
+        "prompt": "Mit `-DexcludedClasses` für `InvoiceNumber` steigt der Score von 33 auf 57 Prozent. Was folgt daraus?",
+        "card_ids": [
+          "ausschluss"
+        ],
+        "options": [
+          {
+            "text": "Kein Test ist besser geworden, es wurde nur weniger gefragt.",
+            "correct": true, "stable_id": "opt-mybbkelb02mur"
+          },
+          {
+            "text": "Die Tests von `InvoiceNumber` sind besser geworden.", "stable_id": "opt-mybbkelb02nsu"
+          },
+          {
+            "text": "Die Altlast ist abgetragen.", "stable_id": "opt-mybbkelb02ohx"
+          },
+          {
+            "text": "Ein Ausschluss ist eine Entscheidung ohne Folgen für den Vergleich zweier Scores.", "stable_id": "opt-mybbkelb02pnx"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-13",
+      "type": "theory",
+      "title": "Kurz gefasst",
+      "body": "# Kurz gefasst\n\n- Der erste Lauf in altem Code zeigt zwei Schulden: Mutanten ohne Abdeckung und Mutanten, die trotz Test überleben. Die Teststärke trennt sie.\n- Eine Prozentschwelle und `maxSurviving` rechnen mit Summen. Stirbt ein Mutant neu und überlebt ein anderer neu, sehen sie nichts.\n- Die Sperrklinke friert den Stand als Liste ein. Der Build ist grün beim heutigen Score, und ab heute fällt jeder Verlust auf, solange die Zeilen der Datei die Mutanten unterscheiden.\n- Neuen Code bemerkt die Sperrklinke nicht, solange er schlecht getestet ist. Dafür braucht es eine Schwelle auf den geänderten Klassen.\n- Wer eine Klasse anfasst, zieht ihre Tests nach. Jeder Gewinn rastet in der Datei ein.\n- Ein Ausschluss hebt den Score, ohne dass ein Test besser wird. Er braucht einen Grund."
+    },
+    {
+      "id": "ex-cloze-ausschluss-kurz",
+      "type": "exercise",
+      "theory_ref": "theory-13",
+      "title": "Was ein Ausschluss nicht ändert",
+      "exercise": {
+        "id": "ex-cloze-ausschluss-kurz",
+        "stable_id": "ex-mybbkelb02qw0",
+        "type": "cloze",
+        "prompt": "Ein Ausschluss in PIT lässt den Score steigen, ohne dass sich an den Tests etwas ändert. Fülle die Lücke.",
+        "card_ids": [
+          "ausschluss"
+        ],
+        "sentence": "Ein Ausschluss hebt den Score, ohne dass ein Test ___ wird.",
+        "blanks": [
+          {
+            "accept": [
+              "besser"
+            ], "stable_id": "blank-mybbkelb02rm0"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "schlechter",
+          "schneller",
+          "kürzer"
+        ]
+      }
+    },
+    {
+      "id": "ex-match-begriffe",
+      "type": "exercise",
+      "title": "Die Begriffe des Kapitels",
+      "exercise": {
+        "id": "ex-match-begriffe",
+        "stable_id": "ex-mybbkelb02sip",
+        "type": "matching",
+        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
+        "card_ids": [
+          "teststaerke",
+          "sperrklinke",
+          "vergleichsdatei",
+          "pfadfinderregel",
+          "ausschluss",
+          "schwelle"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant des Kapitels",
+      "body": "# Mutant des Kapitels\n\nEin halbes Jahr später funktioniert das Verfahren. Die Datei ist von 4.100 auf 5.300 Zeilen gewachsen. Der Bereichsleiter hat davon gehört und möchte mehr: Ab dem nächsten Quartal soll der Mutation Score jedes Teams auf einer gemeinsamen Übersicht stehen, als Rangliste, und in die Zielvereinbarungen einfließen.\n\nWas wird in den Monaten danach mit der Zahl geschehen? Nimm die Messung aus dem Abschnitt über Ausschlüsse als Hinweis. Und welche Kennzahl würdest du dem Bereichsleiter stattdessen anbieten? Die Auflösung steht am Anfang von Kapitel 10."
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Was geschieht mit der Zahl?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mybbkelb02tjm",
+        "type": "multiple_choice",
+        "prompt": "Der Mutation Score jedes Teams soll als Rangliste erscheinen und in die Zielvereinbarungen einfließen. Was wird in den Monaten danach mit der Zahl geschehen?",
+        "card_ids": [
+          "ausschluss",
+          "vergleichsdatei"
+        ],
+        "options": [
+          {
+            "text": "Sie wird sehr wahrscheinlich steigen, und dafür muss kein einziger Test besser werden.",
+            "correct": true, "stable_id": "opt-mybbkelb02urs"
+          },
+          {
+            "text": "Sie steigt nur, wenn die Tests der Teams besser werden.", "stable_id": "opt-mybbkelb02vit"
+          },
+          {
+            "text": "Sie bleibt gleich, weil die Sperrklinke jede Änderung verhindert.", "stable_id": "opt-mybbkelb02w2l"
+          },
+          {
+            "text": "Sie sinkt, weil die Teams mehr Mutanten erzeugen.", "stable_id": "opt-mybbkelb02x89"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-aufloesung",
+      "type": "theory",
+      "title": "Die Auflösung",
+      "body": "# Die Auflösung\n\nDie Zahl wird sehr wahrscheinlich steigen, und dafür muss kein einziger Test besser werden. Das ist keine Unterstellung gegenüber den Teams. Es ist das, wovor Goodharts Gesetz aus Kapitel 1 warnt: Wird eine Kennzahl zum Ziel, liegt der billigste Weg zu ihr nahe.\n\nWie billig die Wege sind, lässt sich messen. Das Paket `legacy` aus Kapitel 9 steht bei 33 Prozent. Die folgenden Läufe ändern keinen einzigen Test. Sie ändern nur, wonach gefragt wird.\n\n| Lauf | Mutanten | Erkannt | Score |\n|----------------------------------------------------|-----------------|----------------|---------------|\n| Wie es ist | 12 | 4 | 33 % |\n| Statt der Standardoperatoren die Gruppe `STRONGER` | 15 | 4 | 27 % |\n| Die ungetestete Klasse ausgeschlossen | 7 | 4 | 57 % |\n| Nur der Math-Operator | 3 | 2 | 67 % |\n| Nur die gut getestete Klasse als Ziel | 3 | 3 | 100 % |\n\nFünf Läufe, dieselben Tests, und der Score liegt zwischen 27 und 100 Prozent. Jede Zeile ist eine Einstellung, für die sich ein Grund vorbringen lässt. Ausschlüsse sind erlaubt, Kapitel 5 nennt als typischen Einsatz selbst generierten Code und reine Datenklassen, auch wenn „hat keine Tests“ nach Kapitel 9 ausdrücklich kein Grund ist. Die Wahl der Operatoren ist Konfiguration. Den Lauf auf „den Kern“ zu beschränken klingt nach einer vernünftigen Priorisierung.\n\nAuf einer Rangliste steht dann Team A mit 100 Prozent vor Team B mit 27. Team B hat dieselben Tests und fragt mehr und anders.\n\nDie zweite Frage der Aufgabe, welche Kennzahl stattdessen, beantwortet die Spalte „Erkannt“. Das ist die Kennzahl, die der Bereichsleiter bekommen kann: wie viele Zeilen dazugekommen sind.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 9 und Anfang von Kapitel 10."
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "id": "08-kapitel-8-ci-integration-teil-3",
+  "title": "Kapitel 8: CI-Integration (3/3)",
+  "description": "Dritter von drei Teilen: was die Historie früherer Läufe spart und was sie übersieht, dazu Kurz gefasst, die Begriffe und der Mutant des Kapitels.",
+  "target_language": "de",
+  "source_language": "de",
+  "domain": "software",
+  "estimated_minutes": 15,
+  "cards": [
+    {
+      "id": "schwelle",
+      "stable_id": "card-mybbkela00xh8",
+      "front": "Schwelle",
+      "back": "Ein Wert, an dem der Build scheitert: Bei den Prozentschwellen liegt das Projekt darunter, bei `maxSurviving` darüber. `mutationThreshold` gilt dem Anteil erkannter Mutanten, `testStrengthThreshold` der Teststärke, `coverageThreshold` der Zeilenabdeckung. `maxSurviving` begrenzt die Zahl der nicht erkannten Mutanten.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "sperrklinke",
+      "stable_id": "card-mybbkela00y3f",
+      "front": "Sperrklinke",
+      "back": "Die Regel: Was vorher erkannt wurde, muss weiter erkannt werden. Sie bewegt sich nur in eine Richtung.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "vergleichsdatei",
+      "stable_id": "card-mybbkela00zcx",
+      "front": "Vergleichsdatei",
+      "back": "Die Datei, mit der die Sperrklinke vergleicht, mit einer Zeile je erkannten Mutanten. In Kapitel 8 heißt sie `mutation-baseline.txt`, in Kapitel 9 `legacy-baseline.txt`.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "teststaerke",
+      "stable_id": "card-mybbkela010le",
+      "front": "Teststärke",
+      "back": "Anteil der getöteten Mutanten an denen, die von Tests erreicht werden.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "inkrementelle-analyse",
+      "stable_id": "card-mybbkela011jd",
+      "front": "Inkrementelle Analyse",
+      "back": "PIT verwendet Ergebnisse früherer Läufe wieder. Eingeschaltet wird sie über `withHistory`, seit PIT 1.23.0 braucht sie ein eigenes Plugin.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "zielklassen",
+      "stable_id": "card-mybbkela012q4",
+      "front": "Zielklassen",
+      "back": "Die Klassen, die mutiert werden (`targetClasses`). Ohne Angabe nimmt PIT alle Pakete, die es findet.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-15",
+      "type": "theory",
+      "title": "Die Historie im Cache",
+      "body": "# Die Historie im Cache\n\nDer zweite Weg ist die inkrementelle Analyse aus Kapitel 7. PIT merkt sich in einer Datei, was es schon geprüft hat, und analysiert beim nächsten Lauf nur, was sich geändert hat. In einer Pipeline startet jeder Lauf auf einer frischen Maschine. Die Datei muss also zwischen den Läufen aufbewahrt werden. Dafür gibt es in GitHub Actions einen Cache.\n\nSo hat es eines der Projekte gemacht, an denen dieses Buch misst, die Bibliothek `silly-collection`, bis Pull Request 216 die Historie abschaltete. Der Ausschnitt zeigt den Stand davor, Commit bae66b9, und ist um die Bindung der Action an einen festen Commit gekürzt:\n\n```yaml\n- name: PIT history of this pull request\n  if: ${{ github.event_name == 'pull_request' }}\n  uses: actions/cache@v6\n  with:\n    path: build/pitHistory.txt\n    key: pit-history-pr-${{ github.event.pull_request.number }}-${{ github.sha }}\n    restore-keys: |\n      pit-history-pr-${{ github.event.pull_request.number }}-\n```\n\nGemessen an 1.347 Mutanten: Im ersten Lauf eines Pull Requests analysierte PIT alle Mutanten. In der Wiederholung übernahm es alle aus der Historie und brauchte ein Zehntel der Zeit; der ganze Aufruf von Gradle dauerte weniger als halb so lang."
+    },
+    {
+      "id": "ex-cloze-maschine",
+      "type": "exercise",
+      "theory_ref": "theory-15",
+      "title": "Eine frische Maschine",
+      "exercise": {
+        "id": "ex-cloze-maschine",
+        "stable_id": "ex-mybbkela01321",
+        "type": "cloze",
+        "prompt": "PIT merkt sich in einer Historie-Datei, was es schon geprüft hat. In einer Pipeline muss diese Datei zwischen den Läufen aufbewahrt werden. Fülle die Lücke.",
+        "card_ids": [
+          "inkrementelle-analyse"
+        ],
+        "sentence": "In einer Pipeline startet jeder Lauf auf einer frischen ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Maschine"
+            ], "stable_id": "blank-mybbkela014sq"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Datei",
+          "Historie",
+          "Klasse"
+        ]
+      }
+    },
+    {
+      "id": "theory-16",
+      "type": "theory",
+      "title": "Zwei Entscheidungen im Cache",
+      "body": "# Zwei Entscheidungen im Cache\n\nZwei Entscheidungen stecken in diesen wenigen Zeilen.\n\n**Die Historie gehört zum Pull Request.** Der Schlüssel enthält seine Nummer. Ein Pull Request liest nur, was er selbst geschrieben hat. Sein erster Lauf ist deshalb immer ein voller.\n\n**Der Hauptzweig liest nie eine Historie.** Die Bedingung beschränkt den Schritt auf Pull Requests. Die Zahl, an der ein Release hängt, stammt immer aus einem vollen Lauf. Eine fehlerhafte Historie kann einen Pull Request zu gut aussehen lassen, aber nie ein Release."
+    },
+    {
+      "id": "ex-mc-schluessel",
+      "type": "exercise",
+      "theory_ref": "theory-16",
+      "title": "Der Schlüssel des Caches",
+      "exercise": {
+        "id": "ex-mc-schluessel",
+        "stable_id": "ex-mybbkela015kj",
+        "type": "multiple_choice",
+        "prompt": "Im Cache-Schritt, den `silly-collection` bis Pull Request 216 hatte, enthält der Schlüssel die Nummer des Pull Requests. Warum?",
+        "card_ids": [
+          "inkrementelle-analyse"
+        ],
+        "options": [
+          {
+            "text": "Weil die Historie zum Pull Request gehört: Er liest nur, was er selbst geschrieben hat",
+            "correct": true, "stable_id": "opt-mybbkela016lo"
+          },
+          {
+            "text": "Damit jeder Pull Request die Historie der anderen übernimmt", "stable_id": "opt-mybbkela017xf"
+          },
+          {
+            "text": "Damit der Hauptzweig die Historie lesen kann", "stable_id": "opt-mybbkela018oh"
+          },
+          {
+            "text": "Damit der erste Lauf eines Pull Requests kein voller sein muss", "stable_id": "opt-mybbkela019mo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-17",
+      "type": "theory",
+      "title": "Was die Historie übersieht",
+      "body": "# Was die Historie übersieht\n\nBleibt die Frage, ob die Historie bemerkt, wenn jemand die Tests beschädigt. Das Begleitprojekt hat das gemessen, mit Maven und für diesen Versuch um fünf kleine Klassen und ihre Tests erweitert. Ein erster Lauf schreibt die Historie: 27 von 28 Mutanten erkannt. Dann folgen je Zeile genau eine Änderung und danach zwei Läufe auf derselben Maschine, ein voller und einer, der die Historie liest. Weichen die beiden Berichte voneinander ab, hat die Historie ein Ergebnis übernommen, das nicht mehr stimmt.\n\n| Die eine Änderung | Voller Lauf | Lauf mit Historie |\n| --- | --- | --- |\n| Keine | 27 von 28 erkannt | 27, gleich |\n| Eine Testklasse gelöscht | 25 | 25, gleich |\n| Einen Test aus einer Testklasse gelöscht | 26 | 26, gleich |\n| Neue Testklasse, die einen Überlebenden tötet | 28 | 28, gleich |\n| Die Assertion steckt in einer Hilfsklasse, und nur die wird schwächer | 25 | 27, zwei Mutanten zu Unrecht getötet |\n| Eine aufgerufene Klasse liefert einen anderen Grenzwert | 26 | 27, einer zu Unrecht getötet |\n| Die Testklasse gelöscht, deren Tests zwei Timeouts auslösten | 22 | 24, beide Timeouts übernommen |\n| Aus dieser Testklasse nur einen Test gelöscht | 24 | 25, ein Timeout übernommen |"
+    },
+    {
+      "id": "ex-mc-abweichung",
+      "type": "exercise",
+      "theory_ref": "theory-17",
+      "title": "Was eine Abweichung bedeutet",
+      "exercise": {
+        "id": "ex-mc-abweichung",
+        "stable_id": "ex-mybbkela01ajz",
+        "type": "multiple_choice",
+        "prompt": "Im Versuch mit der Historie läuft nach jeder Änderung ein voller Lauf und ein Lauf, der die Historie liest. Die beiden Berichte weichen voneinander ab. Was bedeutet das?",
+        "card_ids": [
+          "inkrementelle-analyse"
+        ],
+        "options": [
+          {
+            "text": "Die Historie hat ein Ergebnis übernommen, das nicht mehr stimmt",
+            "correct": true, "stable_id": "opt-mybbkela01b6g"
+          },
+          {
+            "text": "Der volle Lauf hat Mutanten zu Unrecht erzeugt", "stable_id": "opt-mybbkela01cra"
+          },
+          {
+            "text": "Der Lauf mit Historie hat zusätzliche Mutanten gefunden", "stable_id": "opt-mybbkela01dy3"
+          },
+          {
+            "text": "Die Tests waren in beiden Läufen rot", "stable_id": "opt-mybbkela01e6j"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-18",
+      "type": "theory",
+      "title": "Was an der Testklasse geschieht",
+      "body": "# Was an der Testklasse geschieht\n\nDie Tabelle hat drei Lehren.\n\n**Was an der Testklasse selbst geschieht, bemerkt die Historie, außer bei früheren Timeouts.** Eine gelöschte Testklasse, ein gelöschter Test, eine neue Testklasse: In diesen drei Fällen stimmte der Lauf mit Historie Mutant für Mutant mit dem vollen überein. Die betroffenen Mutanten waren im ersten Lauf getötet worden oder hatten überlebt."
+    },
+    {
+      "id": "ex-cloze-timeouts",
+      "type": "exercise",
+      "theory_ref": "theory-18",
+      "title": "Was die Historie bemerkt",
+      "exercise": {
+        "id": "ex-cloze-timeouts",
+        "stable_id": "ex-mybbkela01fbz",
+        "type": "cloze",
+        "prompt": "Im Versuch folgte auf einen ersten Lauf jedes Mal genau eine Änderung, danach ein voller Lauf und einer, der die Historie liest, und die beiden Berichte wurden verglichen. Fülle die Lücke.",
+        "card_ids": [
+          "inkrementelle-analyse"
+        ],
+        "sentence": "Was an der Testklasse selbst geschieht, bemerkt die Historie, außer bei früheren ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Timeouts"
+            ], "stable_id": "blank-mybbkela01g2b"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Überlebenden",
+          "Hilfsklassen",
+          "Testklassen"
+        ]
+      }
+    },
+    {
+      "id": "theory-19",
+      "type": "theory",
+      "title": "Eine Ecke weiter ist die Historie blind",
+      "body": "# Eine Ecke weiter ist die Historie blind\n\n**Eine Ecke weiter ist sie blind.** In der fünften Zeile der Tabelle ruft der Test eine Hilfsklasse auf, die für ihn vergleicht. Wird nur die Hilfsklasse schwächer, bleibt die Testklasse Byte für Byte gleich, und die Historie übernimmt „getötet“. Dasselbe geschieht, wenn sich nicht die mutierte Klasse ändert, sondern eine Klasse, die von ihr aufgerufen wird. Der Quellcode erklärt es: PIT erkennt eine Änderung an einem Hash über die Klasse, ihre Oberklasse und ihre äußere Klasse. Was eine Klasse aufruft, geht nicht ein. Die Dokumentation von PIT verschweigt das nicht. Sie nennt die inkrementelle Analyse experimentell und die Annahme über Abhängigkeiten „currently unproven“."
+    },
+    {
+      "id": "ex-mc-historie",
+      "type": "exercise",
+      "theory_ref": "theory-19",
+      "title": "Was die Historie übersieht",
+      "exercise": {
+        "id": "ex-mc-historie",
+        "stable_id": "ex-mybbkela01hf5",
+        "type": "multiple_choice",
+        "prompt": "Welche Änderung bemerkt der Lauf mit Historie nicht?",
+        "card_ids": [
+          "inkrementelle-analyse"
+        ],
+        "options": [
+          {
+            "text": "Nur die Hilfsklasse, in der die Assertion steckt, wird schwächer.",
+            "correct": true, "stable_id": "opt-mybbkela01ihb"
+          },
+          {
+            "text": "Eine Testklasse wird gelöscht, und ihre Mutanten waren im ersten Lauf getötet worden oder hatten überlebt.", "stable_id": "opt-mybbkela01jac"
+          },
+          {
+            "text": "Ein einzelner Test wird aus einer Testklasse gelöscht, und seine Mutanten waren im ersten Lauf getötet worden oder hatten überlebt.", "stable_id": "opt-mybbkela01k29"
+          },
+          {
+            "text": "Eine neue Testklasse tötet einen Überlebenden.", "stable_id": "opt-mybbkela01lot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-20",
+      "type": "theory",
+      "title": "Ein früherer Timeout bleibt stehen",
+      "body": "# Ein früherer Timeout bleibt stehen\n\n**Ein früherer Timeout bleibt stehen.** Lief ein Mutant im ersten Lauf in die Zeitgrenze, übernimmt die Historie das Ergebnis, solange die mutierte Klasse unverändert ist. Auf die Tests sieht sie dabei nicht. Im Versuch galten zwei Mutanten weiter als erkannt, obwohl ihre Testklasse gelöscht war und der volle Lauf sie ohne jede Abdeckung meldete.\n\nAlle Abweichungen gehen in dieselbe Richtung: Der Lauf mit Historie sieht besser aus als der volle. Ein Pull Request kann damit grüner wirken, als er ist. Deshalb zählen die beiden Entscheidungen von oben doppelt. Die Historie ist eine Abkürzung für den Pull Request, und der volle Lauf auf dem Hauptzweig bleibt der Maßstab.\n\n`silly-collection` ist danach einen Schritt weiter gegangen und hat die Historie mit Pull Request 216 auch für Pull Requests abgeschaltet. Den Ausschlag gab die Sperrklinke aus dem zweiten Teil dieses Kapitels. Sie vergleicht nur volle Läufe, weil ein Lauf mit Historie besser aussehen kann, als er ist."
+    },
+    {
+      "id": "ex-cloze-hauptzweig",
+      "type": "exercise",
+      "theory_ref": "theory-20",
+      "title": "Der Maßstab",
+      "exercise": {
+        "id": "ex-cloze-hauptzweig",
+        "stable_id": "ex-mybbkela01me8",
+        "type": "cloze",
+        "prompt": "Die Historie im Cache macht den Lauf eines Pull Requests schneller, kann ihn aber besser aussehen lassen, als er ist. Fülle die Lücke.",
+        "card_ids": [
+          "inkrementelle-analyse"
+        ],
+        "sentence": "Die Historie ist eine Abkürzung für den Pull Request, und der volle Lauf auf dem ___ bleibt der Maßstab.",
+        "blanks": [
+          {
+            "accept": [
+              "Hauptzweig"
+            ], "stable_id": "blank-mybbkela01nki"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Entwicklerrechner",
+          "Cache",
+          "Server"
+        ]
+      }
+    },
+    {
+      "id": "theory-21",
+      "type": "theory",
+      "title": "Kurz gefasst",
+      "body": "# Kurz gefasst\n\n- Eine Schwelle weit unter dem Ist-Stand schützt nicht vor Verfall. Setze sie knapp darunter.\n- Die Teststärke bemerkt nicht, wenn Code seine Tests ganz verliert, die Zeilenabdeckung keine abgeschwächten Tests. `mutationThreshold` und `maxSurviving` bemerken beides.\n- Eine Sperrklinke vergleicht mit dem Stand davor, hier einer Datei im Repository, und nennt die Mutanten, die nicht mehr sterben.\n- Nur geänderten Code zu prüfen geht frei über `targetClasses` aus dem Git-Diff oder über die Historie im Cache. Der volle Lauf auf dem Hauptzweig bleibt nötig.\n- Die Historie bemerkt Änderungen an der Testklasse selbst, wenn der Mutant zuvor getötet worden war oder überlebt hatte. Eine geschwächte Hilfsklasse, eine geänderte aufgerufene Klasse und einen früheren Timeout übersieht sie.\n- Eine Sperrklinke braucht volle Läufe. `silly-collection` hat die Historie deshalb auch bei Pull Requests abgeschaltet.\n- PIT verlangt eine grüne Testsuite. Ein wackliger Test hält auch den Mutationslauf an."
+    },
+    {
+      "id": "ex-mc-kurz",
+      "type": "exercise",
+      "theory_ref": "theory-21",
+      "title": "Schwelle und Ist-Stand",
+      "exercise": {
+        "id": "ex-mc-kurz",
+        "stable_id": "ex-mybbkela01o9z",
+        "type": "multiple_choice",
+        "prompt": "Ein Team setzt eine Schwelle für den Mutationslauf. Welche Aussage fasst das Kapitel dazu zusammen?",
+        "card_ids": [
+          "schwelle"
+        ],
+        "options": [
+          {
+            "text": "Eine Schwelle weit unter dem Ist-Stand schützt nicht vor Verfall: Setze sie knapp darunter",
+            "correct": true, "stable_id": "opt-mybbkela01pz0"
+          },
+          {
+            "text": "Eine Schwelle weit unter dem Ist-Stand ist am sichersten", "stable_id": "opt-mybbkela01qwj"
+          },
+          {
+            "text": "Die Teststärke bemerkt, wenn Code seine Tests ganz verliert, die Zeilenabdeckung abgeschwächte Tests", "stable_id": "opt-mybbkela01r0h"
+          },
+          {
+            "text": "Nur geänderten Code zu prüfen ersetzt den vollen Lauf auf dem Hauptzweig", "stable_id": "opt-mybbkela01shs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex-match-begriffe",
+      "type": "exercise",
+      "title": "Die Begriffe des Kapitels",
+      "exercise": {
+        "id": "ex-match-begriffe",
+        "stable_id": "ex-mybbkela01t88",
+        "type": "matching",
+        "prompt": "Ordne jedem Begriff seine Bedeutung zu.",
+        "card_ids": [
+          "schwelle",
+          "sperrklinke",
+          "vergleichsdatei",
+          "teststaerke",
+          "inkrementelle-analyse",
+          "zielklassen"
+        ],
+        "from_cards": true
+      }
+    },
+    {
+      "id": "theory-mutant",
+      "type": "theory",
+      "title": "Mutant des Kapitels",
+      "body": "# Mutant des Kapitels\n\nEin Team übernimmt ein zehn Jahre altes Projekt. Der erste Mutationslauf dauert vierzig Minuten und endet bei 41 Prozent erkannten Mutanten. Die Teamleiterin will eine Schwelle in die Pipeline setzen.\n\nBei 41 Prozent ist jeder Build grün, und die Zahl sagt nichts. Bei 80 Prozent ist jeder Build rot, und niemand kann mehr arbeiten. Welche Regel aus diesem Kapitel passt auf dieses Projekt, und warum ist es keine Prozentschwelle? Die Auflösung steht am Anfang von Kapitel 9."
+    },
+    {
+      "id": "ex-mc-mutant",
+      "type": "exercise",
+      "theory_ref": "theory-mutant",
+      "title": "Welche Regel passt?",
+      "exercise": {
+        "id": "ex-mc-mutant",
+        "stable_id": "ex-mybbkela01uqa",
+        "type": "multiple_choice",
+        "prompt": "Ein zehn Jahre altes Projekt steht bei 41 Prozent erkannten Mutanten, der volle Lauf dauert vierzig Minuten. Welche Regel setzt du in die Pipeline?",
+        "card_ids": [
+          "sperrklinke",
+          "schwelle"
+        ],
+        "options": [
+          {
+            "text": "Die Sperrklinke: Sie hält den Stand als Liste fest und fragt, ob etwas verloren gegangen ist.",
+            "correct": true, "stable_id": "opt-mybbkela01vkk"
+          },
+          {
+            "text": "Eine `mutationThreshold` von 80: Sie zeigt dem Team, wohin es soll.", "stable_id": "opt-mybbkela01w6g"
+          },
+          {
+            "text": "Eine `mutationThreshold` knapp unter 41: Sie bemerkt jeden Tausch zweier Mutanten.", "stable_id": "opt-mybbkela01x9c"
+          },
+          {
+            "text": "Ein `testStrengthThreshold`: Er bemerkt auch, wenn Code seine Tests ganz verliert.", "stable_id": "opt-mybbkela01yc4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-aufloesung",
+      "type": "theory",
+      "title": "Die Auflösung",
+      "body": "# Die Auflösung\n\nDie Regel ist die Sperrklinke. Sie fragt nicht, wie gut das Projekt ist. Sie fragt, ob etwas verloren gegangen ist. Für ein Projekt bei 41 Prozent ist das die einzige Frage, die sich heute schon mit Ja oder Nein beantworten lässt.\n\nEine Prozentschwelle passt aus zwei Gründen nicht. Der erste steht schon in der Aufgabe: Bei 41 ist jeder Build grün, solange nichts Grobes verloren geht, bei 80 ist jeder rot. Der zweite ist grundsätzlicher. Eine Prozentzahl hält den Stand als Zahl fest und nicht als Liste. Stirbt ein Mutant neu und überlebt dafür ein anderer, bleibt die Zahl gleich. In Kapitel 9 ist genau dieser Tausch gemessen.\n\nDie vierzig Minuten standen ebenfalls in der Aufgabe, auch wenn nach ihnen nicht gefragt war. Ein Lauf dieser Länge gehört nicht in jeden Pull Request. Kapitel 7 und 8 haben die Mittel dagegen gezeigt, und am Ende von Kapitel 9 stehen sie im Zusammenhang.\n\nAus dem Buch *Mutation Testing in der Praxis*, Kapitel 8 und Anfang von Kapitel 9."
+    }
+  ]
+}

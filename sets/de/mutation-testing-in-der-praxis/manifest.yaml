@@ -3,14 +3,18 @@
 # Begleitset zur deutschen Ausgabe; die englische Ausgabe hat ihr eigenes
 # Set unter sets/en/mutation-testing-in-practice, Lektion für Lektion
 # gleich aufgebaut. Eine Lektion je Kapitel: 12 Kapitel und das
-# Bonuskapitel. Jede Lektion nimmt "Kurz gefasst" und die Begriffe des
+# Bonuskapitel. Die Kapitel 8, 9, 10 und 12 sind an Seitengrenzen in zwei
+# oder drei Lektionen geteilt, damit keine Lektion über 18 Minuten liegt
+# (alc-books#65); "Kurz gefasst", die Begriffe und der Mutant stehen dann
+# im letzten Teil. Jede Lektion nimmt "Kurz gefasst" und die Begriffe des
 # Kapitels auf (aus "Die Begriffe dieses Kapitels", wo das Kapitel die
 # Tabelle hat, sonst aus dem Glossar), in Kapitel 1 bis 12 dazu den
 # "Mutant des Kapitels"; seine Auflösung steht am Ende der Lektion, im
 # Buch am Anfang des nächsten Kapitels.
 #
-# Reihenfolge: die lexikografische Sortierung der Lektions-Ids, darum die
-# auf zwei Stellen genullten NN-Prefixe.
+# Reihenfolge: die Liste metadata.lessons. Die lexikografische Sortierung
+# der Lektions-Ids ergibt dieselbe Folge, darum die auf zwei Stellen
+# genullten NN-Prefixe und die Endung -teil-N.
 schema_version: "1.5"
 name: Mutation Testing in der Praxis
 description: >-
@@ -18,8 +22,8 @@ description: >-
   Testqualität messen mit Java und PIT": warum Coverage täuscht, wie PIT
   Mutanten erzeugt und bewertet, wie du überlebende Mutanten in Tests
   verwandelst und Mutation Testing in Pipeline, Legacy-Code, Team und
-  KI-Workflow bringst. Eine Lektion je Kapitel, mit dem Mutanten des
-  Kapitels als Aufgabe.
+  KI-Workflow bringst. Eine Lektion je Kapitel, die längsten Kapitel in
+  zwei oder drei Teilen, mit dem Mutanten des Kapitels als Aufgabe.
 sets:
   - id: mutation-testing-in-der-praxis
     title: Mutation Testing in der Praxis
@@ -30,8 +34,8 @@ sets:
     # Sachthema: bewusst ohne Sprachniveau (engine#127, level-Vertrag).
     level: none
     path: sets/de/mutation-testing-in-der-praxis
-    version: "1.1.1"
-    lesson_count: 13
+    version: "1.2.0"
+    lesson_count: 18
     # Aus dem Buch erzeugt und noch nicht fachlich geprüft: review_status
     # richtet sich nach der HERKUNFT, nicht nach der Qualität.
     review_status: generated
@@ -58,8 +62,177 @@ metadata:
     - 06-kapitel-6-tests-die-mutanten-toeten.json
     - 07-kapitel-7-performance.json
     - 08-kapitel-8-ci-integration.json
+    - 08-kapitel-8-ci-integration-teil-2.json
+    - 08-kapitel-8-ci-integration-teil-3.json
     - 09-kapitel-9-legacy-code.json
+    - 09-kapitel-9-legacy-code-teil-2.json
     - 10-kapitel-10-einfuehrung-im-team.json
+    - 10-kapitel-10-einfuehrung-im-team-teil-2.json
     - 11-kapitel-11-warum-ki-tests-taeuschen.json
     - 12-kapitel-12-die-feedbackschleife.json
+    - 12-kapitel-12-die-feedbackschleife-teil-2.json
     - 13-bonuskapitel-die-gegenprobe.json
+  # Zurückgezogen (alc-books#65). Die ersten fünf: die Aufgabe
+  # ex-mc-tests-je-mutant mit ihren vier Antworten aus Lektion 7; sie fragte
+  # ab, was ex-mc-fuenf-testlaeufe in Lektion 2 schon abfragt. Alle weiteren:
+  # die Aufgaben, Antworten und Karten, die bei der Teilung der Kapitel 8, 9,
+  # 10 und 12 in eine neue Datei gewandert sind. Der Fortschritt der App
+  # hängt an der Lektionsdatei, darum tragen sie dort neue Ids. Die
+  # Lernhistorie bleibt, die Einträge verlassen die Wiederholung.
+  retired_ids:
+    - ex-mxooj9rm001id
+    - opt-mxooj9rm002d8
+    - opt-mxooj9rm003aw
+    - opt-mxooj9rm0047v
+    - opt-mxooj9rm005ow
+    - card-mxach1i604h97
+    - card-mxach1i604icd
+    - card-mxach1i604kgg
+    - card-mxach1i604lx2
+    - ex-mxach1i604ygv
+    - ex-mxach1i604zay
+    - ex-mxoolnlq00lm3
+    - ex-mxoolnlq00m69
+    - opt-mxoolnlq00nd8
+    - opt-mxoolnlq00oiz
+    - opt-mxoolnlq00p9n
+    - opt-mxoolnlq00quy
+    - ex-mxoolnlq00rxk
+    - blank-mxoolnlq00szp
+    - ex-mxoolnlq00tl4
+    - ex-mxrm5yl5001xq
+    - opt-mxrm5yl50022d
+    - opt-mxrm5yl5003jg
+    - opt-mxrm5yl5004cs
+    - opt-mxrm5yl5005ne
+    - ex-mxoolnlq00uf0
+    - blank-mxoolnlq00vir
+    - ex-mxoolnlq00wg2
+    - opt-mxoolnlq00x0t
+    - opt-mxoolnlq00ydi
+    - opt-mxoolnlq00zll
+    - opt-mxoolnlq010nk
+    - ex-mxoolnlq011qb
+    - opt-mxoolnlq012fu
+    - opt-mxoolnlq013o7
+    - opt-mxoolnlq014tq
+    - opt-mxoolnlq0156q
+    - ex-mxoolnlq016kq
+    - blank-mxoolnlq017rg
+    - ex-mxoolnlq018xq
+    - opt-mxoolnlq019li
+    - opt-mxoolnlq01azs
+    - opt-mxoolnlq01b23
+    - opt-mxoolnlq01c1g
+    - ex-mxoolnlq01dd9
+    - opt-mxoolnlq01epz
+    - opt-mxoolnlq01f6i
+    - opt-mxoolnlq01gpn
+    - opt-mxoolnlq01ho0
+    - ex-mxoolnlq01iqb
+    - blank-mxoolnlq01jtl
+    - ex-mxach1i6052ji
+    - opt-mxach1i6053wb
+    - opt-mxach1i6054d8
+    - opt-mxach1i6055nr
+    - opt-mxach1i6056bz
+    - ex-mxach1i6050ds
+    - blank-mxach1i6051i9
+    - ex-mxoolnlq01kii
+    - opt-mxoolnlq01ld7
+    - opt-mxoolnlq01m06
+    - opt-mxoolnlq01ncq
+    - opt-mxoolnlq01opk
+    - ex-mxach1i6057fk
+    - ex-mxach1i6058va
+    - opt-mxach1i6059ab
+    - opt-mxach1i605aj6
+    - opt-mxach1i605bbx
+    - opt-mxach1i605cuk
+    - card-mxach1i705gdt
+    - card-mxach1i705h43
+    - ex-mxach1i705xqc
+    - ex-mxooiha4009wm
+    - opt-mxooiha400am0
+    - opt-mxooiha400bkq
+    - opt-mxooiha400c75
+    - opt-mxooiha400d7p
+    - ex-mxach1i705yc4
+    - opt-mxach1i705zfx
+    - opt-mxach1i706015
+    - opt-mxach1i7061lw
+    - opt-mxach1i7062pe
+    - ex-mxooiha400e8v
+    - opt-mxooiha400fjh
+    - opt-mxooiha400ges
+    - opt-mxooiha400hsf
+    - opt-mxooiha400in2
+    - ex-mxach1i70639m
+    - opt-mxach1i7064h0
+    - opt-mxach1i7065wo
+    - opt-mxach1i7066dw
+    - opt-mxach1i7067e7
+    - ex-mxooiha400jj3
+    - blank-mxooiha400k9p
+    - ex-mxach1i7069e8
+    - ex-mxach1i706av7
+    - opt-mxach1i706bw4
+    - opt-mxach1i706c7y
+    - opt-mxach1i706d1s
+    - opt-mxach1i706egd
+    - ex-mxach1i806wrx
+    - ex-mxoolnlw044s6
+    - opt-mxoolnlw045pr
+    - opt-mxoolnlw046k0
+    - opt-mxoolnlw047tq
+    - opt-mxoolnlw048u2
+    - ex-mxach1i8073ko
+    - opt-mxach1i8074yr
+    - opt-mxach1i8075k3
+    - opt-mxach1i8076wn
+    - opt-mxach1i8077vp
+    - ex-mxoolnlw049ks
+    - opt-mxoolnlw04aeh
+    - opt-mxoolnlw04bdq
+    - opt-mxoolnlw04chf
+    - opt-mxoolnlw04d0w
+    - ex-mxach1i806yr4
+    - opt-mxach1i806zcr
+    - opt-mxach1i8070bm
+    - opt-mxach1i8071yv
+    - opt-mxach1i8072zz
+    - ex-mxoolnlw04e9z
+    - opt-mxoolnlw04ffv
+    - opt-mxoolnlw04gia
+    - opt-mxoolnlw04hlw
+    - opt-mxoolnlw04i2v
+    - ex-mxach1i8078vg
+    - ex-mxach1i80793h
+    - opt-mxach1i807ajz
+    - opt-mxach1i807bbt
+    - opt-mxach1i807cxr
+    - opt-mxach1i807d3a
+    - card-mxach1i9084op
+    - card-mxach1i9087qs
+    - ex-mxach1i908lmh
+    - ex-mxach1i908m0g
+    - ex-mxopjbqi001zo
+    - opt-mxopjbqi002e4
+    - opt-mxopjbqi003lv
+    - opt-mxopjbqi004l1
+    - opt-mxopjbqi005lr
+    - ex-mxopjbqi0065f
+    - opt-mxopjbqi0071m
+    - opt-mxopjbqi008di
+    - opt-mxopjbqi009hy
+    - opt-mxopjbqi00a56
+    - ex-mxach1i908ns4
+    - opt-mxach1i908oe5
+    - opt-mxach1i908ptz
+    - opt-mxach1i908qjh
+    - opt-mxach1i908rgg
+    - ex-mxach1i908sk2
+    - opt-mxach1i908tqt
+    - opt-mxach1i908ura
+    - opt-mxach1i908von
+    - opt-mxach1i908wt2

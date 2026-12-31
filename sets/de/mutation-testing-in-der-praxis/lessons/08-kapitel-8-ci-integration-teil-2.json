@@ -1,0 +1,432 @@
+{
+  "id": "08-kapitel-8-ci-integration-teil-2",
+  "title": "Kapitel 8: CI-Integration (2/3)",
+  "description": "Zweiter von drei Teilen: warum eine Sperrklinke mehr sieht als eine Prozentzahl, und was ein Lauf übersieht, der nur geänderten Code prüft.",
+  "target_language": "de",
+  "source_language": "de",
+  "domain": "software",
+  "estimated_minutes": 16,
+  "cards": [
+    {
+      "id": "schwelle",
+      "stable_id": "card-mybbkel8001h2",
+      "front": "Schwelle",
+      "back": "Ein Wert, an dem der Build scheitert: Bei den Prozentschwellen liegt das Projekt darunter, bei `maxSurviving` darüber. `mutationThreshold` gilt dem Anteil erkannter Mutanten, `testStrengthThreshold` der Teststärke, `coverageThreshold` der Zeilenabdeckung. `maxSurviving` begrenzt die Zahl der nicht erkannten Mutanten.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "sperrklinke",
+      "stable_id": "card-mybbkel90022q",
+      "front": "Sperrklinke",
+      "back": "Die Regel: Was vorher erkannt wurde, muss weiter erkannt werden. Sie bewegt sich nur in eine Richtung.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "vergleichsdatei",
+      "stable_id": "card-mybbkel9003m9",
+      "front": "Vergleichsdatei",
+      "back": "Die Datei, mit der die Sperrklinke vergleicht, mit einer Zeile je erkannten Mutanten. In Kapitel 8 heißt sie `mutation-baseline.txt`, in Kapitel 9 `legacy-baseline.txt`.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    },
+    {
+      "id": "zielklassen",
+      "stable_id": "card-mybbkel90042o",
+      "front": "Zielklassen",
+      "back": "Die Klassen, die mutiert werden (`targetClasses`). Ohne Angabe nimmt PIT alle Pakete, die es findet.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "kapitel-8",
+        "begriffe"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "Die Sperrklinke",
+      "body": "# Die Sperrklinke\n\nBeide Regeln vergleichen mit einer festen Zahl. Die Zahl muss jemand pflegen, und sie sagt nicht, welcher Mutant neu überlebt. Die Alternative vergleicht mit einer Liste: den Mutanten, die beim letzten anerkannten Stand erkannt wurden. Die Regel lautet dann: Was vorher erkannt wurde, muss weiter erkannt werden. Das Prinzip heißt Sperrklinke, weil es sich nur in eine Richtung bewegt.\n\nIm Begleitprojekt liegt die Liste als Datei `mutation-baseline.txt` im Repository. Sie enthält eine Zeile je erkannten Mutanten, zum Beispiel diese beiden:\n\n```text\n...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\n...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\n```"
+    },
+    {
+      "id": "ex-free-sperrklinke",
+      "type": "exercise",
+      "theory_ref": "theory-7",
+      "title": "Die Regel mit der Liste",
+      "exercise": {
+        "id": "ex-free-sperrklinke",
+        "stable_id": "ex-mybbkel9005jz",
+        "type": "free_text",
+        "prompt": "Welche Regel vergleicht nicht mit einer festen Zahl, sondern mit einer Liste: den Mutanten, die beim letzten anerkannten Stand erkannt wurden?",
+        "card_ids": [
+          "sperrklinke"
+        ],
+        "accept": [
+          "Sperrklinke",
+          "die Sperrklinke",
+          "eine Sperrklinke"
+        ],
+        "distractors": [
+          "Schwelle",
+          "Teststärke"
+        ],
+        "hint": "Ihre Datei liegt im Repository und enthält eine Zeile je erkanntem Mutanten."
+      }
+    },
+    {
+      "id": "ex-tiles-sperrklinke",
+      "type": "exercise",
+      "theory_ref": "theory-7",
+      "title": "Der Name der Sperrklinke",
+      "exercise": {
+        "id": "ex-tiles-sperrklinke",
+        "stable_id": "ex-mybbkel90067e",
+        "type": "word_tiles",
+        "prompt": "Die Sperrklinke ist eine Regel der Pipeline, die mit einer Liste der erkannten Mutanten vergleicht. Bilde den Satz, der erklärt, woher sie ihren Namen hat.",
+        "card_ids": [
+          "sperrklinke",
+          "vergleichsdatei"
+        ],
+        "tiles": [
+          "Die",
+          "Sperrklinke",
+          "heißt",
+          "so,",
+          "weil",
+          "sie",
+          "sich",
+          "nur",
+          "in",
+          "eine",
+          "Richtung",
+          "bewegt."
+        ],
+        "accept_orderings": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            7,
+            9,
+            10,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "id": "theory-8",
+      "type": "theory",
+      "title": "Was die Sperrklinke meldet",
+      "body": "# Was die Sperrklinke meldet\n\nNach dem Lauf liest der Schritt `mvn -B -ntp mutation-ratchet:check` den XML-Bericht und vergleicht ihn mit der Datei. Fehlt die Testklasse `PriceCalculatorTest`, meldet er:\n\n```text\n[ERROR] report: 13 of 15 mutants detected (87%)\n[ERROR] mutation-baseline.txt: 15 detected mutants\n[ERROR] no longer detected: ...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\n[ERROR] no longer detected: ...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\n[ERROR] ratchet: 2 no longer detected, 0 gone from the report, 0 new and detected\n[ERROR] ratchet: if this is the intended state, rewrite the file and commit it: mvn mutation-ratchet:update\n```\n\nDas ist die Ausgabe des Schritts, den `main` im Begleitprojekt ausführt, gemessen am 17.12.2026 mit mutation-ratchet 1.3.0 auf `main` ohne die Testklasse. Das Werkzeug ist am Ende dieses Abschnitts beschrieben. Zuerst hat das Kapitel die Sperrklinke mit einem Skript gemessen. Die Angabe zum abgeschwächten Test und die Ausgabe für neuen Code weiter unten stammen von diesem Skript. Deshalb steht in jener Ausgabe kein `[ERROR]` vor den Zeilen, und ihre letzte Zeile nennt den Aufruf des Skripts.\n\nBeim abgeschwächten Test ist es eine Zeile, die des Math-Mutanten. In beiden Fällen endet der Schritt mit einem Fehler.\n\nDas ist der Unterschied zur Schwelle. Die Schwelle sagt „87 ist kleiner als 95“. Die Sperrklinke sagt, welche zwei Mutanten gestern noch starben."
+    },
+    {
+      "id": "ex-tiles-meldung",
+      "type": "exercise",
+      "theory_ref": "theory-8",
+      "title": "Was die Sperrklinke meldet",
+      "exercise": {
+        "id": "ex-tiles-meldung",
+        "stable_id": "ex-mybbkel9007ca",
+        "type": "word_tiles",
+        "prompt": "Eine Schwelle sagt nur „87 ist kleiner als 95“. Bilde den Satz, der sagt, was die Sperrklinke stattdessen meldet, wenn eine Testklasse fehlt.",
+        "card_ids": [
+          "sperrklinke"
+        ],
+        "tiles": [
+          "Die",
+          "Sperrklinke",
+          "sagt,",
+          "welche",
+          "zwei",
+          "Mutanten",
+          "gestern",
+          "noch",
+          "starben."
+        ]
+      }
+    },
+    {
+      "id": "theory-9",
+      "type": "theory",
+      "title": "Die Gegenprobe",
+      "body": "# Die Gegenprobe\n\nDie Gegenprobe gehört dazu. Kommt neuer Code mit einem guten Test hinzu, entstehen drei neue Mutanten, alle erkannt. Auch dann schlägt die Prüfung fehl:\n\n```text\nreport: 18 of 18 mutants detected (100%)\nmutation-baseline.txt: 15 detected mutants\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer addition with subtraction\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer multiplication with division\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 0 no longer detected, 0 gone from the report, 3 new and detected\nratchet: if this is the intended state, rewrite the file and commit it: python3 .github/scripts/mutation-ratchet.py update <mutations.xml> mutation-baseline.txt\n```\n\nDas ist Absicht. Die Prüfung verlangt, dass die Datei dem Lauf entspricht. Der Pull Request schreibt die Datei neu, die drei Zeilen stehen als Zugang im Diff, und die Prüfung ist grün. Dasselbe gilt in die andere Richtung: Wer einen Test löscht und die Datei nachzieht, hat entfernte Zeilen im Diff. Die Datei macht den Verlust nicht unmöglich. Sie macht ihn sichtbar, und zwar dort, wo ohnehin jemand hinsieht."
+    },
+    {
+      "id": "ex-mc-gegenprobe",
+      "type": "exercise",
+      "theory_ref": "theory-9",
+      "title": "Neuer Code, gute Tests",
+      "exercise": {
+        "id": "ex-mc-gegenprobe",
+        "stable_id": "ex-mybbkel9008ak",
+        "type": "multiple_choice",
+        "prompt": "Neuer Code kommt mit einem guten Test hinzu: Es entstehen drei neue Mutanten, alle erkannt, und die Vergleichsdatei kennt sie noch nicht. Was tut die Prüfung der Sperrklinke im Begleitprojekt?",
+        "card_ids": [
+          "sperrklinke",
+          "vergleichsdatei"
+        ],
+        "options": [
+          {
+            "text": "Sie scheitert, weil die Datei dem Lauf entsprechen muss; der Pull Request schreibt sie neu",
+            "correct": true, "stable_id": "opt-mybbkel90097x"
+          },
+          {
+            "text": "Sie ist grün, weil alle neuen Mutanten erkannt sind", "stable_id": "opt-mybbkel900a7v"
+          },
+          {
+            "text": "Sie ist grün, weil der Score bei 100 Prozent liegt", "stable_id": "opt-mybbkel900bnh"
+          },
+          {
+            "text": "Sie scheitert, weil der neue Code zu wenig getestet ist", "stable_id": "opt-mybbkel900c00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-10",
+      "type": "theory",
+      "title": "Drei Entscheidungen",
+      "body": "# Drei Entscheidungen\n\nDrei Dinge musst du dafür entscheiden.\n\n1. **Wo der Vergleichsstand liegt.** Im Begleitprojekt liegt er im Repository, als Textdatei mit den erkannten Mutanten und nicht als ganzer Bericht. Die Alternative ist ein Artefakt: Der Lauf auf dem Hauptzweig bewahrt seine XML-Datei auf, und der Lauf im Pull Request lädt sie herunter. Die Datei im Repository braucht keine Verbindung zwischen zwei Läufen, und jede Änderung an ihr steht im Diff. Damit niemand PIT lokal starten muss, gibt der Lauf nach einer gescheiterten Prüfung die neu geschriebene Datei aus und bewahrt sie als Artefakt auf.\n2. **Ob auch ein Zugang die Prüfung scheitern lässt.** Im Begleitprojekt ja. Die mildere Variante scheitert nur an Verlusten und listet neue Mutanten bloß auf. Dann veraltet die Datei, und neuer Code ist erst geschützt, wenn jemand sie von Hand nachzieht.\n3. **Woran ein Mutant wiedererkannt wird.** Die Sperrklinke nimmt Klasse, Methode, Operator und Beschreibung, aber nicht die Zeilennummer. Sonst sähe jeder Mutant in verschobenem Code wie ein neuer aus. Eine umbenannte Methode erscheint deshalb doppelt: Ihre alten Zeilen meldet die Prüfung als verschwunden, ihre neuen, soweit erkannt, als Zugang. Bei einem Lambda geschieht das auch ohne Umbenennung. javac nennt die Methode eines Lambdas nach der umgebenden Methode und einer laufenden Nummer, und ein neues Lambda vor anderen kann die Nummern der folgenden verschieben."
+    },
+    {
+      "id": "ex-cloze-zeilennummer",
+      "type": "exercise",
+      "theory_ref": "theory-10",
+      "title": "Woran ein Mutant erkannt wird",
+      "exercise": {
+        "id": "ex-cloze-zeilennummer",
+        "stable_id": "ex-mybbkel900du0",
+        "type": "cloze",
+        "prompt": "Die Sperrklinke erkennt einen Mutanten in einem späteren Lauf wieder, auch wenn sich der Code verschoben hat. Fülle die Lücke.",
+        "card_ids": [
+          "sperrklinke"
+        ],
+        "sentence": "Die Sperrklinke nimmt Klasse, Methode, Operator und Beschreibung, aber nicht die ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Zeilennummer"
+            ], "stable_id": "blank-mybbkel900ecu"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Testklasse",
+          "Laufzeit",
+          "Historie"
+        ]
+      }
+    },
+    {
+      "id": "theory-11",
+      "type": "theory",
+      "title": "Eine Grenze der Sperrklinke",
+      "body": "# Eine Grenze der Sperrklinke\n\nEine Grenze bleibt. In der Datei stehen nur erkannte Mutanten. Neuer Code ohne Test erzeugt Mutanten, die nie erkannt wurden, und die Sperrklinke schweigt dazu. Das bleibt Sache der Schwelle. Die Sperrklinke ersetzt sie nicht, sie ergänzt sie."
+    },
+    {
+      "id": "ex-free-schwelle-bleibt",
+      "type": "exercise",
+      "theory_ref": "theory-11",
+      "title": "Was neben der Sperrklinke bleibt",
+      "exercise": {
+        "id": "ex-free-schwelle-bleibt",
+        "stable_id": "ex-mybbkel900fih",
+        "type": "free_text",
+        "prompt": "Die Sperrklinke kennt nur erkannte Mutanten und schweigt zu neuem Code ohne Test. Welche Regel bleibt neben ihr nötig?",
+        "card_ids": [
+          "schwelle"
+        ],
+        "accept": [
+          "Schwelle",
+          "die Schwelle",
+          "eine Schwelle",
+          "Schwellenwert",
+          "ein Schwellenwert",
+          "mutationThreshold",
+          "maxSurviving"
+        ],
+        "distractors": [
+          "Vergleichsdatei",
+          "Teststärke"
+        ],
+        "hint": "Sie vergleicht mit einer Zahl, nicht mit einer Liste."
+      }
+    },
+    {
+      "id": "theory-werkzeug",
+      "type": "theory",
+      "title": "Vom Skript zum Werkzeug",
+      "body": "# Vom Skript zum Werkzeug\n\nDie Sperrklinke dieses Kapitels begann als Skript von rund 120 Zeilen im Begleitprojekt. Daraus ist ein eigenes Werkzeug geworden, mutation-ratchet. Es stammt vom Autor dieses Buchs; lies das Folgende mit diesem Wissen.\n\nDie Version 1.3.0 vom 16.12.2026 gibt es in vier Formen, die dasselbe Dateiformat lesen und schreiben: als GitHub Action, als Maven-Plugin auf Maven Central, als Gradle-Plugin im Gradle Plugin Portal und als Java-Bibliothek, die beide Plugins aufrufen. Sie vergleicht wie das Skript, nach Klasse, Methode, Operator und Beschreibung, und verlangt in der Grundeinstellung, dass die Datei dem Lauf entspricht. Die mildere Variante aus der zweiten Entscheidung kennt sie auch: Mit der Einstellung `strictness` auf `lenient` scheitert die Prüfung nur an Mutanten, die nicht mehr erkannt werden, und nennt die anderen Unterschiede bloß.\n\nSeit dem 11.12.2026 führt der Hauptzweig des Begleitprojekts das Maven-Plugin aus statt des Skripts. Mit Maven ist das Werkzeug ein Eintrag im POM und ein Schritt nach PIT, der Schritt hier auf Namen und Aufruf gekürzt:\n\n```xml\n<plugin>\n    <groupId>io.github.astrapi69</groupId>\n    <artifactId>mutation-ratchet-maven-plugin</artifactId>\n    <version>1.3.0</version>\n</plugin>\n```\n\n```yaml\n- name: Ratchet against mutation-baseline.txt\n  run: mvn -B -ntp mutation-ratchet:check\n```\n\n`mvn mutation-ratchet:update` schreibt die Datei neu, nach Klassen geordnet und mit einer Kommentarzeile, die vor jeder Klasse ihren Namen nennt."
+    },
+    {
+      "id": "ex-mc-lenient",
+      "type": "exercise",
+      "theory_ref": "theory-werkzeug",
+      "title": "Die mildere Variante",
+      "exercise": {
+        "id": "ex-mc-lenient",
+        "stable_id": "ex-mybbkel900gw0",
+        "type": "multiple_choice",
+        "prompt": "Das Werkzeug mutation-ratchet verlangt in der Grundeinstellung, dass die Datei dem Lauf entspricht. Woran scheitert die Prüfung noch, wenn die Einstellung `strictness` auf `lenient` steht?",
+        "card_ids": [
+          "sperrklinke"
+        ],
+        "options": [
+          {
+            "text": "Nur an Mutanten, die nicht mehr erkannt werden",
+            "correct": true, "stable_id": "opt-mybbkel900htj"
+          },
+          {
+            "text": "An jedem Unterschied zwischen Datei und Lauf", "stable_id": "opt-mybbkel900iix"
+          },
+          {
+            "text": "Nur an neuen erkannten Mutanten, die in der Datei fehlen", "stable_id": "opt-mybbkel900j12"
+          },
+          {
+            "text": "An keinem Unterschied: Sie nennt alle bloß", "stable_id": "opt-mybbkel900ky7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-12",
+      "type": "theory",
+      "title": "Nur geänderten Code prüfen",
+      "body": "# Nur geänderten Code prüfen\n\nKapitel 3 hat es angekündigt: Der wirksamste Weg, Mutation Testing in eine Pipeline zu bekommen, ist, nur das Geänderte zu mutieren. Früher hatte PIT dafür ein eigenes Maven-Ziel. Seit Version 1.18.0 gibt es das nicht mehr. Das Maven-Plugin von 1.30.2 kennt vier Ziele: `mutationCoverage`, `report` und zwei für zusammengefasste Berichte. Die Anbindung an Git bietet der Entwickler von PIT im kommerziellen Arcmutate an.\n\nZwei freie Wege bleiben, und beide sind gemessen."
+    },
+    {
+      "id": "ex-cloze-arcmutate",
+      "type": "exercise",
+      "theory_ref": "theory-12",
+      "title": "Die Anbindung an Git",
+      "exercise": {
+        "id": "ex-cloze-arcmutate",
+        "stable_id": "ex-mybbkel900lcl",
+        "type": "cloze",
+        "prompt": "Früher hatte PIT ein eigenes Maven-Ziel, um nur geänderten Code zu mutieren. Seit Version 1.18.0 gibt es das nicht mehr. Fülle die Lücke.",
+        "card_ids": [],
+        "sentence": "Die Anbindung an Git bietet der Entwickler von PIT im kommerziellen ___ an.",
+        "blanks": [
+          {
+            "accept": [
+              "Arcmutate"
+            ], "stable_id": "blank-mybbkel900mva"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Maven-Plugin",
+          "Begleitprojekt",
+          "GitHub Actions"
+        ]
+      }
+    },
+    {
+      "id": "theory-13",
+      "type": "theory",
+      "title": "Die geänderten Klassen als Ziel",
+      "body": "# Die geänderten Klassen als Ziel\n\nGit weiß, welche Dateien sich geändert haben, und `targetClasses` nimmt eine Liste von Klassen. Dazwischen fehlt nur eine Übersetzung von Pfaden in Klassennamen. Im Begleitprojekt erledigt das ein Skript von zwanzig Zeilen:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nif [ -n \"${changed}\" ]; then\n    mvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\"\nfi\n```\n\nDie Abfrage um den Aufruf ist nötig. Ändert ein Pull Request keine Produktivklasse, bleibt die Liste leer, und mit einem leeren `targetClasses` mutiert PIT 1.30.2 das ganze Projekt.\n\nGemessen an einer Änderung, die einer Klasse eine Methode hinzufügt, in drei Runden auf einer Maschine; die Tabelle nennt den mittleren Wert:\n\n| Lauf | Mutanten | Sekunden |\n| --- | --- | --- |\n| Ganzes Projekt | 18 | 8,6 |\n| Nur die geänderte Klasse | 5 | 4,2 |\n\nDer Gewinn kommt fast ganz aus der Mutationsanalyse: Laut PIT fiel sie von 5 Sekunden auf unter eine. Was bleibt, ist vor allem der Start von Maven und PIT. Das Verhältnis der Mutanten zeigt, worauf es ankommt. Kapitel 7 hat gemessen, dass die Zeit der Zahl der Mutanten folgt."
+    },
+    {
+      "id": "ex-mc-kleiner-gewinn",
+      "type": "exercise",
+      "theory_ref": "theory-13",
+      "title": "Was vom Lauf bleibt",
+      "exercise": {
+        "id": "ex-mc-kleiner-gewinn",
+        "stable_id": "ex-mybbkel900nur",
+        "type": "multiple_choice",
+        "prompt": "Eine Änderung fügt einer Klasse eine Methode hinzu. Der Lauf mit den geänderten Klassen als Ziel erzeugt 5 statt 18 Mutanten und braucht 4,2 statt 8,6 Sekunden. Woraus besteht die Zeit, die bleibt, vor allem?",
+        "card_ids": [
+          "zielklassen"
+        ],
+        "options": [
+          {
+            "text": "Aus dem Start von Maven und PIT",
+            "correct": true, "stable_id": "opt-mybbkel900ojf"
+          },
+          {
+            "text": "Aus der Mutationsanalyse, die für 5 Mutanten so lang dauert wie für 18", "stable_id": "opt-mybbkel900pog"
+          },
+          {
+            "text": "Aus der Übersetzung der Pfade in Klassennamen", "stable_id": "opt-mybbkel900q16"
+          },
+          {
+            "text": "Aus der Wiederholung der Mutanten der geänderten Klasse", "stable_id": "opt-mybbkel900rjw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-14",
+      "type": "theory",
+      "title": "Die Lücke der Klassenliste",
+      "body": "# Die Lücke der Klassenliste\n\nDer Weg hat eine Lücke, und sie ist grundsätzlich. Geprüft werden die Mutanten der geänderten Klassen. Wer nur einen Test ändert oder löscht, ändert keine Produktivklasse, die Liste bleibt leer, und der Lauf fällt aus. Der Schaden aus der Auflösung bliebe unbemerkt. Deshalb gehört zu diesem Weg immer ein voller Lauf auf dem Hauptzweig."
+    },
+    {
+      "id": "ex-mc-luecke",
+      "type": "exercise",
+      "theory_ref": "theory-14",
+      "title": "Die Lücke der Klassenliste",
+      "exercise": {
+        "id": "ex-mc-luecke",
+        "stable_id": "ex-mybbkel900sdd",
+        "type": "multiple_choice",
+        "prompt": "Jemand löscht nur einen Test und ändert keine Produktivklasse. Was findet der Lauf, der die geänderten Klassen aus dem Git-Diff als Ziel nimmt?",
+        "card_ids": [
+          "zielklassen"
+        ],
+        "options": [
+          {
+            "text": "Nichts: Die Liste bleibt leer, der Lauf fällt aus, und der Schaden bleibt unbemerkt",
+            "correct": true, "stable_id": "opt-mybbkel900t0i"
+          },
+          {
+            "text": "Den gelöschten Test, weil `targetClasses` ihn erkennt", "stable_id": "opt-mybbkel900u9z"
+          },
+          {
+            "text": "Die Mutanten aller Testklassen, weil sich ein Test geändert hat", "stable_id": "opt-mybbkel900vxq"
+          },
+          {
+            "text": "Nur die Mutanten, die vorher überlebt hatten", "stable_id": "opt-mybbkel900w5o"
+          }
+        ]
+      }
+    }
+  ]
+}

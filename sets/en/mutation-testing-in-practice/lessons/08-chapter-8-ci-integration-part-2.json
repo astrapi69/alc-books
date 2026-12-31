@@ -1,0 +1,433 @@
+{
+  "id": "08-chapter-8-ci-integration-part-2",
+  "title": "Chapter 8: CI Integration (2/3)",
+  "description": "Second of three parts: why a ratchet sees more than a percentage, and what a run that checks only changed code overlooks.",
+  "target_language": "en",
+  "source_language": "en",
+  "domain": "software",
+  "estimated_minutes": 16,
+  "cards": [
+    {
+      "id": "threshold",
+      "stable_id": "card-mybbkele04quu",
+      "front": "Threshold",
+      "back": "A value at which the build fails: With the percentage thresholds the project is below it, with `maxSurviving` above it. `mutationThreshold` applies to the share of detected mutants, `testStrengthThreshold` to test strength, `coverageThreshold` to line coverage. `maxSurviving` limits the number of undetected mutants.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    },
+    {
+      "id": "ratchet",
+      "stable_id": "card-mybbkele04r3m",
+      "front": "Ratchet",
+      "back": "The rule: What was detected before must stay detected. It moves in one direction only.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    },
+    {
+      "id": "baseline-file",
+      "stable_id": "card-mybbkele04s80",
+      "front": "Baseline file",
+      "back": "The file the ratchet compares against, with one line per detected mutant. In Chapter 8 it is called `mutation-baseline.txt`, in Chapter 9 `legacy-baseline.txt`.",
+      "media_type": "text",
+      "difficulty": 2,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    },
+    {
+      "id": "target-classes",
+      "stable_id": "card-mybbkele04tsk",
+      "front": "Target classes",
+      "back": "The classes that are mutated (`targetClasses`). Without a setting, PIT takes all packages it finds.",
+      "media_type": "text",
+      "difficulty": 1,
+      "tags": [
+        "chapter-8",
+        "terms"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "theory-7",
+      "type": "theory",
+      "title": "The Ratchet",
+      "body": "# The Ratchet\n\nBoth rules compare with a fixed number. Someone has to maintain the number, and it doesn't say which mutant newly survives. The alternative compares with a list: the mutants that were detected at the last accepted state. The rule is then: what was detected before has to stay detected. The principle is called a ratchet because it moves in only one direction.\n\nIn the companion project, the list is a file `mutation-baseline.txt` in the repository. It contains one line per detected mutant, for example these two:\n\n```text\n...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\n...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\n```"
+    },
+    {
+      "id": "ex-free-ratchet",
+      "type": "exercise",
+      "theory_ref": "theory-7",
+      "title": "The rule with the list",
+      "exercise": {
+        "id": "ex-free-ratchet",
+        "stable_id": "ex-mybbkele04uto",
+        "type": "free_text",
+        "prompt": "Which rule compares not with a fixed number but with a list: the mutants that were detected at the last accepted state?",
+        "card_ids": [
+          "ratchet"
+        ],
+        "accept": [
+          "ratchet",
+          "the ratchet",
+          "a ratchet"
+        ],
+        "distractors": [
+          "threshold",
+          "test strength"
+        ],
+        "hint": "Its file lives in the repository and holds one line per detected mutant."
+      }
+    },
+    {
+      "id": "ex-tiles-ratchet",
+      "type": "exercise",
+      "theory_ref": "theory-7",
+      "title": "The name of the ratchet",
+      "exercise": {
+        "id": "ex-tiles-ratchet",
+        "stable_id": "ex-mybbkele04v0y",
+        "type": "word_tiles",
+        "prompt": "The ratchet is a rule of the pipeline that compares with a list of detected mutants. Build the sentence that explains where it gets its name.",
+        "card_ids": [
+          "ratchet",
+          "baseline-file"
+        ],
+        "tiles": [
+          "The",
+          "ratchet",
+          "is",
+          "so",
+          "called",
+          "because",
+          "it",
+          "moves",
+          "in",
+          "only",
+          "one",
+          "direction."
+        ],
+        "accept_orderings": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            8,
+            10,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "id": "theory-8",
+      "type": "theory",
+      "title": "What the Ratchet Reports",
+      "body": "# What the Ratchet Reports\n\nAfter the run, the step `mvn -B -ntp mutation-ratchet:check` reads the XML report and compares it with the file. If the test class `PriceCalculatorTest` is missing, it reports:\n\n```text\n[ERROR] report: 13 of 15 mutants detected (87%)\n[ERROR] mutation-baseline.txt: 15 detected mutants\n[ERROR] no longer detected: ...PriceCalculator | total | MathMutator | Replaced integer multiplication with division\n[ERROR] no longer detected: ...PriceCalculator | total | PrimitiveReturnsMutator | replaced int return with 0 ...\n[ERROR] ratchet: 2 no longer detected, 0 gone from the report, 0 new and detected\n[ERROR] ratchet: if this is the intended state, rewrite the file and commit it: mvn mutation-ratchet:update\n```\n\nThis is the output of the step that `main` in the companion project runs, measured on 2026-12-17 with mutation-ratchet 1.3.0 on `main` without the test class. The tool is described at the end of this section. The chapter first measured the ratchet with a script. The statement on the weakened test and the output for new code further down come from that script. That is why that output has no `[ERROR]` before its lines, and its last line names the script's call.\n\nWith the weakened test, it is one line, that of the Math mutant. In both cases, the step ends with an error.\n\nThat is the difference from the threshold. The threshold says “87 is less than 95.” The ratchet says which two mutants were still dying yesterday."
+    },
+    {
+      "id": "ex-tiles-report",
+      "type": "exercise",
+      "theory_ref": "theory-8",
+      "title": "What the ratchet reports",
+      "exercise": {
+        "id": "ex-tiles-report",
+        "stable_id": "ex-mybbkele04wer",
+        "type": "word_tiles",
+        "prompt": "A threshold only says “87 is less than 95.” Build the sentence that says what the ratchet reports instead when a test class is missing.",
+        "card_ids": [
+          "ratchet"
+        ],
+        "tiles": [
+          "The",
+          "ratchet",
+          "says",
+          "which",
+          "two",
+          "mutants",
+          "were",
+          "still",
+          "dying",
+          "yesterday."
+        ]
+      }
+    },
+    {
+      "id": "theory-9",
+      "type": "theory",
+      "title": "The Cross-Check",
+      "body": "# The Cross-Check\n\nThe cross-check is part of the picture. If new code arrives with a good test, three new mutants appear, all detected. Even then, the check fails:\n\n```text\nreport: 18 of 18 mutants detected (100%)\nmutation-baseline.txt: 15 detected mutants\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer addition with subtraction\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | MathMutator | Replaced integer multiplication with division\nnew and detected, not in the file: ...PriceCalculator | totalWithShipping | PrimitiveReturnsMutator | replaced int return with 0 ...\nratchet: 0 no longer detected, 0 gone from the report, 3 new and detected\nratchet: if this is the intended state, rewrite the file and commit it: python3 .github/scripts/mutation-ratchet.py update <mutations.xml> mutation-baseline.txt\n```\n\nThat is intentional. The check demands that the file match the run. The pull request rewrites the file, the three lines show up as additions in the diff, and the check is green. The same holds in the other direction: whoever deletes a test and brings the file up to date has removed lines in the diff. The file doesn't make the loss impossible. It makes it visible, and right where someone is looking anyway."
+    },
+    {
+      "id": "ex-mc-cross-check",
+      "type": "exercise",
+      "theory_ref": "theory-9",
+      "title": "New code, good tests",
+      "exercise": {
+        "id": "ex-mc-cross-check",
+        "stable_id": "ex-mybbkele04xzi",
+        "type": "multiple_choice",
+        "prompt": "New code arrives with a good test: three new mutants appear, all detected, and the baseline file doesn't know them yet. What does the ratchet check in the companion project do?",
+        "card_ids": [
+          "ratchet",
+          "baseline-file"
+        ],
+        "options": [
+          {
+            "text": "It fails, because the file has to match the run; the pull request rewrites it",
+            "correct": true, "stable_id": "opt-mybbkele04yfg"
+          },
+          {
+            "text": "It is green, because all new mutants are detected", "stable_id": "opt-mybbkele04zcg"
+          },
+          {
+            "text": "It is green, because the score is at 100 percent", "stable_id": "opt-mybbkele050yl"
+          },
+          {
+            "text": "It fails, because the new code is tested too little", "stable_id": "opt-mybbkele0511d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-10",
+      "type": "theory",
+      "title": "Three Decisions",
+      "body": "# Three Decisions\n\nYou have to decide three things for this.\n\n1. **Where the baseline lives.** In the companion project, it lives in the repository, as a text file with the detected mutants and not as a whole report. The alternative is an artifact: the run on the main branch keeps its XML file, and the run in the pull request downloads it. The file in the repository needs no connection between two runs, and every change to it shows in the diff. So that nobody has to start PIT locally, the run prints the rewritten file after a failed check and keeps it as an artifact.\n2. **Whether an addition also fails the check.** In the companion project, yes. The milder variant fails only on losses and merely lists new mutants. Then the file goes stale, and new code is protected only once someone brings it up to date by hand.\n3. **What a mutant is recognized by.** The ratchet takes class, method, operator, and description, but not the line number. Otherwise, every mutant in moved code would look new. A renamed method therefore appears twice: the check reports its old lines as gone, its new ones, where detected, as an addition. With a lambda, this happens even without a rename. javac names a lambda's method after the enclosing method and a running number, and a new lambda before others can shift the numbers of the ones that follow."
+    },
+    {
+      "id": "ex-cloze-line-number",
+      "type": "exercise",
+      "theory_ref": "theory-10",
+      "title": "What a mutant is recognized by",
+      "exercise": {
+        "id": "ex-cloze-line-number",
+        "stable_id": "ex-mybbkele052xh",
+        "type": "cloze",
+        "prompt": "The ratchet recognizes a mutant in a later run even when the code has moved. Fill in the blank.",
+        "card_ids": [
+          "ratchet"
+        ],
+        "sentence": "The ratchet takes class, method, operator, and description, but not the ___.",
+        "blanks": [
+          {
+            "accept": [
+              "line number"
+            ], "stable_id": "blank-mybbkele053s2"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "test class",
+          "run time",
+          "history"
+        ]
+      }
+    },
+    {
+      "id": "theory-11",
+      "type": "theory",
+      "title": "A Limit of the Ratchet",
+      "body": "# A Limit of the Ratchet\n\nOne limit remains. The file contains only detected mutants. New code without a test produces mutants that were never detected, and the ratchet says nothing about them. That stays a matter for the threshold. The ratchet doesn't replace it, it complements it."
+    },
+    {
+      "id": "ex-free-threshold-stays",
+      "type": "exercise",
+      "theory_ref": "theory-11",
+      "title": "What stays next to the ratchet",
+      "exercise": {
+        "id": "ex-free-threshold-stays",
+        "stable_id": "ex-mybbkele054wo",
+        "type": "free_text",
+        "prompt": "The ratchet knows only detected mutants and says nothing about new code without a test. Which rule is still needed next to it?",
+        "card_ids": [
+          "threshold"
+        ],
+        "accept": [
+          "threshold",
+          "the threshold",
+          "a threshold",
+          "threshold value",
+          "a threshold value",
+          "mutationThreshold",
+          "maxSurviving"
+        ],
+        "distractors": [
+          "baseline file",
+          "test strength"
+        ],
+        "hint": "It compares with a number, not with a list."
+      }
+    },
+    {
+      "id": "theory-tool",
+      "type": "theory",
+      "title": "From the Script to the Tool",
+      "body": "# From the Script to the Tool\n\nThe ratchet of this chapter began as a script of about 120 lines in the companion project. It has since become a tool of its own, mutation-ratchet. It is by the author of this book; read what follows with that in mind.\n\nVersion 1.3.0 of 2026-12-16 comes in four forms that read and write the same file format: as a GitHub Action, as a Maven plugin on Maven Central, as a Gradle plugin on the Gradle Plugin Portal, and as the Java library both plugins call. It compares as the script does, by class, method, operator, and description, and by default it demands that the file match the run. It also knows the milder variant of the second decision: with the setting `strictness` at `lenient`, the check fails only on mutants that are no longer detected and merely names the other differences.\n\nSince 2026-12-11, the main branch of the companion project runs the Maven plugin instead of the script. With Maven, the tool is one entry in the POM and one step after PIT, the step shortened here to its name and call:\n\n```xml\n<plugin>\n    <groupId>io.github.astrapi69</groupId>\n    <artifactId>mutation-ratchet-maven-plugin</artifactId>\n    <version>1.3.0</version>\n</plugin>\n```\n\n```yaml\n- name: Ratchet against mutation-baseline.txt\n  run: mvn -B -ntp mutation-ratchet:check\n```\n\n`mvn mutation-ratchet:update` rewrites the file, ordered by class and with a comment line that names each class before its lines."
+    },
+    {
+      "id": "ex-mc-lenient",
+      "type": "exercise",
+      "theory_ref": "theory-tool",
+      "title": "The milder variant",
+      "exercise": {
+        "id": "ex-mc-lenient",
+        "stable_id": "ex-mybbkele055aj",
+        "type": "multiple_choice",
+        "prompt": "By default, the tool mutation-ratchet demands that the file match the run. What does the check still fail on when the setting `strictness` is at `lenient`?",
+        "card_ids": [
+          "ratchet"
+        ],
+        "options": [
+          {
+            "text": "Only on mutants that are no longer detected",
+            "correct": true, "stable_id": "opt-mybbkele0562v"
+          },
+          {
+            "text": "On every difference between the file and the run", "stable_id": "opt-mybbkele0576k"
+          },
+          {
+            "text": "Only on new detected mutants that are missing from the file", "stable_id": "opt-mybbkele058ho"
+          },
+          {
+            "text": "On no difference: it merely names them all", "stable_id": "opt-mybbkele059jy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-12",
+      "type": "theory",
+      "title": "Checking Only Changed Code",
+      "body": "# Checking Only Changed Code\n\nChapter 3 announced it: the most effective way to get mutation testing into a pipeline is to mutate only what changed. PIT used to have its own Maven goal for this. Since version 1.18.0, it no longer exists. The Maven plugin of 1.30.2 knows four goals: `mutationCoverage`, `report`, and two for aggregated reports. PIT's developer offers the Git integration in the commercial Arcmutate.\n\nTwo free ways remain, and both are measured."
+    },
+    {
+      "id": "ex-cloze-arcmutate",
+      "type": "exercise",
+      "theory_ref": "theory-12",
+      "title": "The Git integration",
+      "exercise": {
+        "id": "ex-cloze-arcmutate",
+        "stable_id": "ex-mybbkele05apr",
+        "type": "cloze",
+        "prompt": "PIT used to have its own Maven goal for mutating only changed code. Since version 1.18.0, it no longer exists. Fill in the blank.",
+        "card_ids": [],
+        "sentence": "PIT's developer offers the Git integration in the commercial ___.",
+        "blanks": [
+          {
+            "accept": [
+              "Arcmutate"
+            ], "stable_id": "blank-mybbkele05bvs"
+          }
+        ],
+        "cloze_mode": "select",
+        "distractors": [
+          "Maven plugin",
+          "companion project",
+          "GitHub Actions"
+        ]
+      }
+    },
+    {
+      "id": "theory-13",
+      "type": "theory",
+      "title": "The Changed Classes as the Target",
+      "body": "# The Changed Classes as the Target\n\nGit knows which files have changed, and `targetClasses` takes a list of classes. All that's missing in between is a translation from paths to class names. In the companion project, a script of twenty lines does that:\n\n```bash\nchanged=$(python3 .github/scripts/changed-classes.py origin/main)\nif [ -n \"${changed}\" ]; then\n    mvn test-compile org.pitest:pitest-maven:mutationCoverage \"-DtargetClasses=${changed}\"\nfi\n```\n\nThe check around the call is needed. If a pull request changes no production class, the list stays empty, and with an empty `targetClasses` PIT 1.30.2 mutates the whole project.\n\nMeasured on a change that adds a method to one class, in three rounds on one machine; the table gives the middle value:\n\n| Run | Mutants | Seconds |\n| --- | --- | --- |\n| Whole project | 18 | 8.6 |\n| Only the changed class | 5 | 4.2 |\n\nThe gain comes almost entirely from the mutation analysis: according to PIT, it fell from 5 seconds to under one. What remains is mainly the startup of Maven and PIT. The ratio of mutants shows what matters. Chapter 7 measured that the time follows the number of mutants."
+    },
+    {
+      "id": "ex-mc-small-gain",
+      "type": "exercise",
+      "theory_ref": "theory-13",
+      "title": "What remains of the run",
+      "exercise": {
+        "id": "ex-mc-small-gain",
+        "stable_id": "ex-mybbkele05c4j",
+        "type": "multiple_choice",
+        "prompt": "A change adds a method to one class. The run with the changed classes as the target generates 5 instead of 18 mutants and takes 4.2 instead of 8.6 seconds. What does the remaining time mainly consist of?",
+        "card_ids": [
+          "target-classes"
+        ],
+        "options": [
+          {
+            "text": "The startup of Maven and PIT",
+            "correct": true, "stable_id": "opt-mybbkele05dg8"
+          },
+          {
+            "text": "The mutation analysis, which takes as long for 5 mutants as for 18", "stable_id": "opt-mybbkele05eog"
+          },
+          {
+            "text": "The translation from paths to class names", "stable_id": "opt-mybbkele05ftw"
+          },
+          {
+            "text": "Repeating the mutants of the changed class", "stable_id": "opt-mybbkele05gt7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "theory-14",
+      "type": "theory",
+      "title": "The Gap in the Class List",
+      "body": "# The Gap in the Class List\n\nThis approach has a gap, and it is a fundamental one. The mutants of the changed classes are checked. Whoever changes or deletes only a test changes no production class, the list stays empty, and the run is skipped. The damage from the solution would go unnoticed. That is why this approach always needs a full run on the main branch."
+    },
+    {
+      "id": "ex-mc-gap",
+      "type": "exercise",
+      "theory_ref": "theory-14",
+      "title": "The gap of the class list",
+      "exercise": {
+        "id": "ex-mc-gap",
+        "stable_id": "ex-mybbkele05hqj",
+        "type": "multiple_choice",
+        "prompt": "Someone deletes only a test and changes no production class. What does the run that takes the changed classes from the Git diff as its target find?",
+        "card_ids": [
+          "target-classes"
+        ],
+        "options": [
+          {
+            "text": "Nothing: the list stays empty, the run is skipped, and the damage goes unnoticed",
+            "correct": true, "stable_id": "opt-mybbkele05ix9"
+          },
+          {
+            "text": "The deleted test, because `targetClasses` detects it", "stable_id": "opt-mybbkele05jtb"
+          },
+          {
+            "text": "The mutants of all test classes, because a test has changed", "stable_id": "opt-mybbkele05kc9"
+          },
+          {
+            "text": "Only the mutants that had survived before", "stable_id": "opt-mybbkele05ll6"
+          }
+        ]
+      }
+    }
+  ]
+}
