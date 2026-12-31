@@ -5,7 +5,7 @@
   "target_language": "en",
   "source_language": "en",
   "domain": "software",
-  "estimated_minutes": 19,
+  "estimated_minutes": 18,
   "cards": [
     {
       "id": "incremental-analysis",
@@ -115,34 +115,6 @@
           "coverage measurement",
           "classpath scan",
           "building the mutants"
-        ]
-      }
-    },
-    {
-      "id": "ex-mc-tests-per-mutant",
-      "type": "exercise",
-      "theory_ref": "theory-2",
-      "title": "Why only 2.62 tests",
-      "exercise": {
-        "id": "ex-mc-tests-per-mutant",
-        "stable_id": "ex-mxooj9rn00h2f",
-        "type": "multiple_choice",
-        "prompt": "In the run of `silly-collection`, 3525 tests ran, 2.62 tests per mutant on average. Why doesn't every test run against every mutant?",
-        "card_ids": [],
-        "options": [
-          {
-            "text": "PIT starts only the tests that execute the mutated line, and it stops at the first red one",
-            "correct": true, "stable_id": "opt-mxooj9rn00ic9"
-          },
-          {
-            "text": "PIT picks a random part of the tests", "stable_id": "opt-mxooj9rn00j07"
-          },
-          {
-            "text": "The remaining tests are deleted before the run", "stable_id": "opt-mxooj9rn00k9n"
-          },
-          {
-            "text": "The tests run in parallel and are added up", "stable_id": "opt-mxooj9rn00l7o"
-          }
         ]
       }
     },

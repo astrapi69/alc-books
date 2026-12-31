@@ -30,7 +30,7 @@ sets:
     # A subject, deliberately without a language level (engine#127).
     level: none
     path: sets/en/mutation-testing-in-practice
-    version: "1.1.1"
+    version: "1.1.2"
     lesson_count: 13
     # Generated from the book and not yet reviewed by an expert:
     # review_status states the ORIGIN, not the quality.
@@ -63,3 +63,13 @@ metadata:
     - 11-chapter-11-why-ai-tests-mislead.json
     - 12-chapter-12-the-feedback-loop.json
     - 13-bonus-chapter-the-cross-check.json
+  # Retired (alc-books#65): the exercise ex-mc-tests-per-mutant of lesson 7
+  # with its four options. It asked what ex-mc-five-test-runs of lesson 2
+  # already asks. The learning history is kept; the rows leave review
+  # scheduling.
+  retired_ids:
+    - ex-mxooj9rn00h2f
+    - opt-mxooj9rn00ic9
+    - opt-mxooj9rn00j07
+    - opt-mxooj9rn00k9n
+    - opt-mxooj9rn00l7o

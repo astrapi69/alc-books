@@ -30,7 +30,7 @@ sets:
     # Sachthema: bewusst ohne Sprachniveau (engine#127, level-Vertrag).
     level: none
     path: sets/de/mutation-testing-in-der-praxis
-    version: "1.1.1"
+    version: "1.1.2"
     lesson_count: 13
     # Aus dem Buch erzeugt und noch nicht fachlich geprüft: review_status
     # richtet sich nach der HERKUNFT, nicht nach der Qualität.
@@ -63,3 +63,13 @@ metadata:
     - 11-kapitel-11-warum-ki-tests-taeuschen.json
     - 12-kapitel-12-die-feedbackschleife.json
     - 13-bonuskapitel-die-gegenprobe.json
+  # Zurückgezogen (alc-books#65): die Aufgabe ex-mc-tests-je-mutant mit ihren
+  # vier Antworten aus Lektion 7. Sie fragte ab, was ex-mc-fuenf-testlaeufe in
+  # Lektion 2 schon abfragt. Die Lernhistorie bleibt, die Einträge verlassen
+  # die Wiederholung.
+  retired_ids:
+    - ex-mxooj9rm001id
+    - opt-mxooj9rm002d8
+    - opt-mxooj9rm003aw
+    - opt-mxooj9rm0047v
+    - opt-mxooj9rm005ow
