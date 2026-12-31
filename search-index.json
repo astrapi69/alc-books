@@ -1,6 +1,6 @@
 {
   "repo": "astrapi69/alc-books",
-  "generated": "2026-12-23T12:16:59Z",
+  "generated": "2026-12-31T09:10:00Z",
   "schema_version": "1.0",
   "sets": [
     {
@@ -81,8 +81,8 @@
       "target_language": "de",
       "level": "none",
       "domain": "software",
-      "lesson_count": 13,
-      "card_count": 67,
+      "lesson_count": 18,
+      "card_count": 85,
       "tags": [
         "buch",
         "mutation-testing",
@@ -100,7 +100,7 @@
         "url": "https://www.amazon.de/dp/B0HTKDHQLM",
         "asin": "B0HTKDHQLM"
       },
-      "updated_at": "2026-12-23T09:02:49Z"
+      "updated_at": "2026-12-31T09:09:00Z"
     },
     {
       "id": "mutation-testing-in-practice",
@@ -110,8 +110,8 @@
       "target_language": "en",
       "level": "none",
       "domain": "software",
-      "lesson_count": 13,
-      "card_count": 67,
+      "lesson_count": 18,
+      "card_count": 85,
       "tags": [
         "book",
         "mutation-testing",
@@ -129,7 +129,7 @@
         "url": "https://www.amazon.com/dp/B0HTK9NLSL",
         "asin": "B0HTK9NLSL"
       },
-      "updated_at": "2026-12-23T09:02:49Z"
+      "updated_at": "2026-12-31T09:09:00Z"
     },
     {
       "id": "example-set",
@@ -154,6 +154,6 @@
       "updated_at": "2026-10-10T07:00:15Z"
     }
   ],
-  "total_lessons": 75,
-  "total_cards": 138
+  "total_lessons": 85,
+  "total_cards": 174
 }
